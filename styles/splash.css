@@ -96,21 +96,24 @@
 #as-splash[data-layout="big"] .as-verdict { font-size: 3vh; padding: 1vh 2.4vw; letter-spacing: .2em; }
 #as-splash[data-layout="big"] .as-vs { font-size: 7vh; }
 /* окно хода: кто ходит и какой раунд; перетаскивается мышью */
-#as-turn { position: fixed; z-index: 9400; display: none; align-items: center; gap: 14px; min-width: 250px; max-width: 420px; padding: 12px 20px 12px 12px; border-radius: 16px;
+#as-turn { font-size: calc(16px * var(--as-turn-scale, 1)); position: fixed; z-index: 9400; display: none; align-items: center; gap: 0.875em; min-width: 15.625em; max-width: 26.25em; width: max-content; padding: 0.75em 1.25em 0.75em 0.75em; border-radius: 1em;
   color: #f4ecdc; font-family: "Signika", "Inter", sans-serif; cursor: grab; user-select: none; touch-action: none;
-  background: linear-gradient(100deg, rgba(14, 11, 20, .95), rgba(30, 22, 42, .93)); border: 1px solid rgba(232, 196, 106, .5);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .06); }
+  background: linear-gradient(100deg, rgba(14, 11, 20, .95), rgba(30, 22, 42, .93)); border: 0.0625em solid rgba(232, 196, 106, .5);
+  box-shadow: 0 0.75em 2.5em rgba(0, 0, 0, .65), inset 0 0.0625em 0 rgba(255, 255, 255, .06); }
 #as-turn.as-on { display: flex; }
-#as-turn.as-dragging { cursor: grabbing; box-shadow: 0 18px 54px rgba(0, 0, 0, .8), 0 0 0 2px rgba(232, 196, 106, .6); }
+#as-turn.as-dragging { cursor: grabbing; box-shadow: 0 1.125em 3.375em rgba(0, 0, 0, .8), 0 0 0 0.125em rgba(232, 196, 106, .6); }
 #as-turn.as-pop { animation: as-turn-in .55s cubic-bezier(.2, 1.5, .4, 1); }
-#as-turn .as-turn-ring { flex: none; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; border: 3px solid #e8c46a; background: #0c0a12;
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, .6), 0 0 20px rgba(232, 196, 106, .4); display: grid; place-items: center; }
+#as-turn .as-turn-ring { flex: none; width: 4.5em; height: 4.5em; border-radius: 50%; overflow: hidden; border: 0.1875em solid #e8c46a; background: #0c0a12;
+  box-shadow: 0 0 0 0.1875em rgba(0, 0, 0, .6), 0 0 1.25em rgba(232, 196, 106, .4); display: grid; place-items: center; }
 #as-turn .as-turn-ring img { width: 100%; height: 100%; object-fit: cover; object-position: top; border: none; pointer-events: none; }
-#as-turn .as-turn-ring span { font-size: 32px; color: #e8c46a; }
-#as-turn .as-turn-text { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-#as-turn .as-turn-round { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #e8c46a; }
-#as-turn .as-turn-name { font-family: "Modesto Condensed", "Cormorant Garamond", Georgia, serif; font-size: 28px; font-weight: 700; line-height: 1.05; color: #fff6e2;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, .9); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#as-turn .as-turn-next { font-size: 12px; color: #b9b6c4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#as-turn .as-turn-ring span { font-size: 2em; color: #e8c46a; }
+#as-turn .as-turn-text { min-width: 0; display: flex; flex-direction: column; gap: 0.0625em; }
+#as-turn .as-turn-round { font-size: 0.75em; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #e8c46a; }
+#as-turn .as-turn-name { font-family: "Modesto Condensed", "Cormorant Garamond", Georgia, serif; font-size: 1.75em; font-weight: 700; line-height: 1.05; color: #fff6e2;
+  text-shadow: 0 0.125em 0.625em rgba(0, 0, 0, .9); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#as-turn .as-turn-next { font-size: 0.75em; color: #b9b6c4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#as-turn .as-turn-grip { position: absolute; right: 2px; bottom: 2px; width: 18px; height: 18px; cursor: nwse-resize; opacity: .35; border-radius: 0 0 12px 0;
+  background: linear-gradient(135deg, transparent 50%, #e8c46a 50%, #e8c46a 60%, transparent 60%, transparent 72%, #e8c46a 72%, #e8c46a 82%, transparent 82%); }
+#as-turn:hover .as-turn-grip { opacity: .9; }
 @keyframes as-turn-in { 0% { transform: scale(.7); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { #as-turn.as-pop { animation: none; } }

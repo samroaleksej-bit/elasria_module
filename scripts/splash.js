@@ -30,6 +30,7 @@ Hooks.once("init", () => {
   reg("hideMissDamage", { name: "Не показывать урон после промаха", hint: "Если атака не попала ни по одной цели, кадр урона по этой атаке не появляется - на экране остаётся «ПРОМАХ».", type: Boolean, default: true });
   reg("turnCard", { name: "Окно хода: кто ходит и какой раунд", hint: "Во время боя на экране висит окно с портретом того, чей ход, номером раунда и следующим по очереди. Окно можно перетащить мышью; двойной клик прячет его до следующего хода.", type: Boolean, default: true });
   game.settings.register(MID, "turnPos", { scope: "client", config: false, type: Object, default: { x: 24, y: 140 } });
+  game.settings.register(MID, "turnScale", { scope: "client", config: true, name: "Окно хода: размер", hint: "Размер окна хода на этом компьютере. Проще менять мышью: потяни за уголок в правом нижнем углу окна.", type: Number, default: 1, range: { min: 0.6, max: 3, step: 0.1 }, onChange: () => Turn.size() });
   reg("npcRolls", { name: "Показывать броски монстров (NPC)", hint: "Если выключено — кадры только для персонажей игроков.", type: Boolean, default: true });
 });
 
@@ -360,29 +361,42 @@ const Turn = {
     this.el.style.left = nx + "px"; this.el.style.top = ny + "px";
     return { x: nx, y: ny };
   },
+  size(v) {
+    const s = Math.min(3, Math.max(0.6, Number(v ?? S("turnScale")) || 1));
+    this.el?.style.setProperty("--as-turn-scale", s);
+    return s;
+  },
   root() {
     if (this.el) return this.el;
     const el = this.el = document.createElement("div");
     el.id = "as-turn";
     document.body.appendChild(el);
+    this.size();
     const pos = S("turnPos") ?? {};
     this.place(Number(pos.x) || 24, Number(pos.y) || 140);
     // перетаскивание: тянем за любое место окна, положение запоминается на этом компьютере
     el.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
       const r = el.getBoundingClientRect();
-      this.drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, pos: null };
+      // уголок справа снизу меняет размер, всё остальное окно - перетаскивает
+      if (e.target?.closest?.(".as-turn-grip")) this.drag = { resize: true, x0: e.clientX, w0: el.offsetWidth || 300, s0: this.size(), scale: null };
+      else this.drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, pos: null };
       el.setPointerCapture?.(e.pointerId); el.classList.add("as-dragging"); e.preventDefault();
     });
-    el.addEventListener("pointermove", (e) => { if (this.drag) this.drag.pos = this.place(e.clientX - this.drag.dx, e.clientY - this.drag.dy); });
+    el.addEventListener("pointermove", (e) => {
+      if (!this.drag) return;
+      if (this.drag.resize) this.drag.scale = this.size(this.drag.s0 * (this.drag.w0 + e.clientX - this.drag.x0) / this.drag.w0);
+      else this.drag.pos = this.place(e.clientX - this.drag.dx, e.clientY - this.drag.dy);
+    });
     const drop = (e) => {
       if (!this.drag) return;
-      const pos = this.drag.pos; this.drag = null;
+      const pos = this.drag.pos, scale = this.drag.scale; this.drag = null;
+      if (scale) game.settings.set(MID, "turnScale", Math.round(scale * 100) / 100);
       el.releasePointerCapture?.(e.pointerId); el.classList.remove("as-dragging");
       if (pos) game.settings.set(MID, "turnPos", pos);
     };
     el.addEventListener("pointerup", drop); el.addEventListener("pointercancel", drop);
-    el.addEventListener("dblclick", () => this.hide());
+    el.addEventListener("dblclick", (e) => { if (!e.target?.closest?.(".as-turn-grip")) this.hide(); });
     return el;
   },
   who(c) {
@@ -400,7 +414,7 @@ const Turn = {
     for (let i = 1; i < order.length; i++) { const c = order[(combat.turn + i) % order.length]; if (c && !c.isDefeated) { next = this.who(c); break; } }
     el.innerHTML = `<div class="as-turn-ring">${cur.img ? `<img src="${esc(cur.img)}" alt="">` : "<span>?</span>"}</div>
       <div class="as-turn-text"><div class="as-turn-round">Раунд ${Number(combat.round) || 1}</div><div class="as-turn-name">${esc(cur.name)}</div>
-      <div class="as-turn-next">${next && next.name !== cur.name ? `следующий: ${esc(next.name)}` : "ходит"}</div></div>`;
+      <div class="as-turn-next">${next && next.name !== cur.name ? `следующий: ${esc(next.name)}` : "ходит"}</div></div><i class="as-turn-grip" title="Потяни, чтобы изменить размер"></i>`;
     el.classList.add("as-on");
     if (pop) { el.classList.remove("as-pop"); void el.offsetWidth; el.classList.add("as-pop"); }
   },
