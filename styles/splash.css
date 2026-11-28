@@ -117,3 +117,17 @@
 #as-turn:hover .as-turn-grip { opacity: .9; }
 @keyframes as-turn-in { 0% { transform: scale(.7); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { #as-turn.as-pop { animation: none; } }
+
+/* кубик: пока летит - крутится, докатился - показываем, что выпало, рядом с итогом */
+#as-splash .as-totalrow { display: inline-flex; align-items: center; gap: 12px; }
+#as-splash .as-die { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 10px; font-size: 18px; font-weight: 800; line-height: 1; white-space: nowrap;
+  color: #f4ecdc; background: rgba(0, 0, 0, .5); border: 1px solid rgba(232, 196, 106, .6); }
+#as-splash .as-rolling { display: inline-block; font-size: 44px; line-height: 1; animation: as-roll .7s linear infinite; }
+@keyframes as-roll { to { rotate: 360deg; } }
+#as-splash .as-title.as-long { font-size: 23px; }
+#as-splash[data-layout="big"] .as-title.as-long { font-size: 3.5vh; }
+#as-splash[data-layout="big"] .as-total { font-size: 11vh; }
+#as-splash[data-layout="big"] .as-totalrow { gap: 1.4vw; }
+#as-splash[data-layout="big"] .as-die { font-size: 2.8vh; padding: .7vh 1vw; border-radius: 1.2vh; }
+#as-splash[data-layout="big"] .as-rolling { font-size: 10vh; }
+#as-splash[data-layout="big"] .as-result { margin-top: 1.2vh; gap: 1.4vh; }

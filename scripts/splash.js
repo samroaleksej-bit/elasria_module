@@ -76,14 +76,17 @@ function targetsOf(message) {
   const out = [];
   const add = (doc) => {
     const actor = doc?.actor ?? doc;
-    if (!actor || out.some(t => t.uuid === (doc.uuid ?? actor.uuid))) return;
-    const td = doc.documentName === "Token" ? doc : doc.document?.documentName === "Token" ? doc.document : null;
-    out.push({ uuid: doc.uuid ?? actor.uuid, name: doc.name ?? actor.name, pos: tokenPos(td), img: portraitOf(actor, doc.document ?? (doc.documentName === "Token" ? doc : null)),
-      ac: actor.system?.attributes?.ac?.value, hidden: doc.hidden ?? doc.document?.hidden });
+    if (!actor) return;
+    const td = doc.documentName === "Token" ? doc : doc.document?.documentName === "Token" ? doc.document : (actor.isToken ? actor.token ?? null : null);
+    const key = actor.uuid ?? doc.uuid;
+    const rec = { uuid: key, tokenUuid: td?.uuid ?? null, name: td?.name ?? doc.name ?? actor.name, pos: tokenPos(td), img: portraitOf(actor, td),
+      ac: actor.system?.attributes?.ac?.value, hidden: td?.hidden ?? doc.hidden };
+    const i = out.findIndex(t => t.uuid === key || (rec.tokenUuid && t.tokenUuid === rec.tokenUuid));
+    if (i < 0) out.push(rec); else if (!out[i].tokenUuid && rec.tokenUuid) out[i] = rec;   // запись с токеном точнее: имя и место на карте
   };
   for (const t of message.flags?.dnd5e?.targets ?? []) {
     const d = t.uuid ? fromUuidSync(t.uuid) : null;
-    if (d) add(d); else out.push({ uuid: t.uuid, name: t.name, img: t.img, ac: t.ac });
+    if (d) add(d); else if (!out.some(x => x.name === t.name)) out.push({ uuid: t.uuid, name: t.name, img: t.img, ac: t.ac });
   }
   const midi = message.flags?.["midi-qol"];
   for (const u of midi?.targetUuids ?? midi?.targets ?? []) { const d = typeof u === "string" ? fromUuidSync(u) : null; if (d) add(d); }
@@ -150,6 +153,7 @@ function buildEvent(message, roll, kindHint) {
   const blind = message.blind && !game.user.isGM;
   const d20 = roll?.dice?.[0]?.total;
   if (roll && !blind) ev.total = roll.total;
+  if (roll && !blind && D20 && roll instanceof D20 && d20 != null) ev.die = d20;   // что выпало на самом кубике
 
   switch (kind) {
     case "usage": {
@@ -163,17 +167,21 @@ function buildEvent(message, roll, kindHint) {
       ev.title = `Атака · ${item?.name ?? "оружие"}`;
       ev.tone = "steel";
       const known = targets.filter(t => t.ac != null);
+      const mq = message.flags?.["midi-qol"];
+      const mhit = mq && mq.isHit !== undefined && Array.isArray(mq.hitTargetUuids) ? new Set(mq.hitTargetUuids) : null;
       let miss = null;                                   // null - исход неизвестен (нет целей или бросок скрыт)
       if (roll?.isCritical) { ev.verdict = "КРИТ!"; ev.tone = "crit"; miss = false; for (const t of targets) t.mark = "hit"; }
       else if (roll?.isFumble) { ev.verdict = "КРИТИЧЕСКИЙ ПРОМАХ"; ev.tone = "fumble"; miss = true; for (const t of targets) t.mark = "miss"; }
-      else if (known.length && ev.total != null) {
-        for (const t of known) t.mark = ev.total >= t.ac ? "hit" : "miss";
+      else if (ev.total != null && (known.length || (mhit && targets.length))) {
+        const byMidi = !!mhit && targets.some(t => t.tokenUuid);
+        if (byMidi) known.splice(0, known.length, ...targets);
+        for (const t of known) t.mark = (byMidi ? mhit.has(t.tokenUuid) : ev.total >= t.ac) ? "hit" : "miss";
         const hits = known.filter(t => t.mark === "hit").length;
         miss = hits === 0;
         if (miss) { ev.verdict = "ПРОМАХ"; ev.tone = "miss"; }
         else if (hits === known.length) { ev.verdict = "ПОПАДАНИЕ"; ev.tone = "hit"; }
         else { ev.verdict = `ПОПАЛ ПО ${hits} ИЗ ${known.length}`; ev.tone = "hit"; }
-        if (game.user.isGM && targets.length === 1) ev.sub = `КД ${targets[0].ac}`;
+        if (game.user.isGM && targets.length === 1 && targets[0].ac != null) ev.sub = `КД ${targets[0].ac}`;
       }
       noteAttack(ev, miss === true);                   // исход неизвестен - считаем, что не промах, и стираем старую запись
       if (!S("ev-attack")) return null;
@@ -239,14 +247,30 @@ function buildEvent(message, roll, kindHint) {
 
 /* ================================================================ Dice So Nice */
 
-const diceWait = new Map();
-Hooks.on("diceSoNiceRollComplete", (id) => { diceWait.get(id)?.(); diceWait.delete(id); });
-function afterDice(message) {
-  if (!S("waitDice") || !game.modules.get("dice-so-nice")?.active || !message.rolls?.length) return Promise.resolve();
-  return new Promise(res => { diceWait.set(message.id, res); setTimeout(() => { diceWait.delete(message.id); res(); }, 6000); });
+const DICE_MAX = 3500;   // дольше не ждём, даже если кубики не отчитались
+const HOLD = 1400;       // столько кадр броска гарантированно висит, прежде чем его сменит следующий кадр того же действия
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const diceDone = new Map();   // messageId → когда докатился последний бросок
+const diceWait = new Map();   // messageId → кто ждёт
+Hooks.on("diceSoNiceRollComplete", (id) => {
+  diceDone.delete(id); diceDone.set(id, Date.now());
+  if (diceDone.size > 100) diceDone.delete(diceDone.keys().next().value);
+  for (const r of diceWait.get(id) ?? []) r();
+  diceWait.delete(id);
+});
+const usesDice = (message) => !!(S("waitDice") && game.modules.get("dice-so-nice")?.active && message.rolls?.length);
+const diceLanded = (message, since) => (diceDone.get(message.id) ?? 0) >= since || Date.now() - since >= DICE_MAX;
+function afterDice(message, since) {
+  if (!usesDice(message) || diceLanded(message, since)) return Promise.resolve();
+  return new Promise(res => {
+    const l = diceWait.get(message.id) ?? []; l.push(res); diceWait.set(message.id, l);
+    setTimeout(res, Math.max(0, DICE_MAX - (Date.now() - since)));
+  });
 }
 
 /* ================================================================ хуки чата */
+
+const chains = new Map();   // messageId → очередь кадров этого сообщения, чтобы атака и урон шли строго по порядку
 
 async function handle(message, isUpdate = false) {
   if (!wantsDisplay(message)) return;
@@ -257,24 +281,42 @@ async function handle(message, isUpdate = false) {
   seen.set(message.id, rolls.length);
   if (seen.size > 300) seen.delete(seen.keys().next().value);
 
-  const events = [];
-  if (!rolls.length) { const e = buildEvent(message, null); if (e) events.push(e); }
+  const jobs = [];   // { make: () => кадр или null, roll: это бросок кубиков }
+  if (!rolls.length) jobs.push({ make: () => buildEvent(message, null), roll: false });
   else {
     const fresh = rolls.slice(isUpdate ? (already ?? 0) : 0);
     // урон из нескольких бросков (разные типы) — один кадр с суммой
     const dmgCls = CONFIG.Dice.DamageRoll;
     const dmg = fresh.filter(r => dmgCls && r instanceof dmgCls), other = fresh.filter(r => !(dmgCls && r instanceof dmgCls));
-    if (!isUpdate && !rolls.length) { /* нет */ }
-    if (!isUpdate && message.flags?.dnd5e?.messageType === "usage") { const e = buildEvent(message, null, "usage"); if (e) events.push(e); }
-    for (const r of other) { const e = buildEvent(message, r); if (e) events.push(e); }
-    if (dmg.length) {
+    if (!isUpdate && message.flags?.dnd5e?.messageType === "usage") jobs.push({ make: () => buildEvent(message, null, "usage"), roll: false });
+    for (const r of other) jobs.push({ make: () => buildEvent(message, r), roll: true });
+    if (dmg.length) jobs.push({ roll: true, make: () => {
       const e = buildEvent(message, dmg[0], message.flags?.dnd5e?.roll?.type === "healing" ? "healing" : "damage");
-      if (e) { if (!(message.blind && !game.user.isGM)) e.total = dmg.reduce((s, r) => s + (r.total ?? 0), 0); events.push(e); }
-    }
+      if (e && !(message.blind && !game.user.isGM)) e.total = dmg.reduce((s, r) => s + (r.total ?? 0), 0);
+      return e;
+    } });
   }
-  if (!events.length) return;
-  await afterDice(message);
-  for (const e of events) Splash.push(e);
+  const since = Date.now();
+  const run = async () => {
+    for (const j of jobs) {
+      let ev = j.make();
+      if (!ev) continue;
+      if (j.roll && usesDice(message) && !diceLanded(message, since)) {
+        // пока кубики летят - кадр без итога; докатились - показываем, что выпало
+        Splash.push({ ...ev, pending: true, total: null, die: null, verdict: null, sub: "", tone: ev.kind === "damage" ? "damage" : ev.kind === "healing" ? "heal" : "steel",
+          targets: ev.targets.map(t => ({ ...t, mark: null })) });
+        await afterDice(message, since);
+        ev = j.make() ?? ev;   // к этому времени midi успевает дописать, попал или нет
+      }
+      Splash.push(ev);
+      if (j.roll) await sleep(HOLD);
+    }
+  };
+  const prev = chains.get(message.id) ?? Promise.resolve();
+  const p = prev.then(run, run);
+  chains.set(message.id, p);
+  p.finally(() => { if (chains.get(message.id) === p) chains.delete(message.id); });
+  return p;
 }
 
 Hooks.on("createChatMessage", (m) => handle(m).catch(console.error));
@@ -342,9 +384,10 @@ function render(ev) {
     ${face(ev.actor, "as-actor")}
     <div class="as-mid">
       ${ev.item?.img ? `<img class="as-icon" src="${esc(ev.item.img)}" alt="">` : ""}
-      <div class="as-title">${esc(ev.title)}</div>
+      <div class="as-title${String(ev.title ?? "").length > 22 ? " as-long" : ""}">${esc(ev.title)}</div>
       ${ev.sub ? `<div class="as-sub">${esc(ev.sub)}</div>` : ""}
-      ${ev.total != null || ev.verdict ? `<div class="as-result">${ev.total != null ? `<span class="as-total">${ev.total}</span>` : ""}${ev.verdict ? `<span class="as-verdict">${esc(ev.verdict)}</span>` : ""}</div>` : ""}
+      ${ev.pending ? `<div class="as-result"><span class="as-rolling">🎲</span></div>`
+        : ev.total != null || ev.verdict ? `<div class="as-result">${ev.total != null ? `<span class="as-totalrow">${ev.die != null ? `<span class="as-die" title="Выпало на кубике">🎲 ${ev.die}</span>` : ""}<span class="as-total">${ev.total}</span></span>` : ""}${ev.verdict ? `<span class="as-verdict">${esc(ev.verdict)}</span>` : ""}</div>` : ""}
     </div>
     ${tg}`;
 }
