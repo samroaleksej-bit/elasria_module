@@ -46,6 +46,10 @@
 #as-splash .as-t-hit .as-ring { border-color: #7fd18b; box-shadow: 0 0 18px rgba(127,209,139,.6); }
 #as-splash .as-t-miss .as-ring { filter: grayscale(.8) brightness(.7); }
 
+/* кадр-картинка */
+#as-splash .as-card.as-bannercard { padding: 0; min-width: 0; min-height: 0; max-width: none; gap: 0; border-width: 2px; }
+#as-splash .as-banner { display: block; width: min(1100px, 78vw); height: auto; border: none; border-radius: 16px; }
+
 /* тона */
 #as-splash .as-hit { --tone: rgba(127, 209, 139, .45); --chip: #8fe09b; border-color: rgba(127,209,139,.6); }
 #as-splash .as-miss { --tone: rgba(150, 150, 165, .3); --chip: #b9b6c4; }
@@ -91,3 +95,22 @@
 #as-splash[data-layout="big"] .as-total { font-size: 13vh; }
 #as-splash[data-layout="big"] .as-verdict { font-size: 3vh; padding: 1vh 2.4vw; letter-spacing: .2em; }
 #as-splash[data-layout="big"] .as-vs { font-size: 7vh; }
+/* окно хода: кто ходит и какой раунд; перетаскивается мышью */
+#as-turn { position: fixed; z-index: 9400; display: none; align-items: center; gap: 14px; min-width: 250px; max-width: 420px; padding: 12px 20px 12px 12px; border-radius: 16px;
+  color: #f4ecdc; font-family: "Signika", "Inter", sans-serif; cursor: grab; user-select: none; touch-action: none;
+  background: linear-gradient(100deg, rgba(14, 11, 20, .95), rgba(30, 22, 42, .93)); border: 1px solid rgba(232, 196, 106, .5);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .06); }
+#as-turn.as-on { display: flex; }
+#as-turn.as-dragging { cursor: grabbing; box-shadow: 0 18px 54px rgba(0, 0, 0, .8), 0 0 0 2px rgba(232, 196, 106, .6); }
+#as-turn.as-pop { animation: as-turn-in .55s cubic-bezier(.2, 1.5, .4, 1); }
+#as-turn .as-turn-ring { flex: none; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; border: 3px solid #e8c46a; background: #0c0a12;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, .6), 0 0 20px rgba(232, 196, 106, .4); display: grid; place-items: center; }
+#as-turn .as-turn-ring img { width: 100%; height: 100%; object-fit: cover; object-position: top; border: none; pointer-events: none; }
+#as-turn .as-turn-ring span { font-size: 32px; color: #e8c46a; }
+#as-turn .as-turn-text { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+#as-turn .as-turn-round { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #e8c46a; }
+#as-turn .as-turn-name { font-family: "Modesto Condensed", "Cormorant Garamond", Georgia, serif; font-size: 28px; font-weight: 700; line-height: 1.05; color: #fff6e2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .9); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#as-turn .as-turn-next { font-size: 12px; color: #b9b6c4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes as-turn-in { 0% { transform: scale(.7); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { #as-turn.as-pop { animation: none; } }

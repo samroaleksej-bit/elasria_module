@@ -27,12 +27,28 @@ Hooks.once("init", () => {
     ["save", "спасброски"], ["check", "проверки и навыки"], ["initiative", "инициатива"], ["death", "спасброски от смерти"]]) {
     reg(`ev-${k}`, { name: `Показывать: ${n}`, type: Boolean, default: true });
   }
+  reg("hideMissDamage", { name: "Не показывать урон после промаха", hint: "Если атака не попала ни по одной цели, кадр урона по этой атаке не появляется - на экране остаётся «ПРОМАХ».", type: Boolean, default: true });
+  reg("turnCard", { name: "Окно хода: кто ходит и какой раунд", hint: "Во время боя на экране висит окно с портретом того, чей ход, номером раунда и следующим по очереди. Окно можно перетащить мышью; двойной клик прячет его до следующего хода.", type: Boolean, default: true });
+  game.settings.register(MID, "turnPos", { scope: "client", config: false, type: Object, default: { x: 24, y: 140 } });
   reg("npcRolls", { name: "Показывать броски монстров (NPC)", hint: "Если выключено — кадры только для персонажей игроков.", type: Boolean, default: true });
 });
 
 /* ================================================================ разбор сообщения */
 
 const seen = new Map(); // messageId → число уже показанных бросков
+
+// Итог последней атаки: по «ходу» (группе сообщений) и по паре «кто + чем». Нужен, чтобы не показывать урон после промаха.
+const lastAttack = new Map();
+const attackKeys = (ev) => [`g:${ev.group}`, `a:${ev.actorKey}|${ev.item?.name ?? ""}`];
+function noteAttack(ev, miss) {
+  const rec = { miss, t: Date.now() };
+  for (const k of attackKeys(ev)) { lastAttack.delete(k); lastAttack.set(k, rec); }
+  while (lastAttack.size > 200) lastAttack.delete(lastAttack.keys().next().value);
+}
+function missedAttack(ev) {
+  const now = Date.now();
+  return attackKeys(ev).some(k => { const r = lastAttack.get(k); return !!r && r.miss && now - r.t < 60000; });
+}
 
 function wantsDisplay(message) {
   const a = S("audience");
@@ -128,7 +144,7 @@ function buildEvent(message, roll, kindHint) {
   if (!kind) return null;
   if (["ability", "skill", "tool", "check"].includes(kind)) kind = kind === "check" ? "check" : kind;
 
-  const ev = { id: message.id, group: f.originatingMessage ?? message.id, kind, actor: { name, img: portraitOf(actor, tokenDoc) }, actorPos: tokenPos(tokenDoc),
+  const ev = { id: message.id, group: f.originatingMessage ?? message.id, kind, actorKey: tokenDoc?.uuid ?? actor?.uuid ?? name, actor: { name, img: portraitOf(actor, tokenDoc) }, actorPos: tokenPos(tokenDoc),
     item: item ? { name: item.name, img: item.img } : null, targets, title: "", sub: "", total: null, verdict: null, tone: "neutral" };
   const blind = message.blind && !game.user.isGM;
   const d20 = roll?.dice?.[0]?.total;
@@ -143,23 +159,29 @@ function buildEvent(message, roll, kindHint) {
       break;
     }
     case "attack": {
-      if (!S("ev-attack")) return null;
       ev.title = `Атака · ${item?.name ?? "оружие"}`;
       ev.tone = "steel";
-      if (roll?.isCritical) { ev.verdict = "КРИТ!"; ev.tone = "crit"; }
-      else if (roll?.isFumble) { ev.verdict = "ПРОВАЛ"; ev.tone = "fumble"; }
-      else if (targets.length === 1 && targets[0].ac != null && ev.total != null) {
-        const hit = ev.total >= targets[0].ac;
-        ev.verdict = hit ? "ПОПАДАНИЕ" : "ПРОМАХ"; ev.tone = hit ? "hit" : "miss";
-        if (game.user.isGM) ev.sub = `КД ${targets[0].ac}`;
-      } else if (targets.length > 1 && ev.total != null) {
-        for (const t of targets) if (t.ac != null) t.mark = ev.total >= t.ac ? "hit" : "miss";
+      const known = targets.filter(t => t.ac != null);
+      let miss = null;                                   // null - исход неизвестен (нет целей или бросок скрыт)
+      if (roll?.isCritical) { ev.verdict = "КРИТ!"; ev.tone = "crit"; miss = false; for (const t of targets) t.mark = "hit"; }
+      else if (roll?.isFumble) { ev.verdict = "КРИТИЧЕСКИЙ ПРОМАХ"; ev.tone = "fumble"; miss = true; for (const t of targets) t.mark = "miss"; }
+      else if (known.length && ev.total != null) {
+        for (const t of known) t.mark = ev.total >= t.ac ? "hit" : "miss";
+        const hits = known.filter(t => t.mark === "hit").length;
+        miss = hits === 0;
+        if (miss) { ev.verdict = "ПРОМАХ"; ev.tone = "miss"; }
+        else if (hits === known.length) { ev.verdict = "ПОПАДАНИЕ"; ev.tone = "hit"; }
+        else { ev.verdict = `ПОПАЛ ПО ${hits} ИЗ ${known.length}`; ev.tone = "hit"; }
+        if (game.user.isGM && targets.length === 1) ev.sub = `КД ${targets[0].ac}`;
       }
+      noteAttack(ev, miss === true);                   // исход неизвестен - считаем, что не промах, и стираем старую запись
+      if (!S("ev-attack")) return null;
       break;
     }
     case "damage": case "healing": {
       if (!S("ev-damage")) return null;
       const heal = kind === "healing" || (roll?.options?.type && ["healing", "temphp"].includes(roll.options.type));
+      if (!heal && S("hideMissDamage") && missedAttack(ev)) return null;   // атака промахнулась - урон не показываем
       const types = [...new Set((message.rolls ?? [roll]).map(r => r?.options?.type).filter(Boolean))]
         .map(t => loc(CONFIG.DND5E.damageTypes?.[t]?.label ?? CONFIG.DND5E.healingTypes?.[t]?.label) || t);
       ev.title = heal ? `Лечение · ${item?.name ?? ""}` : `Урон · ${item?.name ?? ""}`;
@@ -289,7 +311,7 @@ const Splash = {
     const el = this.root();
     this.cur = ev;
     const card = document.createElement("div");
-    card.className = `as-card as-${ev.tone}${merge ? " as-merge" : ""}`;
+    card.className = `as-card as-${ev.tone}${merge ? " as-merge" : ""}${ev.banner ? " as-bannercard" : ""}`;
     card.innerHTML = render(ev);
     const old = el.querySelector(".as-card");
     if (old) { old.classList.add("as-out"); setTimeout(() => old.remove(), 260); }
@@ -297,7 +319,7 @@ const Splash = {
     document.getElementById("as-veil")?.classList.toggle("on", S("layout") === "big");
     requestAnimationFrame(() => card.classList.add("as-in"));
     clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.next(), S("duration") * 1000);
+    this.timer = setTimeout(() => this.next(), (Number(ev.duration) > 0 ? Number(ev.duration) : S("duration")) * 1000);
   },
   hide() {
     document.getElementById("as-veil")?.classList.remove("on");
@@ -308,6 +330,9 @@ const Splash = {
 };
 
 function render(ev) {
+  // кадр-картинка: показываем готовое изображение целиком (например, карточку энкаунтера)
+  if (ev.banner) return `<img class="as-banner" src="${esc(ev.banner)}" alt="${esc(ev.title ?? "")}">`;
+  if (!ev.actor) ev.actor = { name: "", img: null };
   const face = (p, cls = "") => `<div class="as-face ${cls}"><div class="as-ring">${p.img ? `<img src="${esc(p.img)}" alt="">` : "<span>?</span>"}</div><b>${esc(p.name)}</b></div>`;
   const tg = ev.targets.length ? `<div class="as-vs">⚔</div><div class="as-targets">${ev.targets.map(t =>
     face(t, t.mark ? `as-t-${t.mark}` : "")).join("")}</div>` : "";
@@ -323,12 +348,83 @@ function render(ev) {
     ${tg}`;
 }
 
+/* ================================================================ окно хода */
+
+const Turn = {
+  el: null, drag: null,
+  wants() { const a = S("audience"); return S("turnCard") && a !== "off" && !(a === "gm" && !game.user.isGM); },
+  place(x, y) {
+    const w = this.el.offsetWidth || 300, h = this.el.offsetHeight || 96;
+    const nx = Math.round(Math.min(Math.max(0, x), Math.max(0, window.innerWidth - w)));
+    const ny = Math.round(Math.min(Math.max(0, y), Math.max(0, window.innerHeight - h)));
+    this.el.style.left = nx + "px"; this.el.style.top = ny + "px";
+    return { x: nx, y: ny };
+  },
+  root() {
+    if (this.el) return this.el;
+    const el = this.el = document.createElement("div");
+    el.id = "as-turn";
+    document.body.appendChild(el);
+    const pos = S("turnPos") ?? {};
+    this.place(Number(pos.x) || 24, Number(pos.y) || 140);
+    // перетаскивание: тянем за любое место окна, положение запоминается на этом компьютере
+    el.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      const r = el.getBoundingClientRect();
+      this.drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, pos: null };
+      el.setPointerCapture?.(e.pointerId); el.classList.add("as-dragging"); e.preventDefault();
+    });
+    el.addEventListener("pointermove", (e) => { if (this.drag) this.drag.pos = this.place(e.clientX - this.drag.dx, e.clientY - this.drag.dy); });
+    const drop = (e) => {
+      if (!this.drag) return;
+      const pos = this.drag.pos; this.drag = null;
+      el.releasePointerCapture?.(e.pointerId); el.classList.remove("as-dragging");
+      if (pos) game.settings.set(MID, "turnPos", pos);
+    };
+    el.addEventListener("pointerup", drop); el.addEventListener("pointercancel", drop);
+    el.addEventListener("dblclick", () => this.hide());
+    return el;
+  },
+  who(c) {
+    if (!c) return null;
+    if (c.hidden && !game.user.isGM) return { name: "???", img: null };
+    return { name: c.name ?? c.token?.name ?? c.actor?.name ?? "", img: portraitOf(c.actor, c.token) ?? c.img };
+  },
+  update(pop) {
+    const combat = game.combat;
+    if (!this.wants() || !combat?.started || !combat.combatant) return this.hide();
+    const el = this.root();
+    const cur = this.who(combat.combatant);
+    const order = combat.turns ?? [];
+    let next = null;
+    for (let i = 1; i < order.length; i++) { const c = order[(combat.turn + i) % order.length]; if (c && !c.isDefeated) { next = this.who(c); break; } }
+    el.innerHTML = `<div class="as-turn-ring">${cur.img ? `<img src="${esc(cur.img)}" alt="">` : "<span>?</span>"}</div>
+      <div class="as-turn-text"><div class="as-turn-round">Раунд ${Number(combat.round) || 1}</div><div class="as-turn-name">${esc(cur.name)}</div>
+      <div class="as-turn-next">${next && next.name !== cur.name ? `следующий: ${esc(next.name)}` : "ходит"}</div></div>`;
+    el.classList.add("as-on");
+    if (pop) { el.classList.remove("as-pop"); void el.offsetWidth; el.classList.add("as-pop"); }
+  },
+  hide() { this.el?.classList.remove("as-on", "as-pop"); }
+};
+
+Hooks.on("updateCombat", (combat, changed) => {
+  if (combat.id !== game.combat?.id) return;
+  if ("turn" in changed || "round" in changed || "active" in changed) Turn.update(true);
+});
+Hooks.on("deleteCombat", () => Turn.update(false));
+Hooks.on("updateCombatant", () => Turn.update(false));
+Hooks.on("deleteCombatant", () => Turn.update(false));
+Hooks.once("ready", () => Turn.update(false));
+
 /* ================================================================ API */
 
 globalThis.ActionSplash = {
-  /** Показать кадр вручную: ActionSplash.show({ actor:{name,img}, title:"...", verdict:"...", tone:"crit" }) */
+  /** Показать кадр вручную: ActionSplash.show({ actor:{name,img}, title:"...", verdict:"...", tone:"crit", duration: 6 })
+   *  Кадр-картинка целиком: ActionSplash.show({ banner: "worlds/мир/карточка.webp", duration: 8 }). Кадр виден только на том клиенте, где вызван. */
   show: (ev) => Splash.push({ id: foundry.utils.randomID(), group: foundry.utils.randomID(), targets: [], tone: "neutral", ...ev }),
   skip: () => Splash.skip(),
+  /** Перерисовать окно хода (например, после смены настроек) */
+  turn: () => Turn.update(true),
   /** Проверка вида кадров */
   demo() {
     const a = canvas.tokens?.controlled[0]?.actor ?? game.user.character ?? game.actors.contents[0];
