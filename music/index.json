@@ -1,0 +1,129 @@
+[
+ {
+  "name": "01 Сбор и заставка",
+  "sounds": [
+   {
+    "name": "Master of the Feast - Kevin MacLeod",
+    "file": "sbor/master-of-the-feast.mp3"
+   },
+   {
+    "name": "Minstrel Guild - Kevin MacLeod",
+    "file": "sbor/minstrel-guild.mp3"
+   },
+   {
+    "name": "Folk Round - Kevin MacLeod",
+    "file": "sbor/folk-round.mp3"
+   }
+  ]
+ },
+ {
+  "name": "Энк: Кран камеры",
+  "sounds": [
+   {
+    "name": "Movement Proposition - Kevin MacLeod",
+    "file": "kran/movement-proposition.mp3"
+   },
+   {
+    "name": "Volatile Reaction - Kevin MacLeod",
+    "file": "kran/volatile-reaction.mp3"
+   },
+   {
+    "name": "Exhilarate - Kevin MacLeod",
+    "file": "kran/exhilarate.mp3"
+   }
+  ]
+ },
+ {
+  "name": "Энк: Софит",
+  "sounds": [
+   {
+    "name": "Heroic Age - Kevin MacLeod",
+    "file": "sofit/heroic-age.mp3"
+   },
+   {
+    "name": "Call to Adventure - Kevin MacLeod",
+    "file": "sofit/call-to-adventure.mp3"
+   },
+   {
+    "name": "Noble Race - Kevin MacLeod",
+    "file": "sofit/noble-race.mp3"
+   }
+  ]
+ },
+ {
+  "name": "Энк: Напортачил со звуком",
+  "sounds": [
+   {
+    "name": "Sneaky Snitch - Kevin MacLeod",
+    "file": "zvuk/sneaky-snitch.mp3"
+   },
+   {
+    "name": "Scheming Weasel faster - Kevin MacLeod",
+    "file": "zvuk/scheming-weasel-faster.mp3"
+   },
+   {
+    "name": "Fluffing a Duck - Kevin MacLeod",
+    "file": "zvuk/fluffing-a-duck.mp3"
+   }
+  ]
+ },
+ {
+  "name": "Энк: Что слышит мастер",
+  "sounds": [
+   {
+    "name": "Bushwick Tarantella - Kevin MacLeod",
+    "file": "master/bushwick-tarantella.mp3"
+   },
+   {
+    "name": "Gaslamp Funworks - Kevin MacLeod",
+    "file": "master/gaslamp-funworks.mp3"
+   },
+   {
+    "name": "Look Busy - Kevin MacLeod",
+    "file": "master/look-busy.mp3"
+   }
+  ]
+ },
+ {
+  "name": "Энк: Эррата",
+  "sounds": [
+   {
+    "name": "Killers - Kevin MacLeod",
+    "file": "errata/killers.mp3"
+   },
+   {
+    "name": "Stormfront - Kevin MacLeod",
+    "file": "errata/stormfront.mp3"
+   },
+   {
+    "name": "Achilles - Kevin MacLeod",
+    "file": "errata/achilles.mp3"
+   }
+  ]
+ },
+ {
+  "name": "Энк: Прямой эфир",
+  "sounds": [
+   {
+    "name": "Five Armies - Kevin MacLeod",
+    "file": "efir/five-armies.mp3"
+   },
+   {
+    "name": "Prelude and Action - Kevin MacLeod",
+    "file": "efir/prelude-and-action.mp3"
+   },
+   {
+    "name": "Clash Defiant - Kevin MacLeod",
+    "file": "efir/clash-defiant.mp3"
+   },
+   {
+    "name": "Black Vortex - Kevin MacLeod",
+    "file": "efir/black-vortex.mp3"
+   },
+   {
+    "name": "Crusade - Kevin MacLeod",
+    "file": "efir/crusade.mp3"
+   }
+  ]
+ }
+]
