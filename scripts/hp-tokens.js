@@ -2,6 +2,7 @@
    Ступени: ранен (75% и ниже), тяжело ранен (50% и ниже), при смерти (25% и ниже), повержен (0).
    Картинки берутся из настройки актёра (кнопка с сердцем на панели токена) или по имени файла рядом с обычной картинкой:
    hero.webp -> hero_75.webp, hero_50.webp, hero_25.webp, hero_0.webp; либо папка героя с файлами 100, 75, 50, 25, 0 (токену ставится 100).
+   Расширения могут отличаться: у анимированного токена 100.webm раненые арты могут быть 75.webp, 50.webp и так далее.
    Чего нет - пропускается, берётся ближайшая более здоровая ступень.
    Оповещения на весь экран у всех игроков: упал до 50% и ниже, до 25% и ниже, до нуля (минута молчания), поднялся обратно, вылечен до 100%.
    Срабатывают только при переходе порога, порог 75% не объявляется. */
@@ -33,12 +34,17 @@ export function chain(stage) {
   return STAGES.slice(0, STAGES.indexOf(stage) + 1).reverse();
 }
 
-export function named(base, stage) {
+const EXTS = [".webp", ".png", ".jpg", ".jpeg", ".webm"];
+const isVideo = (p) => /\.(webm|mp4|m4v|ogv)(\?.*)?$/i.test(p ?? "");
+
+/* где искать файл ступени: сначала то же расширение, что у обычной картинки, потом остальные (у анимированного токена 100.webm раненые арты могут быть webp) */
+export function candidates(base, stage) {
   const m = /^(.*?)(\.[a-z0-9]+)(\?.*)?$/i.exec(base ?? "");
-  if (!m) return null;
-  if (/(^|\/)100$/.test(m[1])) return `${m[1].slice(0, -3)}${stage}${m[2]}`;      // папка героя: 100.png -> 50.png
-  return `${m[1]}_${stage}${m[2]}`;
+  if (!m) return [];
+  const stem = /(^|\/)100$/.test(m[1]) ? `${m[1].slice(0, -3)}${stage}` : `${m[1]}_${stage}`;      // папка героя: 100.png -> 50.png; иначе hero.png -> hero_50.png
+  return [m[2], ...EXTS.filter((e) => e !== m[2].toLowerCase())].map((e) => stem + e);
 }
+export const named = (base, stage) => candidates(base, stage)[0] ?? null;
 
 async function has(path) {
   if (!path) return false;
@@ -54,7 +60,7 @@ export async function pick(actor, base, stage) {
   const byName = game.settings.get(MID, "byName");
   for (const st of chain(stage)) {
     if (own[st]) return own[st];
-    if (byName) { const p = named(base, st); if (await has(p)) return p; }
+    if (byName) for (const p of candidates(base, st)) if (await has(p)) return p;
   }
   return base;
 }
@@ -104,7 +110,7 @@ function next() {
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const veil = document.createElement("div");
   veil.className = `hpt-veil hpt-${ev.tone}`;
-  veil.innerHTML = `<div class="hpt-card">${ev.img ? `<img class="hpt-art" src="${esc(ev.img)}" alt="">` : ""}<div class="hpt-text"><div class="hpt-name">${esc(ev.name)}</div><div class="hpt-line">${esc(ev.line)}</div></div></div>`;
+  veil.innerHTML = `<div class="hpt-card">${!ev.img ? "" : isVideo(ev.img) ? `<video class="hpt-art" src="${esc(ev.img)}" autoplay loop muted playsinline></video>` : `<img class="hpt-art" src="${esc(ev.img)}" alt="">`}<div class="hpt-text"><div class="hpt-name">${esc(ev.name)}</div><div class="hpt-line">${esc(ev.line)}</div></div></div>`;
   veil.addEventListener("click", () => close());
   document.body.appendChild(veil);
   let done = false;
