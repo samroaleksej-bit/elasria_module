@@ -1,0 +1,81 @@
+.al-overlay {
+  position: fixed; inset: 0; z-index: 10000;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none; perspective: 1400px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, 0) 62%);
+  animation: al-fade .35s ease-out both;
+}
+.al-overlay.al-out { animation: al-fade .45s ease-in reverse both; }
+.al-overlay.al-out .al-card { animation: al-leave .45s ease-in both; }
+
+.al-card {
+  position: relative; width: 340px; height: 500px;
+  pointer-events: auto; cursor: pointer;
+  transform-style: preserve-3d;
+  animation: al-enter 1.5s cubic-bezier(.2, .8, .2, 1) both;
+}
+.al-face {
+  position: absolute; inset: 0; border-radius: 18px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border: 3px solid var(--al-color);
+  box-shadow: 0 0 34px color-mix(in srgb, var(--al-color) 60%, transparent), 0 18px 50px rgba(0, 0, 0, .7);
+  overflow: hidden;
+}
+.al-back {
+  transform: rotateY(180deg);
+  display: flex; align-items: center; justify-content: center;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .04) 0 12px, transparent 12px 24px),
+    linear-gradient(160deg, #2a2014, #0f0c08);
+}
+.al-back-mark {
+  font: 700 54px/1 "Modesto Condensed", "Palatino Linotype", serif;
+  letter-spacing: 8px; color: #e3c26a;
+  padding: 26px 30px; border: 2px solid #e3c26a88; border-radius: 12px;
+  text-shadow: 0 0 18px #e3c26a88;
+}
+.al-front {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 18px 20px 20px; gap: 12px; color: #f3ead6; text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 34%, color-mix(in srgb, var(--al-color) 34%, transparent), transparent 62%),
+    linear-gradient(170deg, #241d16, #0e0b09);
+}
+.al-top {
+  font: 700 15px/1 "Signika", sans-serif; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--al-color);
+}
+.al-img {
+  width: 200px; height: 200px; flex: none; border-radius: 16px;
+  border: 2px solid color-mix(in srgb, var(--al-color) 70%, #000);
+  background: #0008; overflow: hidden;
+  animation: al-pop .6s 1.15s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+.al-img img { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+.al-name {
+  flex: 1; display: flex; align-items: center;
+  font: 700 27px/1.15 "Modesto Condensed", "Palatino Linotype", serif;
+  text-shadow: 0 2px 6px #000;
+}
+.al-rarity {
+  font: 600 13px/1 "Signika", sans-serif; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--al-color); padding: 6px 14px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--al-color) 60%, transparent);
+}
+.al-hero {
+  display: flex; align-items: center; gap: 10px; width: 100%; justify-content: center;
+  padding-top: 12px; border-top: 1px solid #ffffff22;
+  font: 400 17px/1.2 "Signika", sans-serif; color: #d8cfbb;
+}
+.al-hero img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid #e3c26a; }
+.al-hero b { color: #fff; }
+
+@keyframes al-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes al-enter {
+  0%   { transform: translateY(70vh) rotateY(180deg) scale(.5); }
+  45%  { transform: translateY(0) rotateY(180deg) scale(1); }
+  62%  { transform: translateY(0) rotateY(180deg) scale(1.04); }
+  100% { transform: translateY(0) rotateY(0deg) scale(1); }
+}
+@keyframes al-leave { to { transform: translateY(-30px) scale(.9); opacity: 0; } }
+@keyframes al-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }

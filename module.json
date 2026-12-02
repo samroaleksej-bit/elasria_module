@@ -1,0 +1,14 @@
+{
+  "id": "arena-loot",
+  "title": "Арена: лут",
+  "description": "Когда герой забирает предмет из макроса «Рандом лут», на экране разворачивается карточка с предметом, а сам предмет блокируется в таблице и второй раз не выпадает. Кто видит карточку - настройка мира.",
+  "version": "1.0.0",
+  "authors": [{ "name": "Verlierboy", "url": "https://t.me/circleofdms" }],
+  "compatibility": { "minimum": "13", "verified": "13" },
+  "esmodules": ["scripts/arena-loot.js"],
+  "styles": ["styles/arena-loot.css"],
+  "socket": true,
+  "url": "https://github.com/samroaleksej-bit/elasria_module/tree/arena-loot",
+  "manifest": "https://raw.githubusercontent.com/samroaleksej-bit/elasria_module/arena-loot/module.json",
+  "download": "https://github.com/samroaleksej-bit/elasria_module/archive/refs/heads/arena-loot.zip"
+}

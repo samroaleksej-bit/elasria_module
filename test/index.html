@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Макет: карточка лута</title>
+<link rel="stylesheet" href="../styles/arena-loot.css">
+<style>body{margin:0;height:100vh;background:#3a4a3a url() center/cover;font-family:sans-serif}button{margin:12px;font-size:16px}</style>
+<button onclick="demo('rare')">Редкий</button><button onclick="demo('uncommon')">Необычный</button><button onclick="demo('')">Без редкости</button>
+<pre id="log"></pre>
+<script>
+// заглушки Foundry: мастер, одна таблица с одним предметом
+const log = (s) => document.getElementById('log').textContent += s + '\n';
+const hooks = {};
+window.Hooks = { once: (n, f) => (hooks[n] = f) };
+const settings = {};
+const result = { id: 'r1', drawn: false };
+const table = { uuid: 'RollTable.t1', results: { get: (id) => (id === 'r1' ? result : null) },
+  updateEmbeddedDocuments: async (t, u) => { Object.assign(result, u[0]); log('в таблице: drawn = ' + result.drawn); } };
+window.fromUuid = async () => table;
+window.fromUuidSync = () => ({ isOwner: true });
+window.ui = { notifications: { warn: log, info: log } };
+const mod = {};
+window.game = {
+  user: { id: 'gm', isGM: true },
+  users: { activeGM: { isSelf: true } },
+  tables: [],
+  settings: { register: (m, k, o) => (settings[k] = o.default), get: (m, k) => settings[k] },
+  socket: { on: () => {}, emit: (c, p) => log('socket: ' + p.itemName) },
+  modules: { get: () => mod },
+};
+window.demo = (rarity) => mod.api.taken({
+  actor: { uuid: 'Actor.a', name: 'Катаклизм', img: '' }, table, result, category: '🧪 Расходники',
+  item: { name: 'Зелье огненного дыхания [Potion of Fire Breathing]', img: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%237a2a12'/%3E%3Ccircle cx='5' cy='5' r='3' fill='%23ffb060'/%3E%3C/svg%3E", system: { rarity } },
+});
+</script>
+<script type="module">
+await import('../scripts/arena-loot.js');
+hooks.init(); hooks.ready();
+</script>
