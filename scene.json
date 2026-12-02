@@ -113,7 +113,7 @@
    }
   },
   {
-   "_id": "gEOzdmenCkhvMdga",
+   "_id": "sMpSscDlkrCaqx9v",
    "x": 1450,
    "y": 1450,
    "elevation": 0,
@@ -156,7 +156,7 @@
    }
   },
   {
-   "_id": "9wMxEhh2FDEEtfjg",
+   "_id": "GPmpGXafq0fjzLcz",
    "x": 2150,
    "y": 1450,
    "elevation": 0,
@@ -199,7 +199,7 @@
    }
   },
   {
-   "_id": "SI6bWHtP3fS2qHx6",
+   "_id": "4MyWuUFjsUNPjc01",
    "x": 1450,
    "y": 2150,
    "elevation": 0,
@@ -242,7 +242,7 @@
    }
   },
   {
-   "_id": "mZp0zVZomHFwUbbY",
+   "_id": "0Zb0RLZ5TR9SPofb",
    "x": 2150,
    "y": 2150,
    "elevation": 0,
@@ -280,6 +280,182 @@
      "tags": [
       "ukr",
       "fonar"
+     ]
+    }
+   }
+  },
+  {
+   "_id": "dqryzdaeA6AOSRwL",
+   "x": 930,
+   "y": 897,
+   "elevation": 0,
+   "rotation": 0,
+   "walls": false,
+   "vision": false,
+   "config": {
+    "negative": false,
+    "priority": 0,
+    "alpha": 0.5,
+    "angle": 360,
+    "bright": 18,
+    "color": "#ff6a1a",
+    "coloration": 1,
+    "dim": 35,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 3,
+     "intensity": 5,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   },
+   "hidden": true,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-a"
+     ]
+    }
+   }
+  },
+  {
+   "_id": "n5zYIkN5SMYfQ55J",
+   "x": 2541,
+   "y": 914,
+   "elevation": 0,
+   "rotation": 0,
+   "walls": false,
+   "vision": false,
+   "config": {
+    "negative": false,
+    "priority": 0,
+    "alpha": 0.5,
+    "angle": 360,
+    "bright": 18,
+    "color": "#ff6a1a",
+    "coloration": 1,
+    "dim": 35,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 3,
+     "intensity": 5,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   },
+   "hidden": true,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-b"
+     ]
+    }
+   }
+  },
+  {
+   "_id": "muTtiLOfYczUJ4zI",
+   "x": 2681,
+   "y": 2753,
+   "elevation": 0,
+   "rotation": 0,
+   "walls": false,
+   "vision": false,
+   "config": {
+    "negative": false,
+    "priority": 0,
+    "alpha": 0.5,
+    "angle": 360,
+    "bright": 18,
+    "color": "#ff6a1a",
+    "coloration": 1,
+    "dim": 35,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 3,
+     "intensity": 5,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   },
+   "hidden": true,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-v"
+     ]
+    }
+   }
+  },
+  {
+   "_id": "n3hiEbrUKpCUVl7d",
+   "x": 930,
+   "y": 2703,
+   "elevation": 0,
+   "rotation": 0,
+   "walls": false,
+   "vision": false,
+   "config": {
+    "negative": false,
+    "priority": 0,
+    "alpha": 0.5,
+    "angle": 360,
+    "bright": 18,
+    "color": "#ff6a1a",
+    "coloration": 1,
+    "dim": 35,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 3,
+     "intensity": 5,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   },
+   "hidden": true,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-g"
      ]
     }
    }
@@ -716,7 +892,7 @@
   {
    "_id": "RVdD53X83RZJzzzz",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Flowers/Flower_Red_B6_1x1.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -728,11 +904,11 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 1400,
-   "y": 1400,
-   "rotation": 0,
+   "width": 80,
+   "height": 80,
+   "x": 2150,
+   "y": 2339,
+   "rotation": 215,
    "alpha": 1,
    "hidden": false,
    "locked": true,
@@ -750,7 +926,54 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-lamp"
+      "ukr-flower"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "gEOzdmenCkhvMdga",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Flowers/Flower_Pink_G3_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 80,
+   "height": 80,
+   "x": 2258,
+   "y": 2565,
+   "rotation": 130,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 20,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-flower"
      ]
     }
    },
@@ -762,6 +985,1557 @@
   },
   {
    "_id": "KjIg8xNbe3nNyjOq",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A1_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2274,
+   "y": 2366,
+   "rotation": 215,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 22,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "9wMxEhh2FDEEtfjg",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A9_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2137,
+   "y": 2285,
+   "rotation": 100,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 24,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "VvVqE1SkHbn88Hxj",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A3_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2208,
+   "y": 2353,
+   "rotation": 97,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 26,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "SI6bWHtP3fS2qHx6",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Flowers/Flower_Red_G3_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 80,
+   "height": 80,
+   "x": 1370,
+   "y": 2420,
+   "rotation": 78,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 28,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-flower"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "kwXoIIXGvOoNZYW2",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Flowers/Flower_Pink_J3_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 80,
+   "height": 80,
+   "x": 1396,
+   "y": 2640,
+   "rotation": 294,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 30,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-flower"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "mZp0zVZomHFwUbbY",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A10_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 1419,
+   "y": 2525,
+   "rotation": 318,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 32,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "rEqmSM9wCZ7Uw9xf",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A4_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 1384,
+   "y": 2567,
+   "rotation": 298,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 34,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "ogoEmvnEN5N1aE6P",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A9_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 1291,
+   "y": 2365,
+   "rotation": 151,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 36,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "wZPf1Qh6yYTWmE4l",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Flowers/Flower_Red_G3_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 80,
+   "height": 80,
+   "x": 2707,
+   "y": 2204,
+   "rotation": 226,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 38,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-flower"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "BYOvfZ8UzDzV8fUk",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Flowers/Flower_Red_E1_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 80,
+   "height": 80,
+   "x": 2748,
+   "y": 2166,
+   "rotation": 295,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 40,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-flower"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "kibjL5DZPjN0MEQ7",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A9_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2692,
+   "y": 2158,
+   "rotation": 95,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 42,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "wjJJibaZUPgHV7iB",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A5_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2545,
+   "y": 2356,
+   "rotation": 303,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 44,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "3m03nbqnsGpWLuqI",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A1_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2457,
+   "y": 2261,
+   "rotation": 108,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 46,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "A1id6Vw5DQL05HA0",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Flowers/Flower_Pink_A2_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 80,
+   "height": 80,
+   "x": 732,
+   "y": 2274,
+   "rotation": 67,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 48,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-flower"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "64GiIjHGb3CXlMaX",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Flowers/Flower_Pink_G3_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 80,
+   "height": 80,
+   "x": 705,
+   "y": 2265,
+   "rotation": 349,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 50,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-flower"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "ZjljENUhJduRHHJE",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A1_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 967,
+   "y": 2352,
+   "rotation": 5,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 52,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "YXg4JdpmrcXgGCJb",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A2_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 975,
+   "y": 2296,
+   "rotation": 209,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 54,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "W56eCuNGMGmSrCGI",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A8_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 725,
+   "y": 2088,
+   "rotation": 138,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 56,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "ZEG8pSH4487q7J58",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Flowers/Flower_Red_E1_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 80,
+   "height": 80,
+   "x": 2565,
+   "y": 1495,
+   "rotation": 214,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 58,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-flower"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "m1CiAhzCueQpBenQ",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Flowers/Flower_Red_B6_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 80,
+   "height": 80,
+   "x": 2734,
+   "y": 1559,
+   "rotation": 26,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 60,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-flower"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "tYh5Xj8TPQxjq4i9",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A1_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2766,
+   "y": 1236,
+   "rotation": 8,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 62,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "DoV8gz4FkQ1okTBG",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A2_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2844,
+   "y": 1437,
+   "rotation": 205,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 64,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "zvAmwufUxbvJDCTb",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A1_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2625,
+   "y": 1487,
+   "rotation": 147,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 66,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "yvHNsG9eh6Yo4gfq",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Flowers/Flower_Red_E1_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 80,
+   "height": 80,
+   "x": 2003,
+   "y": 1398,
+   "rotation": 282,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 68,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-flower"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "rc5XlrWi0B26R08q",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Flowers/Flower_Red_E1_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 80,
+   "height": 80,
+   "x": 2038,
+   "y": 1237,
+   "rotation": 339,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 70,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-flower"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "zjI6GKFSufrdZSlB",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A4_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2053,
+   "y": 1498,
+   "rotation": 100,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 72,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "5er8bOfZqfM2oeq3",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A10_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2181,
+   "y": 1480,
+   "rotation": 15,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 74,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "hDavJA76rNicHTp8",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A1_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2292,
+   "y": 1365,
+   "rotation": 30,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 76,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "hkqdlm7tOtHWnsCG",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Flowers/Flower_Pink_J3_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 80,
+   "height": 80,
+   "x": 625,
+   "y": 1274,
+   "rotation": 231,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 78,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-flower"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "RlrwZbqcabUGJmGE",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Flowers/Flower_Pink_B12_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 80,
+   "height": 80,
+   "x": 870,
+   "y": 1440,
+   "rotation": 46,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 80,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-flower"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "p7CgQ0PBQFI14zGt",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A3_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 804,
+   "y": 1498,
+   "rotation": 322,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 82,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "Snovm14TUOizwd1i",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Long_Grass/Long_Grass_Green_A10_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 865,
+   "y": 1209,
+   "rotation": 238,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 84,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-grass"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "aeOV4qBkdfQ1y3GQ",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 1400,
+   "y": 1400,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 86,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-lamp"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "Jupc94tnwlavyfEr",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
     "scaleX": 1,
@@ -784,7 +2558,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 20,
+   "sort": 88,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -808,7 +2582,7 @@
    }
   },
   {
-   "_id": "VvVqE1SkHbn88Hxj",
+   "_id": "bttOofL9H2WjQ5TY",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
     "scaleX": 1,
@@ -831,7 +2605,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 22,
+   "sort": 90,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -855,7 +2629,7 @@
    }
   },
   {
-   "_id": "kwXoIIXGvOoNZYW2",
+   "_id": "T5GOBUSZGi6HWGK1",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
     "scaleX": 1,
@@ -878,7 +2652,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 24,
+   "sort": 92,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -902,101 +2676,7 @@
    }
   },
   {
-   "_id": "rEqmSM9wCZ7Uw9xf",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Structures/Statues/Simple_Shapes/Statue_Stone_Earthy_Obelisk_A_2x2.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 200,
-   "height": 200,
-   "x": 1700,
-   "y": 630,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 26,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-obelisk"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "wjJJibaZUPgHV7iB",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Structures/Statues/Simple_Shapes/Statue_Stone_Earthy_Obelisk_A_2x2.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 200,
-   "height": 200,
-   "x": 1700,
-   "y": 2770,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 28,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-obelisk"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "YXg4JdpmrcXgGCJb",
+   "_id": "ciOx9gy1CJdObOIR",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_A_1x1.webp",
     "scaleX": 1,
@@ -1019,7 +2699,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 30,
+   "sort": 94,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -1043,54 +2723,7 @@
    }
   },
   {
-   "_id": "W56eCuNGMGmSrCGI",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_C_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 1290,
-   "y": 640,
-   "rotation": 30,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 32,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-barrel"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "ZEG8pSH4487q7J58",
+   "_id": "pFqaDZeV7G5IfQHe",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
     "scaleX": 1,
@@ -1113,7 +2746,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 34,
+   "sort": 96,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -1137,9 +2770,9 @@
    }
   },
   {
-   "_id": "m1CiAhzCueQpBenQ",
+   "_id": "VVEqZe2qpUWnoVPD",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+    "src": "fa-nexus-assets/Mountain/!Wilderness/Decor/Rocks/Boulders/Boulder_Stone_Earthy_C17_2x2.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -1151,110 +2784,16 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 1220,
-   "y": 910,
-   "rotation": -5,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 36,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-crate"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "tYh5Xj8TPQxjq4i9",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_E_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 1210,
-   "y": 990,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 38,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-barrel"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "DoV8gz4FkQ1okTBG",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Combat/Weapons/Weapon_Racks/Weapon_Rack_Wood_Dark_B3_1x2.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
+   "width": 200,
    "height": 200,
-   "x": 800,
-   "y": 1190,
-   "rotation": 90,
+   "x": 1300,
+   "y": 790,
+   "rotation": 60,
    "alpha": 1,
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 40,
+   "sort": 98,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -1267,7 +2806,7 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-rack"
+      "ukr-boulder"
      ]
     }
    },
@@ -1278,9 +2817,9 @@
    }
   },
   {
-   "_id": "zvAmwufUxbvJDCTb",
+   "_id": "687neLfjVHq8xiM0",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Combat/Targets_and_Dummies/Training_Dummies/Martial_Arts_Training_Dummy_Wood_Dark_A2_1x1.webp",
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Decor/Rocks/Rock_Stone_Mossy_C8_1x1.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -1294,14 +2833,14 @@
    },
    "width": 100,
    "height": 100,
-   "x": 630,
-   "y": 1270,
-   "rotation": 20,
+   "x": 1310,
+   "y": 950,
+   "rotation": 200,
    "alpha": 1,
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 42,
+   "sort": 100,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -1314,7 +2853,7 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-dummy"
+      "ukr-rock"
      ]
     }
    },
@@ -1325,9 +2864,9 @@
    }
   },
   {
-   "_id": "yvHNsG9eh6Yo4gfq",
+   "_id": "OGr4hTxoF54Fzbka",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Combat/Targets_and_Dummies/Training_Dummies/Martial_Arts_Training_Dummy_Wood_Dark_A4_1x1.webp",
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Bushes/Bush_Green_A5_2x2.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -1339,16 +2878,16 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 670,
-   "y": 1390,
-   "rotation": -30,
+   "width": 200,
+   "height": 200,
+   "x": 1190,
+   "y": 1000,
+   "rotation": 30,
    "alpha": 1,
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 44,
+   "sort": 102,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -1361,7 +2900,7 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-dummy"
+      "ukr-bush"
      ]
     }
    },
@@ -1372,7 +2911,7 @@
    }
   },
   {
-   "_id": "rc5XlrWi0B26R08q",
+   "_id": "8FRCztUjAwyuh1va",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
     "scaleX": 1,
@@ -1391,1369 +2930,6 @@
    "x": 2080,
    "y": 870,
    "rotation": 4,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 46,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-crate"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "zjI6GKFSufrdZSlB",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 2070,
-   "y": 970,
-   "rotation": -9,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 48,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-crate"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "5er8bOfZqfM2oeq3",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_B_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 2080,
-   "y": 1060,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 50,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-barrel"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "hDavJA76rNicHTp8",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_D_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 2220,
-   "y": 1170,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 52,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-barrel"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "hkqdlm7tOtHWnsCG",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_F_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 2300,
-   "y": 1180,
-   "rotation": 45,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 54,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-barrel"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "RlrwZbqcabUGJmGE",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 2650,
-   "y": 1170,
-   "rotation": 12,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 56,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-crate"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "p7CgQ0PBQFI14zGt",
-   "texture": {
-    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Bushes/Bush_Green_A6_2x2.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 200,
-   "height": 200,
-   "x": 2830,
-   "y": 800,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 58,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-bush"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "Snovm14TUOizwd1i",
-   "texture": {
-    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Bushes/Bush_Green_A4_2x2.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 200,
-   "height": 200,
-   "x": 2830,
-   "y": 1020,
-   "rotation": 120,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 60,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-bush"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "aeOV4qBkdfQ1y3GQ",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Tables/Rectangle_Tables/Filled/Table_Rectangle_Wood_Dark_Filled_A1_2x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 200,
-   "height": 100,
-   "x": 2550,
-   "y": 1410,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 62,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-table2"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "sMpSscDlkrCaqx9v",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Stools/Stool_Wood_Dark_A_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 2470,
-   "y": 1410,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 64,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-stool"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "Jupc94tnwlavyfEr",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Tables/Rectangle_Tables/Filled/Table_Rectangle_Wood_Dark_Filled_B1_2x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 200,
-   "height": 100,
-   "x": 2740,
-   "y": 2090,
-   "rotation": 90,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 66,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-table2"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "GPmpGXafq0fjzLcz",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_C_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 2800,
-   "y": 1930,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 68,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-barrel"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "bttOofL9H2WjQ5TY",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 2880,
-   "y": 1410,
-   "rotation": 15,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 70,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-crate"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "4MyWuUFjsUNPjc01",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Tables/Bars_and_Counters/Bar_Wood_Dark_A1_5x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 500,
-   "height": 100,
-   "x": 650,
-   "y": 1420,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 72,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-bar"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "T5GOBUSZGi6HWGK1",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Stools/Stool_Wood_Dark_B_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 700,
-   "y": 1510,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 74,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-stool"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "0Zb0RLZ5TR9SPofb",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Stools/Stool_Wood_Dark_A_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 850,
-   "y": 1520,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 76,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-stool"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "ciOx9gy1CJdObOIR",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Stools/Stool_Wood_Dark_B_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 1000,
-   "y": 1510,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 78,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-stool"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "pFqaDZeV7G5IfQHe",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Tables/Round_Tables/Filled/Table_Round_Wood_Dark_Filled_B1_2x2.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 200,
-   "height": 200,
-   "x": 720,
-   "y": 2020,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 80,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-round"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "VVEqZe2qpUWnoVPD",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Chairs/Chair_Wood_Dark_A_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 640,
-   "y": 2070,
-   "rotation": 90,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 82,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-chair"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "F2yeE6RsXcNOPmeM",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Chairs/Chair_Wood_Dark_C_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 770,
-   "y": 2200,
-   "rotation": 180,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 84,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-chair"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "jvqPVStNKiaEdFrR",
-   "texture": {
-    "src": "fa-nexus-assets/Mountain/!Wilderness/Decor/Rocks/Boulders/Boulder_Stone_Earthy_C17_2x2.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 200,
-   "height": 200,
-   "x": 2100,
-   "y": 1290,
-   "rotation": 140,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 86,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-boulder"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "8FRCztUjAwyuh1va",
-   "texture": {
-    "src": "fa-nexus-assets/Woodlands/!Wilderness/Decor/Rocks/Rock_Stone_Mossy_C20_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 2260,
-   "y": 1400,
-   "rotation": 60,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 88,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-rock"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "uWv1zh87mTa5Vsqx",
-   "texture": {
-    "src": "fa-nexus-assets/Mountain/!Wilderness/Decor/Rocks/Boulders/Boulder_Stone_Earthy_C17_2x2.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 200,
-   "height": 200,
-   "x": 2530,
-   "y": 2100,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 90,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-boulder"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "kEAvstqVVPqzPptE",
-   "texture": {
-    "src": "fa-nexus-assets/Woodlands/!Wilderness/Decor/Rocks/Rock_Stone_Mossy_C7_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 2470,
-   "y": 2210,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 92,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-rock"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "JQzhkPkenG5ZFJoC",
-   "texture": {
-    "src": "fa-nexus-assets/Mountain/!Wilderness/Decor/Rocks/Boulders/Boulder_Stone_Earthy_C17_2x2.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 200,
-   "height": 200,
-   "x": 1300,
-   "y": 770,
-   "rotation": 60,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 94,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-boulder"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "9bicBTW5ZE9LFaez",
-   "texture": {
-    "src": "fa-nexus-assets/Woodlands/!Wilderness/Decor/Rocks/Rock_Stone_Mossy_C8_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 1320,
-   "y": 940,
-   "rotation": 200,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 96,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-rock"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "7770H2DCpYgojjHR",
-   "texture": {
-    "src": "fa-nexus-assets/Woodlands/!Wilderness/Decor/Rocks/Rock_Stone_Mossy_C18_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 1210,
-   "y": 2190,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 98,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-rock"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "g80USP2W5DfJXcaY",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_A_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 2570,
-   "y": 2390,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 100,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-barrel"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "ioK6cPTt9iOqHOBS",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_E_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 2650,
-   "y": 2380,
-   "rotation": 70,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 102,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-barrel"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "WhgetH8LmyqoYMaa",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 2610,
-   "y": 2300,
-   "rotation": 10,
    "alpha": 1,
    "hidden": false,
    "locked": true,
@@ -2782,9 +2958,9 @@
    }
   },
   {
-   "_id": "ItDr9uP14pEHpJpb",
+   "_id": "uWv1zh87mTa5Vsqx",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_B_1x1.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -2798,9 +2974,9 @@
    },
    "width": 100,
    "height": 100,
-   "x": 2230,
-   "y": 2700,
-   "rotation": -6,
+   "x": 2080,
+   "y": 970,
+   "rotation": 0,
    "alpha": 1,
    "hidden": false,
    "locked": true,
@@ -2818,7 +2994,7 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-crate"
+      "ukr-barrel"
      ]
     }
    },
@@ -2829,7 +3005,7 @@
    }
   },
   {
-   "_id": "9ATPtdbmF4RPAfqo",
+   "_id": "ezy3Lex7BWr2drgd",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_D_1x1.webp",
     "scaleX": 1,
@@ -2845,8 +3021,8 @@
    },
    "width": 100,
    "height": 100,
-   "x": 2230,
-   "y": 2810,
+   "x": 2250,
+   "y": 1170,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -2876,9 +3052,9 @@
    }
   },
   {
-   "_id": "QB7xoFcSvTAxRzma",
+   "_id": "1QsO7jprBGumXxY9",
    "texture": {
-    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Trees/Tree_Multicolor1_D8_3x3.webp",
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Bushes/Bush_Green_A6_2x2.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -2890,19 +3066,19 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 300,
-   "height": 300,
-   "x": 2040,
-   "y": 2490,
+   "width": 200,
+   "height": 200,
+   "x": 2830,
+   "y": 800,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
    "locked": true,
-   "elevation": 20,
+   "elevation": 0,
    "sort": 110,
    "occlusion": {
-    "mode": 1,
-    "alpha": 0.25
+    "mode": 0,
+    "alpha": 0
    },
    "restrictions": {
     "light": false,
@@ -2912,7 +3088,7 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-tree"
+      "ukr-bush"
      ]
     }
    },
@@ -2923,9 +3099,9 @@
    }
   },
   {
-   "_id": "ZsV2GenFmtX0moDo",
+   "_id": "B4bZWOz648JJnUfd",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_B_1x1.webp",
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Bushes/Bush_Green_A4_2x2.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -2937,11 +3113,11 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 1220,
-   "y": 2510,
-   "rotation": 0,
+   "width": 200,
+   "height": 200,
+   "x": 2830,
+   "y": 1000,
+   "rotation": 120,
    "alpha": 1,
    "hidden": false,
    "locked": true,
@@ -2959,7 +3135,7 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-barrel"
+      "ukr-bush"
      ]
     }
    },
@@ -2970,9 +3146,9 @@
    }
   },
   {
-   "_id": "qW4sg8NFNl5oFA6Q",
+   "_id": "7UACNWiP3sFd67Ji",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Bushes/Bush_Green_B4_2x2.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -2984,11 +3160,11 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 1220,
-   "y": 2610,
-   "rotation": 7,
+   "width": 200,
+   "height": 200,
+   "x": 2830,
+   "y": 600,
+   "rotation": 200,
    "alpha": 1,
    "hidden": false,
    "locked": true,
@@ -3006,7 +3182,7 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-crate"
+      "ukr-bush"
      ]
     }
    },
@@ -3017,9 +3193,9 @@
    }
   },
   {
-   "_id": "d8Mj7zdnbMjAdTdl",
+   "_id": "kEAvstqVVPqzPptE",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_A_1x1.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -3033,61 +3209,14 @@
    },
    "width": 100,
    "height": 100,
-   "x": 1310,
-   "y": 2580,
-   "rotation": -14,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 0,
-   "sort": 116,
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-crate"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "zC5T4uUhf7kvmlP7",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_F_1x1.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 100,
-   "height": 100,
-   "x": 1210,
-   "y": 2870,
+   "x": 2570,
+   "y": 2390,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 118,
+   "sort": 116,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -3111,56 +3240,9 @@
    }
   },
   {
-   "_id": "HVDctQUy1xvCkgaf",
+   "_id": "JQzhkPkenG5ZFJoC",
    "texture": {
-    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Trees/Tree_Multicolor1_D7_3x3.webp",
-    "scaleX": 1,
-    "scaleY": 1,
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "rotation": 0,
-    "fit": "fill",
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 300,
-   "height": 300,
-   "x": 1280,
-   "y": 2670,
-   "rotation": 40,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "elevation": 20,
-   "sort": 120,
-   "occlusion": {
-    "mode": 1,
-    "alpha": 0.25
-   },
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "ukr-tree"
-     ]
-    }
-   },
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
-   "_id": "rfwA94hJ9WnywX0t",
-   "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Combat/Weapons/Weapon_Racks/Weapon_Rack_Metal_Gray_C4_1x2.webp",
+    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -3173,10 +3255,104 @@
     "alphaThreshold": 0.75
    },
    "width": 100,
+   "height": 100,
+   "x": 2650,
+   "y": 2380,
+   "rotation": 10,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 118,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-crate"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "6vWCBiJmpflvJfup",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Bushes/Bush_Green_A5_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
    "height": 200,
-   "x": 880,
-   "y": 2240,
-   "rotation": 90,
+   "x": 2180,
+   "y": 2820,
+   "rotation": 60,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 120,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-bush"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "xqZKm4bV3AyAVHny",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Bushes/Bush_Green_B4_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
+   "height": 200,
+   "x": 2180,
+   "y": 2660,
+   "rotation": 0,
    "alpha": 1,
    "hidden": false,
    "locked": true,
@@ -3194,7 +3370,762 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-rack"
+      "ukr-bush"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "rvWdFrK9xiRGHOY3",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_F_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 1210,
+   "y": 2880,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 124,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-barrel"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "2nfr5pyzPCB9t203",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 1220,
+   "y": 2790,
+   "rotation": 7,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 126,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-crate"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "9bicBTW5ZE9LFaez",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Bushes/Bush_Green_A6_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
+   "height": 200,
+   "x": 920,
+   "y": 2220,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 128,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-bush"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "7770H2DCpYgojjHR",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Bushes/Bush_Green_A4_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
+   "height": 200,
+   "x": 600,
+   "y": 2220,
+   "rotation": 100,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 130,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-bush"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "g80USP2W5DfJXcaY",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Bushes/Bush_Green_B4_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
+   "height": 200,
+   "x": 580,
+   "y": 1190,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 132,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-bush"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "ioK6cPTt9iOqHOBS",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Bushes/Bush_Green_A5_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
+   "height": 200,
+   "x": 580,
+   "y": 1700,
+   "rotation": 80,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 134,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-bush"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "WhgetH8LmyqoYMaa",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Bushes/Bush_Green_A6_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
+   "height": 200,
+   "x": 2820,
+   "y": 1700,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 136,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-bush"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "ItDr9uP14pEHpJpb",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Bushes/Bush_Green_A4_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
+   "height": 200,
+   "x": 2820,
+   "y": 1460,
+   "rotation": 150,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 138,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-bush"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "9ATPtdbmF4RPAfqo",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Bushes/Bush_Green_B4_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
+   "height": 200,
+   "x": 2820,
+   "y": 1940,
+   "rotation": 40,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 140,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-bush"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "QB7xoFcSvTAxRzma",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Ferns/Fern_Green_A1_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 160,
+   "height": 160,
+   "x": 1180,
+   "y": 1340,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 142,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-fern"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "ZsV2GenFmtX0moDo",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Ferns/Fern_Green_A4_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 160,
+   "height": 160,
+   "x": 2260,
+   "y": 1210,
+   "rotation": 90,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 144,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-fern"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "qW4sg8NFNl5oFA6Q",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Ferns/Fern_Green_A5_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 160,
+   "height": 160,
+   "x": 2250,
+   "y": 2240,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 146,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-fern"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "d8Mj7zdnbMjAdTdl",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Plants/Ferns/Fern_Green_A1_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 160,
+   "height": 160,
+   "x": 1160,
+   "y": 2100,
+   "rotation": 200,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 148,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-fern"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "zC5T4uUhf7kvmlP7",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Tables/Round_Tables/Filled/Table_Round_Wood_Dark_Filled_B1_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
+   "height": 200,
+   "x": 940,
+   "y": 890,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 150,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-round",
+      "vnutri-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "HVDctQUy1xvCkgaf",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Chairs/Chair_Wood_Dark_A_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 990,
+   "y": 820,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 152,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-chair",
+      "vnutri-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "rfwA94hJ9WnywX0t",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Chairs/Chair_Wood_Dark_C_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 870,
+   "y": 940,
+   "rotation": 270,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 154,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-chair",
+      "vnutri-a"
      ]
     }
    },
@@ -3206,6 +4137,1110 @@
   },
   {
    "_id": "0ZBfdTEmxI6CmuxV",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Chairs/Chair_Wood_Dark_B_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 990,
+   "y": 1060,
+   "rotation": 180,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 156,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-chair",
+      "vnutri-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "5EbOApZOXzcycDeZ",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Tables/Rectangle_Tables/Filled/Table_Rectangle_Wood_Dark_Filled_A1_2x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
+   "height": 100,
+   "x": 960,
+   "y": 620,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 158,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-table2",
+      "vnutri-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "6dqmVe5Mvxrv99Nc",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_C_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 610,
+   "y": 610,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 160,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-barrel",
+      "vnutri-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "qVTSu7rtaUWM6ZO8",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 700,
+   "y": 610,
+   "rotation": 6,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 162,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-crate",
+      "vnutri-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "8eb0ogET9D9XyYq6",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_E_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 610,
+   "y": 700,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 164,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-barrel",
+      "vnutri-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "B0Fi7FlaZ7Vt0SXj",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Shelves/Bookshelves/Bookshelf_Wood_Dark_C_2x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
+   "height": 100,
+   "x": 620,
+   "y": 1090,
+   "rotation": 180,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 166,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-shelf2",
+      "vnutri-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "Mpu3uDxYYMfGmzWk",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Decor/Rugs_and_Carpets/Rugs/Circle/Circle_Large/Rug_Circle_Large_DesignA_Red_A1_4x4.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 300,
+   "height": 300,
+   "x": 2550,
+   "y": 810,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 168,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-rugc",
+      "vnutri-b"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "pAePcEJIukB4geqN",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Tables/Round_Tables/Filled/Table_Round_Wood_Dark_Filled_B3_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
+   "height": 200,
+   "x": 2600,
+   "y": 860,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 170,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-round",
+      "vnutri-b"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "fngAFTCloiADN5Rp",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Chairs/Chair_Wood_Dark_D_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2650,
+   "y": 790,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 172,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-chair",
+      "vnutri-b"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "VI2XQWhX1ssrKrxq",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Chairs/Chair_Wood_Dark_A_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2540,
+   "y": 980,
+   "rotation": 240,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 174,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-chair",
+      "vnutri-b"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "VqmCplppjs46Lmue",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Tables/Rectangle_Tables/Filled/Table_Rectangle_Wood_Dark_Filled_B1_2x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
+   "height": 100,
+   "x": 2230,
+   "y": 1020,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 176,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-table2",
+      "vnutri-b"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "zqpGHoPZgPDcgaE4",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Shelves/Bookshelves/Bookshelf_Wood_Dark_C_2x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
+   "height": 100,
+   "x": 2220,
+   "y": 600,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 178,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-shelf2",
+      "vnutri-b"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "0o1C6xc4sohdmM0L",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_B_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2450,
+   "y": 840,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 180,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-barrel",
+      "vnutri-b"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "m7exG3lCMqXXQ8ag",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2200,
+   "y": 840,
+   "rotation": 5,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 182,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-crate",
+      "vnutri-b"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "OMTNwncxvjcnqcMU",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Tables/Bars_and_Counters/Bar_Wood_Dark_A1_5x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 500,
+   "height": 100,
+   "x": 2450,
+   "y": 2880,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 184,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-bar",
+      "vnutri-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "P6n0a0uARxlNtenc",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Stools/Stool_Wood_Dark_A_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2500,
+   "y": 2780,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 186,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-stool",
+      "vnutri-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "YFJEeAgYzQJjOIfP",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Stools/Stool_Wood_Dark_B_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2650,
+   "y": 2770,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 188,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-stool",
+      "vnutri-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "kzSrAsQtA9dtVK4w",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Stools/Stool_Wood_Dark_A_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2800,
+   "y": 2780,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 190,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-stool",
+      "vnutri-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "AAb3XZxPmzUzn8aB",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Tables/Round_Tables/Filled/Table_Round_Wood_Dark_Filled_B2_2x2.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 200,
+   "height": 200,
+   "x": 2430,
+   "y": 2560,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 192,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-round",
+      "vnutri-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "5kBh0fzK4xDXkiad",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Chairs/Chair_Wood_Dark_B_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2600,
+   "y": 2610,
+   "rotation": 90,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 194,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-chair",
+      "vnutri-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "JjPZ6zfKN7xVGkjw",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Chairs/Chair_Wood_Dark_C_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2480,
+   "y": 2510,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 196,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-chair",
+      "vnutri-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "skHk7egyFWZY9Zmt",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_D_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2880,
+   "y": 2520,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 198,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-barrel",
+      "vnutri-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "i18c6EudM7Oyf5TN",
+   "texture": {
+    "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_F_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 100,
+   "height": 100,
+   "x": 2880,
+   "y": 2610,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 0,
+   "sort": 200,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-barrel",
+      "vnutri-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "S05kOY2oNzN2m1El",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Decor/Rugs_and_Carpets/Rugs/Rectangle/Rectangle_Large/Rug_Rectangle_Large_DesignA_Blue_A1_4x3.webp",
     "scaleX": 1,
@@ -3228,7 +5263,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 124,
+   "sort": 202,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -3241,7 +5276,8 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-rug"
+      "ukr-rug",
+      "vnutri-g"
      ]
     }
    },
@@ -3252,7 +5288,7 @@
    }
   },
   {
-   "_id": "5EbOApZOXzcycDeZ",
+   "_id": "Kncz8HkywhjpU05m",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Furniture/Tables/Round_Tables/Filled/Table_Round_Wood_Dark_Filled_B2_2x2.webp",
     "scaleX": 1,
@@ -3275,7 +5311,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 126,
+   "sort": 204,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -3288,7 +5324,8 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-round"
+      "ukr-round",
+      "vnutri-g"
      ]
     }
    },
@@ -3299,7 +5336,7 @@
    }
   },
   {
-   "_id": "6dqmVe5Mvxrv99Nc",
+   "_id": "c4J1WRcQ1uhyMDJ2",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Chairs/Chair_Wood_Dark_B_1x1.webp",
     "scaleX": 1,
@@ -3322,7 +5359,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 128,
+   "sort": 206,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -3335,7 +5372,8 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-chair"
+      "ukr-chair",
+      "vnutri-g"
      ]
     }
    },
@@ -3346,7 +5384,7 @@
    }
   },
   {
-   "_id": "qVTSu7rtaUWM6ZO8",
+   "_id": "OXtPAtLpByQxCGCl",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Chairs/Chair_Wood_Dark_D_1x1.webp",
     "scaleX": 1,
@@ -3369,7 +5407,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 130,
+   "sort": 208,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -3382,7 +5420,8 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-chair"
+      "ukr-chair",
+      "vnutri-g"
      ]
     }
    },
@@ -3393,7 +5432,7 @@
    }
   },
   {
-   "_id": "8eb0ogET9D9XyYq6",
+   "_id": "baNFDpCWNX0D1lZE",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Furniture/Seating/Chairs/Chair_Wood_Dark_A_1x1.webp",
     "scaleX": 1,
@@ -3416,7 +5455,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 132,
+   "sort": 210,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -3429,7 +5468,8 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-chair"
+      "ukr-chair",
+      "vnutri-g"
      ]
     }
    },
@@ -3440,7 +5480,7 @@
    }
   },
   {
-   "_id": "B0Fi7FlaZ7Vt0SXj",
+   "_id": "zgeiwBxfZCGGQccO",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_E_1x1.webp",
     "scaleX": 1,
@@ -3463,7 +5503,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 134,
+   "sort": 212,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -3476,7 +5516,8 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-barrel"
+      "ukr-barrel",
+      "vnutri-g"
      ]
     }
    },
@@ -3487,7 +5528,7 @@
    }
   },
   {
-   "_id": "Mpu3uDxYYMfGmzWk",
+   "_id": "if7UuXUGfdWG5yP8",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
     "scaleX": 1,
@@ -3510,7 +5551,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 136,
+   "sort": 214,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -3523,7 +5564,8 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-crate"
+      "ukr-crate",
+      "vnutri-g"
      ]
     }
    },
@@ -3534,7 +5576,7 @@
    }
   },
   {
-   "_id": "pAePcEJIukB4geqN",
+   "_id": "Yib2eNUS0hmi4Fs9",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_C_1x1.webp",
     "scaleX": 1,
@@ -3557,7 +5599,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 138,
+   "sort": 216,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -3570,7 +5612,8 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-barrel"
+      "ukr-barrel",
+      "vnutri-g"
      ]
     }
    },
@@ -3581,7 +5624,7 @@
    }
   },
   {
-   "_id": "fngAFTCloiADN5Rp",
+   "_id": "Z6YkRYU7oe1wNWqk",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_A_1x1.webp",
     "scaleX": 1,
@@ -3604,7 +5647,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 140,
+   "sort": 218,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -3617,7 +5660,8 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-barrel"
+      "ukr-barrel",
+      "vnutri-g"
      ]
     }
    },
@@ -3628,7 +5672,7 @@
    }
   },
   {
-   "_id": "VI2XQWhX1ssrKrxq",
+   "_id": "u5Nr50DjqG96EnLq",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
     "scaleX": 1,
@@ -3651,7 +5695,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 142,
+   "sort": 220,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -3664,7 +5708,8 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-crate"
+      "ukr-crate",
+      "vnutri-g"
      ]
     }
    },
@@ -3675,7 +5720,7 @@
    }
   },
   {
-   "_id": "VqmCplppjs46Lmue",
+   "_id": "NGpuxcmlzkO7rRu5",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
     "scaleX": 1,
@@ -3698,7 +5743,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 144,
+   "sort": 222,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -3711,7 +5756,8 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-crate"
+      "ukr-crate",
+      "vnutri-g"
      ]
     }
    },
@@ -3722,7 +5768,7 @@
    }
   },
   {
-   "_id": "zqpGHoPZgPDcgaE4",
+   "_id": "ykYYqhXHdO2x93CJ",
    "texture": {
     "src": "fa-nexus-assets/!Core_Settlements/Furniture/Tables/Rectangle_Tables/Filled/Table_Rectangle_Wood_Dark_Filled_B1_2x1.webp",
     "scaleX": 1,
@@ -3745,7 +5791,7 @@
    "hidden": false,
    "locked": true,
    "elevation": 0,
-   "sort": 146,
+   "sort": 224,
    "occlusion": {
     "mode": 0,
     "alpha": 0
@@ -3758,7 +5804,1822 @@
     "tagger": {
      "tags": [
       "ukr",
-      "ukr-table2"
+      "ukr-table2",
+      "vnutri-g"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "HLS45gqIO2zVZxqy",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Trees/Tree_Green_B1_5x5.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 360,
+   "height": 360,
+   "x": 610,
+   "y": 1220,
+   "rotation": 231,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 20,
+   "sort": 226,
+   "occlusion": {
+    "mode": 1,
+    "alpha": 0.25
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-big"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "nxN1Ekia7ZpTjCge",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Trees/Tree_Green_C2_5x5.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 360,
+   "height": 360,
+   "x": 2000,
+   "y": 1220,
+   "rotation": 319,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 20,
+   "sort": 228,
+   "occlusion": {
+    "mode": 1,
+    "alpha": 0.25
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-big"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "tOd4UYETIay2BV6D",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Trees/Tree_Green_B4_5x5.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 360,
+   "height": 360,
+   "x": 2550,
+   "y": 1230,
+   "rotation": 130,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 20,
+   "sort": 230,
+   "occlusion": {
+    "mode": 1,
+    "alpha": 0.25
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-big"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "6SQ1IEE1HSa2bB9U",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Trees/Tree_Green_C5_5x5.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 360,
+   "height": 360,
+   "x": 720,
+   "y": 2090,
+   "rotation": 289,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 20,
+   "sort": 232,
+   "occlusion": {
+    "mode": 1,
+    "alpha": 0.25
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-big"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "26ZWOf0WOOsEgigY",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Trees/Tree_Green_B3_5x5.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 360,
+   "height": 360,
+   "x": 2440,
+   "y": 2030,
+   "rotation": 329,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 20,
+   "sort": 234,
+   "occlusion": {
+    "mode": 1,
+    "alpha": 0.25
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-big"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "SY0l9FLw91GqK8ks",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Trees/Tree_Green_C1_5x5.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 360,
+   "height": 360,
+   "x": 1140,
+   "y": 2380,
+   "rotation": 4,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 20,
+   "sort": 236,
+   "occlusion": {
+    "mode": 1,
+    "alpha": 0.25
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-big"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "CQJVukDCSXqLoivD",
+   "texture": {
+    "src": "fa-nexus-assets/Woodlands/!Wilderness/Flora/Trees/Tree_Green_D2_5x5.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 360,
+   "height": 360,
+   "x": 2020,
+   "y": 2350,
+   "rotation": 116,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "elevation": 20,
+   "sort": 238,
+   "occlusion": {
+    "mode": 1,
+    "alpha": 0.25
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ukr-big"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "OsDbjqMVzaVp62BS",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A9_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 605,
+   "y": 595,
+   "rotation": 293,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 240,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "LVPA2oQUP44XPSL2",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A10_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 240,
+   "height": 240,
+   "x": 930,
+   "y": 630,
+   "rotation": 117,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 242,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "RlPhDBuqOSg5ApYz",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A13_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 595,
+   "y": 895,
+   "rotation": 322,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 244,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "kq2BEDbN2AHRQ73l",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A16_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 240,
+   "height": 240,
+   "x": 920,
+   "y": 920,
+   "rotation": 335,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 246,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "uXay1F6gcqInkTY8",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A27_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 755,
+   "y": 755,
+   "rotation": 102,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 248,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "Hwg2KDInTEGbOY1x",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A34_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 240,
+   "height": 240,
+   "x": 1010,
+   "y": 1010,
+   "rotation": 267,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 250,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "vAV8DnRlzGW7hUNw",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A38_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 755,
+   "y": 535,
+   "rotation": 326,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 252,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "qgotVz89HoZ9zDnk",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A10_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 2175,
+   "y": 595,
+   "rotation": 66,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 254,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-b"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "7XeZZOmEPJUo09jw",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A13_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 240,
+   "height": 240,
+   "x": 2560,
+   "y": 610,
+   "rotation": 341,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 256,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-b"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "O10Y0ADsWJPiX1Ew",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A16_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 2185,
+   "y": 895,
+   "rotation": 117,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 258,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-b"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "rTyRqBRlEaZUZrwp",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A27_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 240,
+   "height": 240,
+   "x": 2570,
+   "y": 910,
+   "rotation": 335,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 260,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-b"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "tuEFBNOfQ5xj7t2y",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A34_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 2375,
+   "y": 745,
+   "rotation": 29,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 262,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-b"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "f0K5uY8iH1wOLaQa",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A38_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 240,
+   "height": 240,
+   "x": 2650,
+   "y": 750,
+   "rotation": 107,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 264,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-b"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "8ePsqMgLj2olXCwY",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A5_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 2335,
+   "y": 955,
+   "rotation": 78,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 266,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-b"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "YO1tmFSnHfV1CQ4h",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A34_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 2315,
+   "y": 2475,
+   "rotation": 284,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 268,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "hqAo0iEFJdED5jSF",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A38_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 240,
+   "height": 240,
+   "x": 2580,
+   "y": 2480,
+   "rotation": 126,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 270,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "FkIM3Vak1uDSKFQs",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A5_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 2755,
+   "y": 2515,
+   "rotation": 238,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 272,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "xBA9RelOxOPbbNcR",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A9_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 240,
+   "height": 240,
+   "x": 2360,
+   "y": 2760,
+   "rotation": 169,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 274,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "ZgGEFW5jcnTAOivg",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A10_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 2575,
+   "y": 2715,
+   "rotation": 337,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 276,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "xvEXHJX6nsBvBqJd",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A13_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 240,
+   "height": 240,
+   "x": 2790,
+   "y": 2780,
+   "rotation": 148,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 278,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "sw0FzvGr3GwnPFYh",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A16_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 2455,
+   "y": 2605,
+   "rotation": 169,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 280,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "Kdztgacm06EMXQdY",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A38_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 605,
+   "y": 2715,
+   "rotation": 256,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 282,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-g"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "6INyNjORSSM4Rfnc",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A5_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 240,
+   "height": 240,
+   "x": 930,
+   "y": 2730,
+   "rotation": 341,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 284,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-g"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "ODOWlgQl3cAXg67P",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A9_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 595,
+   "y": 2415,
+   "rotation": 6,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 286,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-g"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "x30iYtJTq3tlAcub",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A10_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 240,
+   "height": 240,
+   "x": 920,
+   "y": 2440,
+   "rotation": 220,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 288,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-g"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "KPL76dFKHc0hXZAK",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A13_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 755,
+   "y": 2555,
+   "rotation": 356,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 290,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-g"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "6zCeaRyML8QjEXAJ",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A16_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 240,
+   "height": 240,
+   "x": 1010,
+   "y": 2350,
+   "rotation": 52,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 292,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-g"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "fPEn5jOaBaaRQh92",
+   "texture": {
+    "src": "fa-nexus-assets/!Effects/Fire/Fire_Yellow_A27_1x1.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 290,
+   "height": 290,
+   "x": 755,
+   "y": 2775,
+   "rotation": 45,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 21,
+   "sort": 294,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "ogon",
+      "ogon-g"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "xXVTS2jUWfsOJTFD",
+   "texture": {
+    "src": "modules/arena-gorod/assets/ruiny-b.webp",
+    "scaleX": 1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 640,
+   "height": 640,
+   "x": 585,
+   "y": 585,
+   "rotation": 90,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 0,
+   "sort": 296,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ruiny",
+      "ruiny-a"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "Q74q69dTcada4PR0",
+   "texture": {
+    "src": "modules/arena-gorod/assets/ruiny-b.webp",
+    "scaleX": -1,
+    "scaleY": 1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 700,
+   "height": 540,
+   "x": 2330,
+   "y": 2480,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 0,
+   "sort": 298,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ruiny",
+      "ruiny-v"
+     ]
+    }
+   },
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "NfyttUMk931FMdux",
+   "texture": {
+    "src": "modules/arena-gorod/assets/ruiny-b.webp",
+    "scaleX": 1,
+    "scaleY": -1,
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotation": 0,
+    "fit": "fill",
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 640,
+   "height": 640,
+   "x": 585,
+   "y": 2375,
+   "rotation": 90,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "elevation": 0,
+   "sort": 300,
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ruiny",
+      "ruiny-g"
      ]
     }
    },
@@ -5237,12 +9098,12 @@
    }
   },
   {
-   "_id": "ogoEmvnEN5N1aE6P",
+   "_id": "F2yeE6RsXcNOPmeM",
    "c": [
-    1728,
-    658,
-    1872,
-    658
+    1328,
+    818,
+    1472,
+    818
    ],
    "light": 0,
    "move": 20,
@@ -5267,192 +9128,12 @@
    }
   },
   {
-   "_id": "wZPf1Qh6yYTWmE4l",
+   "_id": "jvqPVStNKiaEdFrR",
    "c": [
-    1872,
-    658,
-    1872,
-    802
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "stena"
-     ]
-    }
-   },
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   }
-  },
-  {
-   "_id": "BYOvfZ8UzDzV8fUk",
-   "c": [
-    1872,
-    802,
-    1728,
-    802
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "stena"
-     ]
-    }
-   },
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   }
-  },
-  {
-   "_id": "kibjL5DZPjN0MEQ7",
-   "c": [
-    1728,
-    802,
-    1728,
-    658
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "stena"
-     ]
-    }
-   },
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   }
-  },
-  {
-   "_id": "3m03nbqnsGpWLuqI",
-   "c": [
-    1728,
-    2798,
-    1872,
-    2798
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "stena"
-     ]
-    }
-   },
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   }
-  },
-  {
-   "_id": "A1id6Vw5DQL05HA0",
-   "c": [
-    1872,
-    2798,
-    1872,
-    2942
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "stena"
-     ]
-    }
-   },
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   }
-  },
-  {
-   "_id": "64GiIjHGb3CXlMaX",
-   "c": [
-    1872,
-    2942,
-    1728,
-    2942
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "stena"
-     ]
-    }
-   },
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   }
-  },
-  {
-   "_id": "ZjljENUhJduRHHJE",
-   "c": [
-    1728,
-    2942,
-    1728,
-    2798
+    1472,
+    818,
+    1472,
+    962
    ],
    "light": 0,
    "move": 20,
@@ -5479,10 +9160,10 @@
   {
    "_id": "gSnRFsTHsDDDXh5J",
    "c": [
-    2128,
-    1318,
-    2272,
-    1318
+    1472,
+    962,
+    1328,
+    962
    ],
    "light": 0,
    "move": 20,
@@ -5509,220 +9190,10 @@
   {
    "_id": "mtf7EbsDe0G9Cryn",
    "c": [
-    2272,
-    1318,
-    2272,
-    1462
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "stena"
-     ]
-    }
-   },
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   }
-  },
-  {
-   "_id": "687neLfjVHq8xiM0",
-   "c": [
-    2272,
-    1462,
-    2128,
-    1462
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "stena"
-     ]
-    }
-   },
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   }
-  },
-  {
-   "_id": "OGr4hTxoF54Fzbka",
-   "c": [
-    2128,
-    1462,
-    2128,
-    1318
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "stena"
-     ]
-    }
-   },
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   }
-  },
-  {
-   "_id": "ezy3Lex7BWr2drgd",
-   "c": [
-    2558,
-    2128,
-    2702,
-    2128
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "stena"
-     ]
-    }
-   },
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   }
-  },
-  {
-   "_id": "1QsO7jprBGumXxY9",
-   "c": [
-    2702,
-    2128,
-    2702,
-    2272
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "stena"
-     ]
-    }
-   },
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   }
-  },
-  {
-   "_id": "B4bZWOz648JJnUfd",
-   "c": [
-    2702,
-    2272,
-    2558,
-    2272
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "stena"
-     ]
-    }
-   },
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   }
-  },
-  {
-   "_id": "7UACNWiP3sFd67Ji",
-   "c": [
-    2558,
-    2272,
-    2558,
-    2128
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "flags": {
-    "tagger": {
-     "tags": [
-      "ukr",
-      "stena"
-     ]
-    }
-   },
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   }
-  },
-  {
-   "_id": "6vWCBiJmpflvJfup",
-   "c": [
     1328,
-    798,
-    1472,
-    798
+    962,
+    1328,
+    818
    ],
    "light": 0,
    "move": 20,
@@ -5747,12 +9218,12 @@
    }
   },
   {
-   "_id": "xqZKm4bV3AyAVHny",
+   "_id": "xKjxvWfColNV9ds0",
    "c": [
-    1472,
-    798,
-    1472,
-    942
+    760,
+    1370,
+    820,
+    1370
    ],
    "light": 0,
    "move": 20,
@@ -5777,12 +9248,12 @@
    }
   },
   {
-   "_id": "rvWdFrK9xiRGHOY3",
+   "_id": "HqtO93L7Q5uUaVco",
    "c": [
-    1472,
-    942,
-    1328,
-    942
+    820,
+    1370,
+    820,
+    1430
    ],
    "light": 0,
    "move": 20,
@@ -5807,12 +9278,762 @@
    }
   },
   {
-   "_id": "2nfr5pyzPCB9t203",
+   "_id": "jsNOBAGx5diFoNPc",
    "c": [
-    1328,
-    942,
-    1328,
-    798
+    820,
+    1430,
+    760,
+    1430
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "bdaKwtgHwIoALtLi",
+   "c": [
+    760,
+    1430,
+    760,
+    1370
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "Oj3QYrzZq9adP0J5",
+   "c": [
+    2150,
+    1370,
+    2210,
+    1370
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "wMPLCM7HUFpk5acd",
+   "c": [
+    2210,
+    1370,
+    2210,
+    1430
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "Ibzlpkd6XgaNJQ8m",
+   "c": [
+    2210,
+    1430,
+    2150,
+    1430
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "jAmHMPGPPA0NlGte",
+   "c": [
+    2150,
+    1430,
+    2150,
+    1370
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "fVPClogqoPchv5V7",
+   "c": [
+    2700,
+    1380,
+    2760,
+    1380
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "S82qTdrOJRBRY6Hq",
+   "c": [
+    2760,
+    1380,
+    2760,
+    1440
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "sP795nf4Gakq5p1V",
+   "c": [
+    2760,
+    1440,
+    2700,
+    1440
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "m8kV6um4yvMpy62O",
+   "c": [
+    2700,
+    1440,
+    2700,
+    1380
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "oK4tYnzNLeK6kjcb",
+   "c": [
+    870,
+    2240,
+    930,
+    2240
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "hgN7kwjSbbciSPOc",
+   "c": [
+    930,
+    2240,
+    930,
+    2300
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "SeVce2LWxm090I5Q",
+   "c": [
+    930,
+    2300,
+    870,
+    2300
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "e43W6T8ygpnnhcc8",
+   "c": [
+    870,
+    2300,
+    870,
+    2240
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "WPnsuvBqbwq7sdTW",
+   "c": [
+    2590,
+    2180,
+    2650,
+    2180
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "x6uX9MGE2sNVbYAb",
+   "c": [
+    2650,
+    2180,
+    2650,
+    2240
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "BHXgwETdIKnT30fK",
+   "c": [
+    2650,
+    2240,
+    2590,
+    2240
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "0skBaHmsWWdawFgF",
+   "c": [
+    2590,
+    2240,
+    2590,
+    2180
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "0n8SoFkh8OXfFYSJ",
+   "c": [
+    1290,
+    2530,
+    1350,
+    2530
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "YgOuwgz7z54VfB4P",
+   "c": [
+    1350,
+    2530,
+    1350,
+    2590
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "bxntqB5IGky4Oo8D",
+   "c": [
+    1350,
+    2590,
+    1290,
+    2590
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "iIMWSWMPcwLuHj31",
+   "c": [
+    1290,
+    2590,
+    1290,
+    2530
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "P4SpGmrtWT01NjUj",
+   "c": [
+    2170,
+    2500,
+    2230,
+    2500
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "pUuMHwkpu9mq9Ugk",
+   "c": [
+    2230,
+    2500,
+    2230,
+    2560
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "9QgmyjjYtUtBrmgO",
+   "c": [
+    2230,
+    2560,
+    2170,
+    2560
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "flags": {
+    "tagger": {
+     "tags": [
+      "ukr",
+      "stena"
+     ]
+    }
+   },
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   }
+  },
+  {
+   "_id": "6grn4yDcaz2YBSoG",
+   "c": [
+    2170,
+    2560,
+    2170,
+    2500
    ],
    "light": 0,
    "move": 20,

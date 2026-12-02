@@ -1,5 +1,5 @@
 // ГОРОД, «Пожар», КОНЕЦ раунда. Для каждого горящего дома: к6, на 6 огонь перекидывается на соседний дом. Дом, горящий второй раунд, рушится:
-// всем внутри Ловкость СЛ 14 или 4к6 дробящего. Рухнувший дом и крыша прячутся, у Дома Б показываются руины, стены и двери перестают мешать.
+// всем внутри Ловкость СЛ 14 или 4к6 дробящего. Рухнувший дом, крыша, мебель и огонь прячутся, на месте дома показываются обломки, стены и двери перестают мешать.
 (async () => {
   const KARTINKA = '';                       // путь к картинке карточки на сервере, например 'worlds/arena-nri/enc/strazha.webp'; пусто - кадр с текстом
   const BEHOLDER = 'icons/svg/eye.svg';      // портрет Бехолдера для кадра с текстом - впиши путь к своему
@@ -46,6 +46,10 @@
   const hurt = async (t, formula, type, flavor) => { const r = await new Roll(formula).evaluate(); await r.toMessage({ speaker: BEH, flavor });
     try { await t.actor.applyDamage([{ value: r.total, type }]); } catch (e) { await t.actor.applyDamage(r.total); } return r.total; };
   const flag = (k) => sc.getFlag('world', k);
+  // огонь на доме: показывает или прячет костры и свет пожара (тайлы и свет с меткой ogon-<дом>)
+  const ogon = async (k, on) => { const tl = tagged(sc.tiles, 'ogon-' + k), ls = tagged(sc.lights, 'ogon-' + k);
+    if (tl.length) await sc.updateEmbeddedDocuments('Tile', tl.map(d => ({ _id: d.id, hidden: !on })));
+    if (ls.length) await sc.updateEmbeddedDocuments('AmbientLight', ls.map(d => ({ _id: d.id, hidden: !on }))); };
   // музыка энкаунтера: включает свой плейлист города и глушит остальные городские. Плейлистов нет (не запускал макрос 0) - молча пропускает
   const music = async (slug) => { try { const all = game.playlists.filter(p => p.getFlag('world', 'arenaGorod'));
       for (const p of all) if (p.playing && p.getFlag('world', 'arenaGorod') !== slug) await p.stopAll();
@@ -59,7 +63,8 @@
         if (v === null) { out.push(`${t.name}: бросок не сделан - реши вручную.`); continue; }
         if (v >= 14) { out.push(`${t.name}: выскочил из-под балок (${v}).`); continue; }
         const d = await hurt(t, '4d6', 'bludgeoning', `Пожар: обломки по ${t.name}`); out.push(`${t.name}: под завалом (${v}) - <b>${d}</b> урона.`); }
-      const hide = [...tagged(sc.tiles, 'dom-' + k), ...tagged(sc.tiles, 'krysha-' + k)].map(d => ({ _id: d.id, hidden: true, 'texture.tint': '#ffffff' }));
+      await ogon(k, false);
+      const hide = [...tagged(sc.tiles, 'dom-' + k), ...tagged(sc.tiles, 'krysha-' + k), ...tagged(sc.tiles, 'vnutri-' + k)].map(d => ({ _id: d.id, hidden: true, 'texture.tint': '#ffffff' }));
       const show = tagged(sc.tiles, 'ruiny-' + k).map(d => ({ _id: d.id, hidden: false }));
       if (hide.length + show.length) await sc.updateEmbeddedDocuments('Tile', [...hide, ...show]);
       const ws = tagged(sc.walls, 'dom-' + k); if (ws.length) await sc.updateEmbeddedDocuments('Wall', ws.map(w => ({ _id: w.id, move: 0, door: 0, ds: 0 })));
@@ -67,7 +72,7 @@
     const r = await new Roll('1d6').evaluate(); await r.toMessage({ speaker: BEH, flavor: `Пожар: перекинется ли огонь с «${H.name}» (на 6)` });
     const near = H.near.filter(n => !(n in fire) && !gone.includes(n));
     if (r.total === 6 && near.length) { const n = near[Math.floor(Math.random() * near.length)]; fire[n] = 0;
-      const tl = [...tagged(sc.tiles, 'dom-' + n), ...tagged(sc.tiles, 'krysha-' + n)]; if (tl.length) await sc.updateEmbeddedDocuments('Tile', tl.map(d => ({ _id: d.id, 'texture.tint': '#ff7a3a' })));
+      const tl = [...tagged(sc.tiles, 'dom-' + n), ...tagged(sc.tiles, 'krysha-' + n)]; if (tl.length) await sc.updateEmbeddedDocuments('Tile', tl.map(d => ({ _id: d.id, 'texture.tint': '#ff7a3a' }))); await ogon(n, true);
       out.push(`${H.name} горит (к6: ${r.total}) - огонь <b>перекинулся на ${HOUSES[n].name}</b>!`); }
     else out.push(`${H.name} горит (к6: ${r.total}) - огонь не перекинулся. Рухнет в конце следующего раунда.`); }
   await sc.setFlag('world', 'arenaRuins', gone);
