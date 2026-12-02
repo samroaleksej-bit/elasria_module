@@ -4933,7 +4933,7 @@
   {
    "_id": "HVDctQUy1xvCkgaf",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -4945,10 +4945,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 1400,
-   "y": 1400,
+   "width": 150,
+   "height": 150,
+   "x": 1375,
+   "y": 1375,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -4980,7 +4980,7 @@
   {
    "_id": "0ZBfdTEmxI6CmuxV",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -4992,10 +4992,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 2100,
-   "y": 1400,
+   "width": 150,
+   "height": 150,
+   "x": 2075,
+   "y": 1375,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -5027,7 +5027,7 @@
   {
    "_id": "6dqmVe5Mvxrv99Nc",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -5039,10 +5039,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 1400,
-   "y": 2100,
+   "width": 150,
+   "height": 150,
+   "x": 1375,
+   "y": 2075,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -5074,7 +5074,7 @@
   {
    "_id": "8eb0ogET9D9XyYq6",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -5086,10 +5086,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 2100,
-   "y": 2100,
+   "width": 150,
+   "height": 150,
+   "x": 2075,
+   "y": 2075,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -8261,7 +8261,7 @@
   {
    "_id": "nTEGbOY1xHvAV8Dn",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -8273,10 +8273,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 1410,
-   "y": 650,
+   "width": 150,
+   "height": 150,
+   "x": 1385,
+   "y": 625,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -8308,7 +8308,7 @@
   {
    "_id": "daeA6AOSRwLqgotV",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -8320,10 +8320,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 2090,
-   "y": 650,
+   "width": 150,
+   "height": 150,
+   "x": 2065,
+   "y": 625,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -8355,7 +8355,7 @@
   {
    "_id": "ZOmEPJUo09jwQO10",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -8367,10 +8367,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 1410,
-   "y": 1050,
+   "width": 150,
+   "height": 150,
+   "x": 1385,
+   "y": 1025,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -8402,7 +8402,7 @@
   {
    "_id": "rTyRqBRlEaZUZrwp",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -8414,10 +8414,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 2090,
-   "y": 1110,
+   "width": 150,
+   "height": 150,
+   "x": 2065,
+   "y": 1085,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -8449,7 +8449,7 @@
   {
    "_id": "ydf0K5uY8iH1wOLa",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -8461,10 +8461,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 1410,
-   "y": 2850,
+   "width": 150,
+   "height": 150,
+   "x": 1385,
+   "y": 2825,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -8496,7 +8496,7 @@
   {
    "_id": "CwYjn5zYIkN5SMYf",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -8508,10 +8508,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 2090,
-   "y": 2850,
+   "width": 150,
+   "height": 150,
+   "x": 2065,
+   "y": 2825,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -8543,7 +8543,7 @@
   {
    "_id": "CQ4hJhqAo0iEFJdE",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -8555,10 +8555,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 1070,
-   "y": 1420,
+   "width": 150,
+   "height": 150,
+   "x": 1045,
+   "y": 1395,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -8590,7 +8590,7 @@
   {
    "_id": "DSKFQs1DxBA9RelO",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -8602,10 +8602,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 1070,
-   "y": 2080,
+   "width": 150,
+   "height": 150,
+   "x": 1045,
+   "y": 2055,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -8637,7 +8637,7 @@
   {
    "_id": "W5jcnTAOivg3QxvE",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -8649,10 +8649,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 2420,
-   "y": 1420,
+   "width": 150,
+   "height": 150,
+   "x": 2395,
+   "y": 1395,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -8684,7 +8684,7 @@
   {
    "_id": "w0FzvGr3GwnPFYhv",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -8696,10 +8696,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 2350,
-   "y": 2080,
+   "width": 150,
+   "height": 150,
+   "x": 2325,
+   "y": 2055,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -8731,7 +8731,7 @@
   {
    "_id": "Kdztgacm06EMXQdY",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -8743,10 +8743,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 640,
-   "y": 2080,
+   "width": 150,
+   "height": 150,
+   "x": 615,
+   "y": 2055,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
@@ -8778,7 +8778,7 @@
   {
    "_id": "cQODOWlgQl3cAXg6",
    "texture": {
-    "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Lamps/Lamp_Posts/Lamp_Pillar_Stone_Earthy_A_Brass_1x1.webp",
+    "src": "modules/arena-gorod/assets/fonar.webp",
     "scaleX": 1,
     "scaleY": 1,
     "anchorX": 0.5,
@@ -8790,10 +8790,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 100,
-   "height": 100,
-   "x": 2860,
-   "y": 1420,
+   "width": 150,
+   "height": 150,
+   "x": 2835,
+   "y": 1395,
    "rotation": 0,
    "alpha": 1,
    "hidden": false,
