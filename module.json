@@ -1,8 +1,8 @@
 {
   "id": "hp-tokens",
   "title": "Образы по здоровью",
-  "description": "Меняет картинку токена в зависимости от хитов: ранен, тяжело ранен, при смерти, повержен. Картинки задаются кнопкой на панели токена или именем файла (hero_75.webp, hero_50.webp, hero_25.webp, hero_0.webp).",
-  "version": "1.0.0",
+  "description": "Меняет картинку токена в зависимости от хитов (ранен, тяжело ранен, при смерти, повержен) и показывает всем оповещение, когда герой переходит порог 50%, 25%, 0 или вылечен.",
+  "version": "1.1.0",
   "authors": [
     {
       "name": "Verlierboy",
@@ -18,5 +18,9 @@
   ],
   "url": "https://github.com/samroaleksej-bit/elasria_module/tree/hp-tokens",
   "manifest": "https://raw.githubusercontent.com/samroaleksej-bit/elasria_module/hp-tokens/module.json",
-  "download": "https://github.com/samroaleksej-bit/elasria_module/archive/refs/heads/hp-tokens.zip"
+  "download": "https://github.com/samroaleksej-bit/elasria_module/archive/refs/heads/hp-tokens.zip",
+  "socket": true,
+  "styles": [
+    "styles/hp-tokens.css"
+  ]
 }

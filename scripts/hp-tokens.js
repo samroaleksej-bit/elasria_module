@@ -1,7 +1,10 @@
 /* Образы по здоровью: меняет картинку токена, когда у существа падают или растут хиты.
    Ступени: ранен (75% и ниже), тяжело ранен (50% и ниже), при смерти (25% и ниже), повержен (0).
    Картинки берутся из настройки актёра (кнопка с сердцем на панели токена) или по имени файла рядом с обычной картинкой:
-   hero.webp -> hero_75.webp, hero_50.webp, hero_25.webp, hero_0.webp. Чего нет - пропускается, берётся ближайшая более здоровая ступень. */
+   hero.webp -> hero_75.webp, hero_50.webp, hero_25.webp, hero_0.webp; либо папка героя с файлами 100, 75, 50, 25, 0 (токену ставится 100).
+   Чего нет - пропускается, берётся ближайшая более здоровая ступень.
+   Оповещения на весь экран у всех игроков: упал до 50% и ниже, до 25% и ниже, до нуля (минута молчания), поднялся обратно, вылечен до 100%.
+   Срабатывают только при переходе порога, порог 75% не объявляется. */
 const MID = "hp-tokens";
 const STAGES = [75, 50, 25, 0];
 const LABEL = { 75: "Ранен (75% и ниже)", 50: "Тяжело ранен (50% и ниже)", 25: "При смерти (25% и ниже)", 0: "Повержен (0 хитов)" };
@@ -32,7 +35,9 @@ export function chain(stage) {
 
 export function named(base, stage) {
   const m = /^(.*?)(\.[a-z0-9]+)(\?.*)?$/i.exec(base ?? "");
-  return m ? `${m[1]}_${stage}${m[2]}` : null;
+  if (!m) return null;
+  if (/(^|\/)100$/.test(m[1])) return `${m[1].slice(0, -3)}${stage}${m[2]}`;      // папка героя: 100.png -> 50.png
+  return `${m[1]}_${stage}${m[2]}`;
 }
 
 async function has(path) {
@@ -68,10 +73,64 @@ async function apply(token) {
   await token.update(up);
 }
 
+/* ---------- оповещения о порогах ---------- */
+export const rank = (pct) => (pct <= 0 ? 0 : pct <= 25 ? 1 : pct <= 50 ? 2 : 3);       // 0 повержен, 1 при смерти, 2 ниже половины, 3 выше половины
+
+/* state: { lvl, low } - последний объявленный уровень и «падал ли до 50% с прошлого полного здоровья». Возвращает новое состояние и что объявить */
+export function step(state, pct) {
+  const st = { lvl: 3, low: false, ...(state ?? {}) }, now = rank(pct);
+  let msg = null;
+  if (now !== st.lvl) msg = now === 0 ? "zero" : now < st.lvl ? (now === 1 ? "down25" : "down50") : now === 3 ? "up50" : now === 2 ? "up25" : "up0";
+  let low = st.low || now <= 2;
+  if (pct >= 100 && low) { msg = "full"; low = false; }
+  return { state: { lvl: now, low }, msg };
+}
+
+const TEXT = {
+  down50: { line: "Меньше 50% здоровья", tone: "warn", duration: 5 },
+  down25: { line: "Меньше 25% здоровья", tone: "danger", duration: 5 },
+  zero: { line: "Минута молчания. Последние слова", tone: "dead", duration: 10 },
+  up0: { line: "Снова на ногах", tone: "heal", duration: 5 },
+  up25: { line: "Вновь больше 25% здоровья", tone: "heal", duration: 5 },
+  up50: { line: "Вновь больше 50% здоровья", tone: "heal", duration: 5 },
+  full: { line: "Снова полное здоровье", tone: "full", duration: 5 }
+};
+
+const queue = []; let busy = false;
+function show(ev) { queue.push(ev); if (!busy) next(); }
+function next() {
+  const ev = queue.shift(); if (!ev) { busy = false; return; }
+  busy = true;
+  const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const veil = document.createElement("div");
+  veil.className = `hpt-veil hpt-${ev.tone}`;
+  veil.innerHTML = `<div class="hpt-card">${ev.img ? `<img class="hpt-art" src="${esc(ev.img)}" alt="">` : ""}<div class="hpt-text"><div class="hpt-name">${esc(ev.name)}</div><div class="hpt-line">${esc(ev.line)}</div></div></div>`;
+  veil.addEventListener("click", () => close());
+  document.body.appendChild(veil);
+  let done = false;
+  const close = () => { if (done) return; done = true; veil.classList.add("hpt-out"); setTimeout(() => { veil.remove(); next(); }, 450); };
+  setTimeout(close, (Number(ev.duration) || 5) * 1000);
+}
+
+async function announce(actor, hp, token) {
+  const mode = game.settings.get(MID, "announce"); 
+  const { state, msg } = step(actor.getFlag(MID, "state"), hp.pct);
+  const old = actor.getFlag(MID, "state");
+  if (!old || old.lvl !== state.lvl || old.low !== state.low) await actor.update({ [`flags.${MID}.state`]: state });
+  if (!msg || mode === "off" || (mode === "players" && !actor.hasPlayerOwner)) return;
+  const base = token?.getFlag(MID, "base") ?? token?.texture?.src ?? actor.img;
+  const img = (await pick(actor, base, stageOf(hp.pct))) || actor.img;
+  const ev = { name: token?.name ?? actor.name, img, ...TEXT[msg], key: msg };
+  game.socket.emit(`module.${MID}`, ev);
+  show(ev);
+}
+
 export async function refresh(actor) {
   if (!game.settings.get(MID, "enabled") || !actor) return;
   const tokens = actor.isToken ? [actor.token] : actor.getActiveTokens(false, true);
   for (const t of tokens) { try { await apply(t); } catch (e) { console.error(MID, e); } }
+  const hp = hpOf(actor);
+  if (hp && tokens.length) { try { await announce(actor, hp, tokens[0]); } catch (e) { console.error(MID, e); } }
 }
 
 export async function config(actor) {
@@ -99,10 +158,15 @@ const isBoss = () => game.user.isGM && game.users.activeGM?.id === game.user.id;
 Hooks.once("init", () => {
   game.settings.register(MID, "enabled", { name: "Менять токены по здоровью", hint: "Выключи, чтобы модуль ничего не трогал.", scope: "world", config: true, type: Boolean, default: true });
   game.settings.register(MID, "byName", { name: "Искать картинки по имени файла",
-    hint: "Рядом с обычной картинкой токена ищутся файлы с окончаниями _75, _50, _25, _0: hero.webp -> hero_50.webp. Настройка актёра важнее.", scope: "world", config: true, type: Boolean, default: true });
+    hint: "Рядом с обычной картинкой токена ищутся файлы с окончаниями _75, _50, _25, _0: hero.webp -> hero_50.webp. Или папка героя с файлами 100, 75, 50, 25, 0. Настройка актёра важнее.", scope: "world", config: true, type: Boolean, default: true });
+  game.settings.register(MID, "announce", { name: "Оповещения о порогах здоровья", hint: "Кадр на весь экран у всех: 50%, 25%, 0 и обратно, полное здоровье. Только при переходе порога.", scope: "world", config: true, type: String,
+    choices: { players: "Только персонажи игроков", all: "Все существа", off: "Выключены" }, default: "players" });
 });
 
-Hooks.once("ready", () => { globalThis.HpTokens = { refresh, config, stageOf, hpOf }; });
+Hooks.once("ready", () => {
+  globalThis.HpTokens = { refresh, config, stageOf, hpOf, show };
+  game.socket.on(`module.${MID}`, (ev) => { if (ev?.line) show(ev); });
+});
 
 Hooks.on("updateActor", (actor, changes) => { if (isBoss() && changes?.system) refresh(actor); });
 Hooks.on("createToken", (token) => { if (isBoss() && game.settings.get(MID, "enabled")) apply(token).catch((e) => console.error(MID, e)); });
