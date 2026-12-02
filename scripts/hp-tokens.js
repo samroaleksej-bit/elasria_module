@@ -2,6 +2,7 @@
    Ступени: ранен (75% и ниже), тяжело ранен (50% и ниже), при смерти (25% и ниже), повержен (0).
    Картинки берутся из настройки актёра (кнопка с сердцем на панели токена) или по имени файла рядом с обычной картинкой:
    hero.webp -> hero_75.webp, hero_50.webp, hero_25.webp, hero_0.webp; либо папка героя с файлами 100, 75, 50, 25, 0 (токену ставится 100).
+   Круглые токены можно держать в подпапке token (герой/token/100.webp ...), а большие арты - в папке героя: в оповещении покажется большой арт.
    Расширения могут отличаться: у анимированного токена 100.webm раненые арты могут быть 75.webp, 50.webp и так далее.
    Чего нет - пропускается, берётся ближайшая более здоровая ступень.
    Оповещения на весь экран у всех игроков: упал до 50% и ниже, до 25% и ниже, до нуля (минута молчания), поднялся обратно, вылечен до 100%.
@@ -118,6 +119,14 @@ function next() {
   setTimeout(close, (Number(ev.duration) || 5) * 1000);
 }
 
+/* арт для оповещения: если токен лежит в подпапке token (…/герой/token/50.webp), берём большой арт той же ступени из папки героя (…/герой/50.webp, для 100 - сначала 100.webm) */
+export async function artFor(path) {
+  const m = /^(.*)\/token\/(\d+)\.[a-z0-9]+(\?.*)?$/i.exec(path ?? "");
+  if (!m) return path;
+  for (const e of (m[2] === "100" ? [".webm", ...EXTS] : EXTS)) { const p = `${m[1]}/${m[2]}${e}`; if (await has(p)) return p; }
+  return path;
+}
+
 async function announce(actor, hp, token) {
   const mode = game.settings.get(MID, "announce"); 
   const { state, msg } = step(actor.getFlag(MID, "state"), hp.pct);
@@ -125,7 +134,7 @@ async function announce(actor, hp, token) {
   if (!old || old.lvl !== state.lvl || old.low !== state.low) await actor.update({ [`flags.${MID}.state`]: state });
   if (!msg || mode === "off" || (mode === "players" && !actor.hasPlayerOwner)) return;
   const base = token?.getFlag(MID, "base") ?? token?.texture?.src ?? actor.img;
-  const img = (await pick(actor, base, stageOf(hp.pct))) || actor.img;
+  const img = (await artFor(await pick(actor, base, stageOf(hp.pct)))) || actor.img;
   const ev = { name: token?.name ?? actor.name, img, ...TEXT[msg], key: msg };
   game.socket.emit(`module.${MID}`, ev);
   show(ev);
