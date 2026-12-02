@@ -27,7 +27,7 @@
     const actor = game.actors.get(pick[slug]); if (!actor) continue;
     const src = `${DIR}${slug}/token/100.webp`;
     const up = { 'texture.src': src, 'texture.scaleX': 1, 'texture.scaleY': 1, 'ring.enabled': false };       // обводка уже нарисована на токене, кольцо Foundry не нужно
-    await actor.update({ img: `${DIR}${slug}/portret.webp`, prototypeToken: foundry.utils.expandObject(up) });
+    await actor.update({ img: `${DIR}${slug}/portret.webp`, prototypeToken: foundry.utils.expandObject(up), 'flags.dnd5e.showTokenPortrait': false });   // лист показывает портрет, а не токен
     let n = 0;
     for (const scene of game.scenes) {
       const ups = scene.tokens.filter(t => t.actorId === actor.id).map(t => ({ _id: t.id, ...up, 'flags.hp-tokens.-=base': null }));

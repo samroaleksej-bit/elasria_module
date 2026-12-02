@@ -1,5 +1,5 @@
 /* Арена: Безымянный город. При первом входе ведущего ставит в мир сцену, макросы и плейлисты из модуля.
-   Ничего не перезаписывает: создаёт только то, чего в мире ещё нет. Повторить вручную: ArenaGorod.install() */
+   Создаёт то, чего в мире ещё нет, и обновляет свои макросы до версии модуля; сцену и плейлисты не трогает. Повторить вручную: ArenaGorod.install() */
 const MID = "arena-gorod";
 const FOLDER = "Город";
 const base = () => `modules/${MID}`;
@@ -18,8 +18,9 @@ async function installScene() {
 async function installMacros() {
   const list = await get("macros/index.json"); const dir = await folder("Macro"); let n = 0;
   for (const m of list) {
-    if (game.macros.find((x) => x.getFlag(MID, "file") === m.file)) continue;
-    await Macro.create({ name: m.name, type: "script", command: await get(`macros/${m.file}`, true), folder: dir.id, img: m.img, flags: { [MID]: { file: m.file } } }); n++;
+    const command = await get(`macros/${m.file}`, true), old = game.macros.find((x) => x.getFlag(MID, "file") === m.file);
+    if (old) { if (old.command !== command) { await old.update({ command }); n++; } continue; }      // свой макрос из прошлой версии обновляем
+    await Macro.create({ name: m.name, type: "script", command, folder: dir.id, img: m.img, flags: { [MID]: { file: m.file } } }); n++;
   }
   return n;
 }
