@@ -1,5 +1,10 @@
 [
  {
+  "name": "Город 00: Собрать город",
+  "file": "sobrat.js",
+  "img": "icons/svg/city.svg"
+ },
+ {
   "name": "Арена: зона с потолком",
   "file": "zona.js",
   "img": "icons/svg/hazard.svg"

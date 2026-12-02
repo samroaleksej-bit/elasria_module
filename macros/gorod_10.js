@@ -31,8 +31,9 @@
   const KRYSHA = 20;                           // высота крыш в футах: кто на этой высоте и выше - не в доме и не на улице
   const D = canvas.dimensions, g = canvas.grid.size, sc = canvas.scene;
   const cell = (t) => ({ x: (t.center.x - D.sceneX) / g, y: (t.center.y - D.sceneY) / g, e: Number(t.document.elevation ?? 0) });
-  const HOUSES = { a: { name: 'Дом А', has: p => p.x < 6 && p.y < 6, near: ['b'] }, b: { name: 'Дом Б', has: p => p.x >= 16 && p.x < 22.5 && p.y < 5.5, near: ['a', 'v'] },
-                   v: { name: 'Дом В', has: p => p.x >= 17.5 && p.y >= 19, near: ['b'] } };
+  const HOUSES = { a: { name: 'Дом А', has: p => p.x < 6 && p.y < 6, near: ['b', 'g'] }, b: { name: 'Дом Б', has: p => p.x >= 16 && p.x < 22.5 && p.y < 5.5, near: ['a', 'v'] },
+                   v: { name: 'Дом В', has: p => p.x >= 17.5 && p.y >= 19, near: ['b', 'g'] },
+                   g: { name: 'Дом Г', has: p => p.x < 6 && p.y >= 18, near: ['a', 'v'] } };
   const houseOf = (t) => { const p = cell(t); if (p.e >= KRYSHA) return null; return Object.keys(HOUSES).find(k => HOUSES[k].has(p)) ?? null; };
   const mid = p => p.x >= 9 && p.x < 15 && p.y >= 9 && p.y < 15;
   const STREETS = [{ k: 'A', name: 'улица A (северная)', has: p => p.x >= 9 && p.x < 15 && p.y < 9 }, { k: 'B', name: 'улица B (восточная)', has: p => p.y >= 9 && p.y < 15 && p.x >= 15 },
