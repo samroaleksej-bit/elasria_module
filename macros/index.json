@@ -1,0 +1,62 @@
+[
+ {
+  "name": "Арена: зона с потолком",
+  "file": "zona.js",
+  "img": "icons/svg/hazard.svg"
+ },
+ {
+  "name": "Город 01: Двери и крыши правила",
+  "file": "gorod_01.js",
+  "img": "icons/svg/city.svg"
+ },
+ {
+  "name": "Город 02: Крыша залезть",
+  "file": "gorod_02.js",
+  "img": "icons/svg/city.svg"
+ },
+ {
+  "name": "Город 03: Дверь выломать",
+  "file": "gorod_03.js",
+  "img": "icons/svg/city.svg"
+ },
+ {
+  "name": "Город 04: Стража начало раунда",
+  "file": "gorod_04.js",
+  "img": "icons/svg/city.svg"
+ },
+ {
+  "name": "Город 05: Стража конец раунда",
+  "file": "gorod_05.js",
+  "img": "icons/svg/city.svg"
+ },
+ {
+  "name": "Город 06: Пожар поджечь дом",
+  "file": "gorod_06.js",
+  "img": "icons/svg/city.svg"
+ },
+ {
+  "name": "Город 07: Пожар начало хода",
+  "file": "gorod_07.js",
+  "img": "icons/svg/city.svg"
+ },
+ {
+  "name": "Город 08: Пожар конец раунда",
+  "file": "gorod_08.js",
+  "img": "icons/svg/city.svg"
+ },
+ {
+  "name": "Город 09: Комендантский час",
+  "file": "gorod_09.js",
+  "img": "icons/svg/city.svg"
+ },
+ {
+  "name": "Город 10: Распродажа",
+  "file": "gorod_10.js",
+  "img": "icons/svg/city.svg"
+ },
+ {
+  "name": "Город 11: Город сброс",
+  "file": "gorod_11.js",
+  "img": "icons/svg/city.svg"
+ }
+]

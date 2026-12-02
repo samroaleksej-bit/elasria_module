@@ -1,0 +1,39 @@
+// АРЕНА: ЗОНА СУЖЕНИЯ С ПОТОЛКОМ. Каждый запуск - следующий раунд. После последнего раунда ещё один запуск убирает зону.
+// Раунд 1 зона съедает 20 футов от каждого края, дальше по 10 футов: остаётся 16x16, 12x12, 8x8, 4x4, 0.
+// Потолок опускается вместе с зоной и закрывается одновременно с ней: 120 фт (куб 24x24x24 клетки) -> 80, 60, 40, 20, 0.
+// Рисунки зоны макрос создаёт и убирает сам, готовить сцену не нужно. Урон зоны макрос не наносит - только показывает, кто попал.
+(async () => {
+  const INSET = [0, 4, 6, 8, 10, 12];          // сколько клеток съедено с каждого края после раунда N (0 - зоны нет)
+  const CEIL = [120, 80, 60, 40, 20, 0];       // высота потолка в футах после раунда N
+  const COLOR = '#ff3b1a';
+  const s = canvas.scene; if (!s) return ui.notifications.warn('Сначала открой сцену арены.');
+  if (!game.user.isGM) return ui.notifications.warn('Макрос запускает ведущий.');
+  const D = canvas.dimensions, g = canvas.grid.size, N = Math.round(D.sceneWidth / g), LAST = INSET.length - 1;
+  const cur = Number(s.getFlag('world', 'arenaZona') ?? 0), next = cur >= LAST ? 0 : cur + 1;
+  const old = s.drawings.filter(d => (d.flags?.tagger?.tags ?? []).some(t => String(t).startsWith('zona')));
+  if (old.length) await s.deleteEmbeddedDocuments('Drawing', old.map(d => d.id));
+  await s.setFlag('world', 'arenaZona', next);
+  if (!next) { await ChatMessage.create({ speaker: { alias: 'Бехолдер' }, content: '<p><b>Зона убрана.</b> Арена и потолок снова целые.</p>' }); return ui.notifications.info('Зона убрана.'); }
+  const a = INSET[next], side = N - 2 * a, ceil = CEIL[next];
+  const base = { author: game.user.id, elevation: 0, sort: 0, rotation: 0, bezierFactor: 0, hidden: false, locked: true, interface: false, texture: null };
+  const rect = (x1, y1, x2, y2) => ({ ...base, x: D.sceneX + x1 * g, y: D.sceneY + y1 * g, shape: { type: 'r', width: (x2 - x1) * g, height: (y2 - y1) * g, radius: null, points: [] },
+    fillType: 1, fillColor: COLOR, fillAlpha: 0.4, strokeWidth: 4, strokeColor: COLOR, strokeAlpha: 1, text: '', flags: { tagger: { tags: ['zona'] } } });
+  const R = side > 0 ? [rect(0, 0, N, a), rect(0, N - a, N, N), rect(0, a, a, N - a), rect(N - a, a, N, N - a)] : [rect(0, 0, N, N)];
+  const label = side > 0 ? `РАУНД ${next} · ОСТАЛОСЬ ${side}x${side} КЛЕТОК · ПОТОЛОК ${ceil} ФТ` : `РАУНД ${next} · ЗОНА ЗАКРЫЛАСЬ`;
+  R.push({ ...base, x: D.sceneX, y: D.sceneY - 1.6 * g, shape: { type: 'r', width: N * g, height: 1.2 * g, radius: null, points: [] }, fillType: 1, fillColor: '#1c1426', fillAlpha: 0.85,
+    strokeWidth: 4, strokeColor: COLOR, strokeAlpha: 1, text: label, fontFamily: 'Signika', fontSize: Math.round(g * 0.62), textColor: '#ffd9a0', textAlpha: 1, flags: { tagger: { tags: ['zona', 'zona-potolok'] } } });
+  await s.createEmbeddedDocuments('Drawing', R);
+  // кто попал: стоит за границей зоны или выше потолка
+  const hit = [];
+  for (const t of canvas.tokens.placeables) { if (!t.actor) continue;
+    const x = (t.center.x - D.sceneX) / g, y = (t.center.y - D.sceneY) / g, e = Number(t.document.elevation ?? 0);
+    const out = side <= 0 || x < a || y < a || x > N - a || y > N - a, high = e > ceil;
+    if (out || high) hit.push(`${t.name} (${out ? 'в зоне' : 'выше потолка, высота ' + e + ' фт'})`); }
+  const drop = CEIL[next - 1] - ceil, eat = (INSET[next] - INSET[next - 1]) * (D.distance ?? 5);
+  await ChatMessage.create({ speaker: { alias: 'Бехолдер' }, content: `<div style="border:2px solid ${COLOR};border-radius:8px;padding:8px 10px;background:#1c1426;color:#f1e6c8">
+    <div style="font-size:17px;font-weight:bold;color:#ffb199">Зона: раунд ${next}</div>
+    <p style="margin:2px 0">Края съели ещё <b>${eat} футов</b>${side > 0 ? `, осталось <b>${side}x${side}</b> клеток` : ' - <b>арены больше нет</b>'}.</p>
+    <p style="margin:2px 0">Потолок опустился на <b>${drop} футов</b>${ceil > 0 ? `, теперь <b>${ceil} футов</b>` : ' и <b>закрылся</b>'}.</p>
+    <p style="margin:6px 0 0">${hit.length ? '<b>Попали:</b> ' + hit.join(', ') : 'Никто не попал.'}</p></div>` });
+  ui.notifications.info(side > 0 ? `Раунд ${next}: осталось ${side}x${side}, потолок ${ceil} фт.` : `Раунд ${next}: зона закрылась.`);
+})();

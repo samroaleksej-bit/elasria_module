@@ -1,0 +1,84 @@
+[
+ {
+  "slug": "dveri",
+  "name": "Город: Двери и крыши",
+  "tracks": [
+   {
+    "name": "Quirky sneaky",
+    "path": "modules/arena-gorod/assets/music/dveri/leberch-quirky-sneaky-375264.mp3"
+   },
+   {
+    "name": "1011 the caper",
+    "path": "modules/arena-gorod/assets/music/dveri/rfm-1011-the-caper-560709.mp3"
+   },
+   {
+    "name": "Agent on mission orchestral loop",
+    "path": "modules/arena-gorod/assets/music/dveri/sonican-agent-on-mission-orchestral-loop-411389.mp3"
+   }
+  ]
+ },
+ {
+  "slug": "strazha",
+  "name": "Город: Стража",
+  "tracks": [
+   {
+    "name": "Military march drums",
+    "path": "modules/arena-gorod/assets/music/strazha/land-of-books-youtube-military-march-drums-231664.mp3"
+   },
+   {
+    "name": "The executioners toll   dark martial amp heavy orchestral tension",
+    "path": "modules/arena-gorod/assets/music/strazha/onecinematicstudio-the-executioners-toll---dark-martial-amp-heavy-orchestral-tension-531990.mp3"
+   },
+   {
+    "name": "Medieval knight intro steel amp banners",
+    "path": "modules/arena-gorod/assets/music/strazha/openmindaudio-medieval-knight-intro-steel-amp-banners-459895.mp3"
+   }
+  ]
+ },
+ {
+  "slug": "pozhar",
+  "name": "Город: Пожар",
+  "tracks": [
+   {
+    "name": "Suspense epic",
+    "path": "modules/arena-gorod/assets/music/pozhar/leberch-suspense-epic-578725.mp3"
+   },
+   {
+    "name": "Fires of redemption",
+    "path": "modules/arena-gorod/assets/music/pozhar/rubyzephyr-fires-of-redemption-502244.mp3"
+   }
+  ]
+ },
+ {
+  "slug": "rasprodazha",
+  "name": "Город: Распродажа",
+  "tracks": [
+   {
+    "name": "The market square daytime full version rgp game music",
+    "path": "modules/arena-gorod/assets/music/rasprodazha/kaazoom-the-market-square-daytime-full-version-rgp-game-music-519324.mp3"
+   },
+   {
+    "name": "Market town of turelli",
+    "path": "modules/arena-gorod/assets/music/rasprodazha/sunspellauditory-market-town-of-turelli-135459.mp3"
+   }
+  ]
+ },
+ {
+  "slug": "komendantskiy",
+  "name": "Город: Комендантский час",
+  "tracks": [
+   {
+    "name": "Cinematic music epic dramatic",
+    "path": "modules/arena-gorod/assets/music/komendantskiy/echoes-of-lumen-cinematic-music-epic-dramatic-583422.mp3"
+   },
+   {
+    "name": "Dark epic",
+    "path": "modules/arena-gorod/assets/music/komendantskiy/kulakovka-dark-epic-274990.mp3"
+   },
+   {
+    "name": "Dark epic",
+    "path": "modules/arena-gorod/assets/music/komendantskiy/nastelbom-dark-epic-487720.mp3"
+   }
+  ]
+ }
+]
