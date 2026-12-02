@@ -5,6 +5,16 @@
   "img": "icons/svg/city.svg"
  },
  {
+  "name": "Город 00: Докачать ассеты FA",
+  "file": "assety.js",
+  "img": "icons/svg/downgrade.svg"
+ },
+ {
+  "name": "Город 00: Задний фон",
+  "file": "fon.js",
+  "img": "icons/svg/village.svg"
+ },
+ {
   "name": "Арена: зона с потолком",
   "file": "zona.js",
   "img": "icons/svg/hazard.svg"
