@@ -13,7 +13,7 @@
 Модуль ничего не перезаписывает. Поставить заново вручную: `ArenaGorod.install()` в консоли.
 
 В папке `assets/geroi` лежат арты героев по ступеням здоровья (100, 75, 50, 25, 0) для модуля «Образы по здоровью»:
-поставь токену картинку `modules/arena-gorod/assets/geroi/<герой>/100.webp`, остальное модуль подставит сам.
+поставь токену анимированную `modules/arena-gorod/assets/geroi/<герой>/100.webm` (или неподвижную `100.webp`), остальное модуль подставит сам.
 Герои: azhgan, duelyant, kataklizm, koshka-dama, moroznik.
 
 Музыка: авторы Pixabay, Pixabay Content License.
