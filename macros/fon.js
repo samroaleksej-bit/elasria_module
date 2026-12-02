@@ -48,7 +48,7 @@
     const C = (v) => P + v * cell;                                   // клетка карты -> пиксель рисунка
     const n = Math.round(SW / cell), m = Math.round(SH / cell), pc = P / cell;
     // мостовая
-    x.fillStyle = pat(stone); x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(10,10,14,0.38)'; x.fillRect(0, 0, W, H);
+    x.fillStyle = pat(stone); x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(10,10,14,0.18)'; x.fillRect(0, 0, W, H);
     // улицы уходят за край карты: по 6 клеток в середине каждой стороны
     x.fillStyle = pat(road); const sx = C(n / 2 - 3), sy = C(m / 2 - 3), sw = 6 * cell;
     x.fillRect(sx, 0, sw, P); x.fillRect(sx, P + SH, sw, P); x.fillRect(0, sy, P, sw); x.fillRect(P + SW, sy, P, sw);
@@ -78,9 +78,9 @@
       x.translate(X + Wd / 2, Y + Hd / 2); if (!hz) x.rotate(Math.PI / 2); const rw = hz ? Wd : Hd, rh = hz ? Hd : Wd;
       x.fillStyle = pat(wood, K * 0.8); x.fillRect(-rw / 2, -rh / 2, rw, rh);
       x.globalCompositeOperation = 'color'; x.fillStyle = tint; x.fillRect(-rw / 2, -rh / 2, rw, rh);
-      x.globalCompositeOperation = 'multiply'; x.fillStyle = tint; x.fillRect(-rw / 2, -rh / 2, rw, rh);
+      x.globalCompositeOperation = 'multiply'; x.globalAlpha = 0.45; x.fillStyle = tint; x.fillRect(-rw / 2, -rh / 2, rw, rh); x.globalAlpha = 1;
       x.globalCompositeOperation = 'source-over';
-      const gr = x.createLinearGradient(0, -rh / 2, 0, rh / 2); gr.addColorStop(0, 'rgba(0,0,0,0.38)'); gr.addColorStop(0.49, 'rgba(255,240,200,0.10)'); gr.addColorStop(0.51, 'rgba(0,0,0,0.05)'); gr.addColorStop(1, 'rgba(0,0,0,0.5)');
+      const gr = x.createLinearGradient(0, -rh / 2, 0, rh / 2); gr.addColorStop(0, 'rgba(0,0,0,0.10)'); gr.addColorStop(0.49, 'rgba(255,240,200,0.14)'); gr.addColorStop(0.51, 'rgba(0,0,0,0.12)'); gr.addColorStop(1, 'rgba(0,0,0,0.30)');
       x.fillStyle = gr; x.fillRect(-rw / 2, -rh / 2, rw, rh);
       x.strokeStyle = 'rgba(15,12,12,0.9)'; x.lineWidth = 7; x.beginPath(); x.moveTo(-rw / 2, 0); x.lineTo(rw / 2, 0); x.stroke();      // конёк
       x.restore();
@@ -88,9 +88,9 @@
       if (Wd > 3 * cell && Hd > 2 * cell) { const cx2 = X + Wd * (0.25 + 0.5 * rnd()), cy2 = Y + Hd * (0.25 + 0.5 * rnd()); x.fillStyle = '#1b181b'; x.fillRect(cx2 - 22, cy2 - 22, 44, 44); x.fillStyle = '#5a534e'; x.fillRect(cx2 - 14, cy2 - 14, 28, 28); x.fillStyle = '#0c0b0c'; x.fillRect(cx2 - 7, cy2 - 7, 14, 14); }   // труба
     }
     // затемнение к краю и стена вокруг арены
-    x.fillStyle = 'rgba(6,6,10,0.30)'; x.fillRect(0, 0, W, H);
+    x.fillStyle = 'rgba(6,6,10,0.10)'; x.fillRect(0, 0, W, H);
     for (const [gx0, gy0, gx1, gy1, rx, ry, rw2, rh2] of [[0, 0, 0, P, 0, 0, W, P], [0, H, 0, H - P, 0, H - P, W, P], [0, 0, P, 0, 0, 0, P, H], [W, 0, W - P, 0, W - P, 0, P, H]]) {
-      const gr = x.createLinearGradient(gx0, gy0, gx1, gy1); gr.addColorStop(0, 'rgba(0,0,0,0.96)'); gr.addColorStop(0.55, 'rgba(0,0,0,0.25)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(rx, ry, rw2, rh2); }
+      const gr = x.createLinearGradient(gx0, gy0, gx1, gy1); gr.addColorStop(0, 'rgba(0,0,0,0.85)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.18)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(rx, ry, rw2, rh2); }
     x.strokeStyle = '#17151a'; x.lineWidth = 44; x.strokeRect(P - 22, P - 22, SW + 44, SH + 44);
     x.strokeStyle = '#5b554d'; x.lineWidth = 8; x.strokeRect(P - 34, P - 34, SW + 68, SH + 68);
     x.strokeStyle = 'rgba(216,182,90,0.55)'; x.lineWidth = 4; x.strokeRect(P - 6, P - 6, SW + 12, SH + 12);
