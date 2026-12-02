@@ -28,7 +28,11 @@ function canSee(p) {
   return false;
 }
 
+const recent = new Map();   // защита от двойной карточки: и от макроса, и из чата
 function show(p) {
+  const key = `${p.actorUuid}|${p.itemName}`;
+  if (Date.now() - (recent.get(key) ?? 0) < 5000) return;
+  recent.set(key, Date.now());
   queue.push(p);
   if (!busy) next();
 }
@@ -133,7 +137,29 @@ Hooks.once('init', () => {
   });
 });
 
+// Старый макрос «Рандом лут» про модуль не знает, но шепчет мастеру служебное сообщение «[Loot] Рандом выдан».
+// По нему и показываем карточку - макрос в мире менять не нужно.
+function onChat(msg) {
+  const html = msg.content ?? '';
+  if (!html.includes('[Loot] Рандом выдан')) return;
+  const actorUuid = html.match(/Актёр:[^(<]*\((Actor\.[A-Za-z0-9.]+)\)/)?.[1];
+  const itemName = html.match(/Предмет:\s*<b>([\s\S]*?)<\/b>/)?.[1]?.trim();
+  if (!actorUuid || !itemName) return;
+  const el = document.createElement('textarea'); el.innerHTML = itemName;
+  const name = el.value;
+  const actor = fromUuidSync(actorUuid);
+  const item = actor?.items?.filter((i) => i.name === name).pop();
+  const p = {
+    type: 'taken', userId: msg.author?.id ?? null,
+    actorUuid, actorName: actor?.name ?? '', actorImg: actor?.img ?? '',
+    itemName: name, itemImg: item?.img ?? '', rarity: item?.system?.rarity || '',
+    category: html.match(/Категория:\s*([^<]+)/)?.[1]?.trim() ?? '',
+  };
+  if (canSee(p)) show(p);
+}
+
 Hooks.once('ready', () => {
+  Hooks.on('createChatMessage', onChat);
   game.socket.on(CHANNEL, onMessage);
   game.modules.get(MID).api = { taken, show, reset };
 });
