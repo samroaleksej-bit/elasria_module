@@ -58,5 +58,10 @@
   "name": "Город 11: Город сброс",
   "file": "gorod_11.js",
   "img": "icons/svg/city.svg"
+ },
+ {
+  "name": "Город 12: Арты героев",
+  "file": "gorod_12.js",
+  "img": "icons/svg/mystery-man.svg"
  }
 ]
