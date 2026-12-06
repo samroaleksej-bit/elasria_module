@@ -67,8 +67,74 @@ function onUse(activity) {
   setTimeout(() => ensureWard(item).catch((e) => console.error(`${MID} | не удалось повесить эффект`, e)), 2000);
 }
 
+// =====================================================================================
+// «Вспышка чаропламени» [Spellfire Flare], FR: Heroes of Faerun, правила 2024:
+// действие, 60 футов, дальнобойная атака заклинанием, 2к10 излучением.
+// Ячейка выше 1-го круга - по одной дополнительной вспышке за каждый круг, на каждую свой бросок атаки, цели можно менять.
+//   1) клиент ведущего при входе дописывает заглушку заклинания (тип атаки, название, значок);
+//   2) после вспышки, сотворённой ячейкой 2+ круга, модуль по очереди предлагает выпустить остальные.
+const isFlare = (item) => item?.type === 'spell' && (item.system?.identifier === 'spellfire-flare' || /чаропламен|волшебного огня|Spellfire Flare/i.test(item.name ?? '')) && !/Storm|Буря/i.test(item.name ?? '');
+const FLARE_IMG = 'modules/fifthpendium/assets/icons/old/1/skill%2053.webp';
+
+async function fixFlare(item) {
+  const activity = item.system.activities?.contents?.find((a) => a.type === 'attack');
+  if (!activity) return false;
+  const update = {};
+  const path = `system.activities.${activity.id}`;
+  if (activity.attack?.type?.value !== 'ranged') update[`${path}.attack.type.value`] = 'ranged';
+  if (activity.attack?.type?.classification !== 'spell') update[`${path}.attack.type.classification`] = 'spell';
+  if (item.system.identifier !== 'spellfire-flare') update['system.identifier'] = 'spellfire-flare';
+  if (/\(прописать\)/i.test(item.name)) update.name = 'Вспышка чаропламени [Spellfire Flare]';
+  if (/icons\/svg\/items\/spell\.svg$/.test(item.img ?? '')) update.img = FLARE_IMG;
+  if (!Object.keys(update).length) return false;
+  await item.update(update);
+  return true;
+}
+
+const flareBusy = new Set();      // пока модуль сам выпускает дополнительные вспышки, новые очереди не заводим
+
+async function onFlareComplete(workflow) {
+  try {
+    const item = workflow?.item, actor = workflow?.actor;
+    if (!actor || !isFlare(item) || flareBusy.has(actor.id)) return;
+    const level = Number(workflow.castData?.castLevel) || (Number(item.system.level ?? 1) + Number(item.flags?.dnd5e?.scaling ?? 0));
+    const extra = level - 1;
+    if (!(extra >= 1)) return;
+    const own = actor.items.get(item.id) ?? item;
+    const activity = own.system.activities?.get(workflow.activity?.id) ?? own.system.activities?.contents?.find((a) => a.type === 'attack');
+    if (!activity) return;
+    flareBusy.add(actor.id);
+    try {
+      for (let i = 1; i <= extra; i++) {
+        const go = await foundry.applications.api.DialogV2.wait({
+          window: { title: 'Вспышка чаропламени' },
+          content: `<p>Вспышка <b>${i + 1}</b> из <b>${extra + 1}</b>. Выбери цель (можно ту же) и жми «Огонь».</p>`,
+          buttons: [{ action: 'fire', label: 'Огонь', default: true }, { action: 'stop', label: 'Хватит' }],
+          rejectClose: false, modal: false,
+        });
+        if (go !== 'fire') break;
+        // ячейка уже потрачена первой вспышкой - дополнительные её не тратят
+        await activity.use({ consume: false, scaling: false, concentration: { begin: false } }, { configure: false }, {});
+      }
+    } finally { flareBusy.delete(actor.id); }
+  } catch (e) { console.error(`${MID} | ошибка в «Вспышке чаропламени»`, e); }
+}
+
+async function fixFlares() {
+  const done = [];
+  for (const actor of game.actors) {
+    for (const item of actor.items.filter(isFlare)) {
+      try { if (await fixFlare(item)) done.push(actor.name); }
+      catch (e) { console.error(`${MID} | не удалось поправить «${item.name}» у ${actor.name}`, e); }
+    }
+  }
+  if (done.length) ui.notifications.info(`«Вспышка чаропламени» настроена: ${done.join(', ')}.`);
+  return done;
+}
+
 Hooks.once('ready', () => {
   Hooks.on('dnd5e.postUseActivity', onUse);
-  if (game.users.activeGM?.isSelf) fixAll();
-  game.modules.get(MID).api = { fixAll, ensureWard };
+  Hooks.on('midi-qol.RollComplete', onFlareComplete);
+  if (game.users.activeGM?.isSelf) { fixAll(); fixFlares(); }
+  game.modules.get(MID).api = { fixAll, ensureWard, fixFlares };
 });
