@@ -67,6 +67,25 @@ function onUse(activity) {
   setTimeout(() => ensureWard(item).catch((e) => console.error(`${MID} | не удалось повесить эффект`, e)), 2000);
 }
 
+// ---------- 3) показать штраф: midi-qol вычитает 1к4 молча, прямо в проверке попадания ----------
+// После атаки по цели под «Защитой от оружия» пишем в чат, сколько выпало на 1к4 и чем кончилось.
+async function onAttackComplete(workflow) {
+  try {
+    if (!workflow?.attackRoll || workflow.isFumble) return;
+    const lines = [];
+    for (const hd of Object.values(workflow.hitDisplayData ?? {})) {
+      const bonus = Number(hd?.attackBonus) || 0;
+      const token = hd?.target, target = token?.actor;
+      if (!bonus || !target || !hasWard(target)) continue;
+      const total = Number(workflow.attackTotal ?? workflow.attackRoll.total);
+      const ac = Number(hd.ac) + bonus;                                     // midi хранит КД уже со сдвигом на штраф
+      const hit = [...(workflow.hitTargets ?? [])].some((t) => (t.document?.uuid ?? t.uuid) === hd.uuid);
+      lines.push(`<p><b>Защита от оружия</b> (${token.name}): бросок атаки <b>${total}</b>, штраф <b>${bonus}</b> (1к4) = <b>${total + bonus}</b> против КД ${ac} - <b>${hit ? 'попадание' : 'промах'}</b>.</p>`);
+    }
+    if (lines.length) await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: workflow.actor }), content: lines.join('') });
+  } catch (e) { console.error(`${MID} | не удалось показать штраф «Защиты от оружия»`, e); }
+}
+
 // =====================================================================================
 // «Вспышка чаропламени» [Spellfire Flare], FR: Heroes of Faerun, правила 2024:
 // действие, 60 футов, дальнобойная атака заклинанием, 2к10 излучением.
@@ -135,6 +154,7 @@ async function fixFlares() {
 Hooks.once('ready', () => {
   Hooks.on('dnd5e.postUseActivity', onUse);
   Hooks.on('midi-qol.RollComplete', onFlareComplete);
+  Hooks.on('midi-qol.AttackRollComplete', onAttackComplete);
   if (game.users.activeGM?.isSelf) { fixAll(); fixFlares(); }
   game.modules.get(MID).api = { fixAll, ensureWard, fixFlares };
 });
