@@ -48,7 +48,7 @@
   const flag = (k) => sc.getFlag('world', k);
   // огонь на доме: показывает или прячет костры и свет пожара (тайлы и свет с меткой ogon-<дом>)
   const ogon = async (k, on) => { const tl = tagged(sc.tiles, 'ogon-' + k), ls = tagged(sc.lights, 'ogon-' + k);
-    if (tl.length) await sc.updateEmbeddedDocuments('Tile', tl.map(d => ({ _id: d.id, hidden: !on })));
+    if (tl.length) await sc.updateEmbeddedDocuments('Tile', tl.map(d => ({ _id: d.id, hidden: false, alpha: on ? 1 : 0 })));   // прячем прозрачностью: скрытый тайл ведущий видит полупрозрачным, и он попадает на стрим
     if (ls.length) await sc.updateEmbeddedDocuments('AmbientLight', ls.map(d => ({ _id: d.id, hidden: !on }))); };
   // музыка энкаунтера: включает свой плейлист города и глушит остальные городские. Плейлистов нет (не запускал макрос 0) - молча пропускает
   const music = async (slug) => { try { const all = game.playlists.filter(p => p.getFlag('world', 'arenaGorod'));
@@ -64,8 +64,8 @@
         if (v >= 14) { out.push(`${t.name}: выскочил из-под балок (${v}).`); continue; }
         const d = await hurt(t, '4d6', 'bludgeoning', `Пожар: обломки по ${t.name}`); out.push(`${t.name}: под завалом (${v}) - <b>${d}</b> урона.`); }
       await ogon(k, false);
-      const hide = [...tagged(sc.tiles, 'dom-' + k), ...tagged(sc.tiles, 'krysha-' + k), ...tagged(sc.tiles, 'vnutri-' + k)].map(d => ({ _id: d.id, hidden: true, 'texture.tint': '#ffffff' }));
-      const show = tagged(sc.tiles, 'ruiny-' + k).map(d => ({ _id: d.id, hidden: false }));
+      const hide = [...tagged(sc.tiles, 'dom-' + k), ...tagged(sc.tiles, 'krysha-' + k), ...tagged(sc.tiles, 'vnutri-' + k)].map(d => ({ _id: d.id, hidden: false, alpha: 0, 'texture.tint': '#ffffff' }));
+      const show = tagged(sc.tiles, 'ruiny-' + k).map(d => ({ _id: d.id, hidden: false, alpha: 1 }));
       if (hide.length + show.length) await sc.updateEmbeddedDocuments('Tile', [...hide, ...show]);
       const ws = tagged(sc.walls, 'dom-' + k); if (ws.length) await sc.updateEmbeddedDocuments('Wall', ws.map(w => ({ _id: w.id, move: 0, door: 0, ds: 0 })));
       delete fire[k]; gone.push(k); continue; }

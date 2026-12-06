@@ -35,6 +35,19 @@ async function installPlaylists() {
   return n;
 }
 
+// Тайлы города прячем прозрачностью, а не «скрыто»: скрытый тайл ведущий видит полупрозрачным, и он попадает на стрим.
+// Сцены, собранные прошлыми версиями, переводим на новый способ: всё, что было скрыто, становится видимым с прозрачностью 0.
+async function fixHiddenTiles() {
+  const TAGS = ["ogon", "ruiny", "dom", "krysha"]; let n = 0;
+  for (const scene of game.scenes) {
+    const upd = scene.tiles.filter((t) => t.hidden && (t.flags?.tagger?.tags ?? []).some((x) => TAGS.includes(x) || x.startsWith("vnutri-")))
+      .map((t) => ({ _id: t.id, hidden: false, alpha: 0 }));
+    if (upd.length) { await scene.updateEmbeddedDocuments("Tile", upd); n += upd.length; }
+  }
+  if (n) ui.notifications.info(`Безымянный город: скрытые тайлы переведены на прозрачность - ${n}.`);
+  return n;
+}
+
 async function install() {
   if (!game.user.isGM) return ui.notifications.warn("Город: ставить может только ведущий.");
   try {
@@ -49,9 +62,10 @@ async function install() {
 
 Hooks.once("init", () => { game.settings.register(MID, "installed", { scope: "world", config: false, type: String, default: "" }); });
 Hooks.once("ready", async () => {
-  globalThis.ArenaGorod = { install };
+  globalThis.ArenaGorod = { install, fixHiddenTiles };
   if (!game.user.isGM || game.users.activeGM?.id !== game.user.id) return;
   const v = game.modules.get(MID)?.version ?? "";
+  try { await fixHiddenTiles(); } catch (e) { console.error(MID, "тайлы не переведены на прозрачность", e); }
   if (game.settings.get(MID, "installed") === v) return;
   if (await install()) await game.settings.set(MID, "installed", v);
 });

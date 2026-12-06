@@ -48,7 +48,7 @@
   const flag = (k) => sc.getFlag('world', k);
   // огонь на доме: показывает или прячет костры и свет пожара (тайлы и свет с меткой ogon-<дом>)
   const ogon = async (k, on) => { const tl = tagged(sc.tiles, 'ogon-' + k), ls = tagged(sc.lights, 'ogon-' + k);
-    if (tl.length) await sc.updateEmbeddedDocuments('Tile', tl.map(d => ({ _id: d.id, hidden: !on })));
+    if (tl.length) await sc.updateEmbeddedDocuments('Tile', tl.map(d => ({ _id: d.id, hidden: false, alpha: on ? 1 : 0 })));   // прячем прозрачностью: скрытый тайл ведущий видит полупрозрачным, и он попадает на стрим
     if (ls.length) await sc.updateEmbeddedDocuments('AmbientLight', ls.map(d => ({ _id: d.id, hidden: !on }))); };
   // музыка энкаунтера: включает свой плейлист города и глушит остальные городские. Плейлистов нет (не запускал макрос 0) - молча пропускает
   const music = async (slug) => { try { const all = game.playlists.filter(p => p.getFlag('world', 'arenaGorod'));
@@ -56,8 +56,8 @@
       const pl = all.find(p => p.getFlag('world', 'arenaGorod') === slug); if (pl && !pl.playing) await pl.playAll(); } catch (e) { console.warn('Музыка не включилась', e); } };
   for (const k of ['arenaFire', 'arenaRuins', 'arenaCurfew', 'arenaPatrol', 'arenaAlleys', 'arenaSale']) await sc.unsetFlag('world', k);
   const tiles = sc.tiles.filter(d => (d.flags?.tagger?.tags ?? []).some(x => ['dom', 'krysha', 'ruiny'].includes(x)));
-  if (tiles.length) await sc.updateEmbeddedDocuments('Tile', tiles.map(d => ({ _id: d.id, hidden: (d.flags.tagger.tags ?? []).includes('ruiny'), 'texture.tint': '#ffffff' })));
-  for (const k of Object.keys(HOUSES)) { await ogon(k, false); const inn = tagged(sc.tiles, 'vnutri-' + k); if (inn.length) await sc.updateEmbeddedDocuments('Tile', inn.map(d => ({ _id: d.id, hidden: false }))); }     // огонь убрать, мебель вернуть
+  if (tiles.length) await sc.updateEmbeddedDocuments('Tile', tiles.map(d => ({ _id: d.id, hidden: false, alpha: (d.flags.tagger.tags ?? []).includes('ruiny') ? 0 : 1, 'texture.tint': '#ffffff' })));
+  for (const k of Object.keys(HOUSES)) { await ogon(k, false); const inn = tagged(sc.tiles, 'vnutri-' + k); if (inn.length) await sc.updateEmbeddedDocuments('Tile', inn.map(d => ({ _id: d.id, hidden: false, alpha: 1 }))); }     // огонь убрать, мебель вернуть
   const ws = sc.walls.filter(w => (w.flags?.tagger?.tags ?? []).some(x => ['stena', 'dver', 'okno'].includes(x)));
   if (ws.length) await sc.updateEmbeddedDocuments('Wall', ws.map(w => ({ _id: w.id, move: 20, door: (w.flags.tagger.tags ?? []).includes('stena') ? 0 : 1, ds: 0 })));
   await music('-');                                  // глушит всю городскую музыку
