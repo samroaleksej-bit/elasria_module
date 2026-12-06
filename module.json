@@ -1,0 +1,16 @@
+{
+  "id": "arena-wild-magic",
+  "title": "Арена: дикая магия",
+  "description": "Автоматика чародея дикой магии (правила 2024) для dnd5e и midi-qol: к20 после заклинания с ячейкой, всплеск на 20 с броском по таблице, «Волны хаоса» дают преимущество на следующий бросок и возвращают заряд через всплеск. Макросы не нужны.",
+  "version": "1.0.0",
+  "authors": [{ "name": "Verlierboy", "url": "https://t.me/circleofdms" }],
+  "compatibility": { "minimum": "13", "verified": "13" },
+  "relationships": {
+    "systems": [{ "id": "dnd5e", "type": "system" }],
+    "requires": [{ "id": "midi-qol", "type": "module" }]
+  },
+  "esmodules": ["scripts/arena-wild-magic.js"],
+  "url": "https://github.com/samroaleksej-bit/elasria_module/tree/arena-wild-magic",
+  "manifest": "https://raw.githubusercontent.com/samroaleksej-bit/elasria_module/arena-wild-magic/module.json",
+  "download": "https://github.com/samroaleksej-bit/elasria_module/archive/refs/heads/arena-wild-magic.zip"
+}
