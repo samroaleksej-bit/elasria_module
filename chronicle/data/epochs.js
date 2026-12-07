@@ -344,7 +344,7 @@ const EPOCHS = [
     "years": "С 1000 г.э.",
     "tagline": "Во тьме открылись глаза. В темнице лопнули цепи.",
     "color": "#ce9a69",
-    "backgroundImage": "assets/images/ancients-uprising/01-ancients-awaken-in-darkness.webp",
+    "backgroundImage": "assets/images/ancients-uprising/cover-uprising.webp",
     "music": "assets/music/ancients-uprising-specialz.mp3",
     "musicTitle": "King Gnu — SPECIALZ",
     "description": [

@@ -36,7 +36,7 @@ const ver = JSON.parse(await fs.readFile(path.join(ROOT, "module.json"), "utf8")
 const html = (await fs.readFile(path.join(ROOT, "site", "index.html"), "utf8")).replaceAll("{{V}}", ver);
 const pages = [
   { file: "index.html", title: "Кодекс Эластрии", route: "home", cover: "assets/images/pereselenie/fon.webp" },
-  { file: "ancients-uprising.html", title: "Восстание древних · Кодекс Эластрии", route: "epoch:ancients-uprising", cover: "assets/images/ancients-uprising/11-the-growing-party-with-alan-rogue.webp" }
+  { file: "ancients-uprising.html", title: "Восстание древних · Кодекс Эластрии", route: "epoch:ancients-uprising", cover: "assets/images/ancients-uprising/cover-uprising.webp" }
 ];
 for (const page of pages) {
   const rendered = html.replaceAll("{{PAGE_TITLE}}", page.title)

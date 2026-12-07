@@ -698,6 +698,7 @@
 }
 #ew-codex .ew-entry-emb:has(img.ew-broken), #ew-codex .ew-card-emb:has(img.ew-broken) { display: none; }
 
+#ew-codex .ew-epoch[data-epoch="ancients-uprising"] .ew-epochhero-bg { object-position: 64% 12%; }
 #ew-codex .ew-epoch[data-epoch="ancients-uprising"] .ew-epochside .ew-timeline-sm { max-height: min(50vh, 28rem); overflow-y: auto; scrollbar-gutter: stable; }
 #ew-codex .ew-evcard-art.ew-evcard-art--fracture { aspect-ratio: 3 / 2; background: #120e18; }
 #ew-codex .ew-fracture { position: absolute; inset: 0; pointer-events: none; visibility: hidden; }
