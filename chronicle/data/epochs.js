@@ -345,6 +345,8 @@ const EPOCHS = [
     "tagline": "Во тьме открылись глаза. В темнице лопнули цепи.",
     "color": "#ce9a69",
     "backgroundImage": "assets/images/ancients-uprising/01-ancients-awaken-in-darkness.webp",
+    "music": "assets/music/ancients-uprising-specialz.mp3",
+    "musicTitle": "King Gnu — SPECIALZ",
     "description": [
       "Глубоко под землёй, куда никогда не проникал свет, спали Древние. Их удерживал страж. Когда скован оказался он сам, в глубине что-то переменилось.",
       "В тысячном году они начали просыпаться."

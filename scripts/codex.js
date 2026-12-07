@@ -706,7 +706,7 @@ function viewEpoch(id) {
       ${bg ? `<button type="button" class="ew-zoombtn" data-zoom="${esc(bg)}" data-cap="${esc(ep.title)}" title="Открыть арт">⤢</button>` : ""}
       ${music ? `<div class="ew-music" data-src="${esc(music)}">
         <button type="button" class="ew-music-btn" data-act="music" title="Музыка эпохи">▶</button>
-        <div class="ew-music-info"><span class="ew-eyebrow">Музыка эпохи</span><span class="ew-music-bar"><i></i></span></div>
+        <div class="ew-music-info"><span class="ew-eyebrow">${esc(ep.musicTitle || "Музыка эпохи")}</span><span class="ew-music-bar"><i></i></span></div>
         <input type="range" class="ew-music-vol" min="0" max="1" step="0.05" value="0.5" title="Громкость">
         ${isGM() ? `<button type="button" class="ew-btn ew-music-all" data-act="musicAll" title="Включить музыку у всех игроков">♫ Всем</button>` : ""}
       </div>` : ""}
