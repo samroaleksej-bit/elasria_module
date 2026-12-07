@@ -8,6 +8,10 @@
 //   1) клиент ведущего при входе чинит настройку заклинания у всех персонажей;
 //   2) после каждого применения проверяет, что эффект реально лёг на заклинателя, и если нет - вешает его сам.
 
+import { registerAgathys } from './agathys.js';
+import { fixScorchingRay, registerScorchingRay } from './scorching-ray.js';
+import { registerShifter, setupShifter } from './shifter.js';
+
 const MID = 'arena-avto';
 const KEY = 'flags.midi-qol.grants.attack.bonus.all';
 const EFFECT_NAME = 'Защита от оружия';
@@ -152,9 +156,21 @@ async function fixFlares() {
 }
 
 Hooks.once('ready', () => {
+  registerAgathys();
+  registerScorchingRay();
+  registerShifter();
   Hooks.on('dnd5e.postUseActivity', onUse);
   Hooks.on('midi-qol.RollComplete', onFlareComplete);
   Hooks.on('midi-qol.AttackRollComplete', onAttackComplete);
-  if (game.users.activeGM?.isSelf) { fixAll(); fixFlares(); }
+  if (game.users.activeGM?.isSelf) {
+    fixAll();
+    fixFlares();
+    for (const actor of game.actors) {
+      setupShifter(actor).catch(error => console.error(MID, '| Переворот', error));
+      for (const item of actor.items) {
+        fixScorchingRay(item).catch(error => console.error(MID, '| Палящий луч', error));
+      }
+    }
+  }
   game.modules.get(MID).api = { fixAll, ensureWard, fixFlares };
 });
