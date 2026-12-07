@@ -146,11 +146,20 @@
     }
   ],
   "emblems": {
+    "Авангардия": "assets/lands/avangardiya-e.webp",
+    "Атлантия": "assets/lands/atlantiya-e.webp",
     "Земли Людоящеров": "assets/lands/lizardfolk-e.webp",
     "Квиландрия": "assets/lands/kvilandriya-e.webp",
+    "Маотулинь": "assets/lands/maotulin-e.webp",
+    "Морозные гавани": "assets/lands/frost-harbors-e.webp",
     "Мотум Аинос": "assets/lands/motum-ainos-e.webp",
     "Небесные острова": "assets/lands/nebesnye-ostrova-e.webp",
-    "Орескос": "assets/lands/oreskos-e.webp"
+    "Некоточи": "assets/lands/nekotochi-e.webp",
+    "Оазис Дюн Гор": "assets/lands/dun-gor-e.webp",
+    "Орескос": "assets/lands/oreskos-e.webp",
+    "Поления": "assets/lands/poleniya-e.webp",
+    "Тифлинги Аквиртуса": "assets/lands/aquirtus-e.webp",
+    "Тифлинги Экзортуса": "assets/lands/exortus-e.webp"
   },
   "covers": {
     "Атлантия": "assets/lands/atlantiya.webp",
