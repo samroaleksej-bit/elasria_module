@@ -8,7 +8,7 @@
 //   1) клиент ведущего при входе чинит настройку заклинания у всех персонажей;
 //   2) после каждого применения проверяет, что эффект реально лёг на заклинателя, и если нет - вешает его сам.
 
-import { registerAgathys } from './agathys.js';
+import { fixAgathysDamage, registerAgathys } from './agathys.js';
 import { fixScorchingRay, registerScorchingRay } from './scorching-ray.js';
 import { registerShifter, setupShifter } from './shifter.js';
 
@@ -168,6 +168,7 @@ Hooks.once('ready', () => {
     for (const actor of game.actors) {
       setupShifter(actor).catch(error => console.error(MID, '| Переворот', error));
       for (const item of actor.items) {
+        fixAgathysDamage(item).catch(error => console.error(MID, '| Цель «Доспеха Агатиса»', error));
         fixScorchingRay(item).catch(error => console.error(MID, '| Палящий луч', error));
       }
     }
