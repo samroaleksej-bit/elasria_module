@@ -569,7 +569,7 @@ const yearOf = (t) => { const m = String(t).match(/^\s*(\d{1,5})\s*г\.?\s*э\.?
 /** Событие эпохи: строка «807 г.э. — …» или объект { year, title, text, image } */
 const evNorm = (x) => typeof x === "string"
   ? { year: yearOf(x), title: yearOf(x) != null ? x.replace(/^\s*\d+\s*г\.?\s*э\.?\s*[—–-]?\s*/i, "") : x, text: "", image: "" }
-  : { year: x?.year ?? yearOf(x?.title ?? ""), title: x?.title ?? "", text: x?.text ?? "", image: x?.image ?? "" };
+  : { year: x?.year ?? yearOf(x?.title ?? ""), title: x?.title ?? "", text: x?.text ?? "", image: x?.image ?? "", fracture: x?.fracture === true };
 
 /** Автоссылки на богов и земли в тексте летописи (первое упоминание на страницу) */
 function autoLinker() {
@@ -631,6 +631,19 @@ function viewChronicle() {
         <button type="button" class="ew-tl-ep" data-go="epoch:${esc(ep.id)}@ew-ev-${k}">${esc(ep.title)}</button></span></li>`).join("")}</ol></section>` : ""}`;
 }
 
+function renderEventArt(event) {
+  if (!event.image) return `<div class="ew-evcard-art"><div class="ew-evcard-ph"><span>${event.year ?? "✦"}</span></div></div>`;
+  const src = esc(CP(event.image));
+  const image = `<img class="ew-z" src="${src}" alt="${esc(event.title)}" loading="lazy">`;
+  if (!event.fracture) return `<div class="ew-evcard-art">${image}</div>`;
+  return `<div class="ew-evcard-art ew-evcard-art--fracture">${image}
+    <span class="ew-fracture" aria-hidden="true">
+      <span class="ew-fracture-pane ew-fracture-pane--left"><img src="${src}" alt="" loading="lazy"></span>
+      <span class="ew-fracture-pane ew-fracture-pane--right"><img src="${src}" alt="" loading="lazy"></span>
+    </span>
+  </div>`;
+}
+
 function viewEpoch(id) {
   const eps = DB.epochs;
   const ep = eps.find(e => e.id === id);
@@ -673,14 +686,14 @@ function viewEpoch(id) {
   const evCards = evs.map((e, k) => !(e.text || e.image) ? `
     <article class="ew-evmini" id="ew-ev-${k}"><span class="ew-evmini-y">${e.year ?? "✦"}</span><h3>${esc(e.title)}</h3></article>` : `
     <article class="ew-evcard${k % 2 ? " ew-evcard-r" : ""}" id="ew-ev-${k}">
-      <div class="ew-evcard-art">${e.image ? `<img class="ew-z" src="${esc(CP(e.image))}" alt="${esc(e.title)}" loading="lazy">` : `<div class="ew-evcard-ph"><span>${e.year ?? "✦"}</span></div>`}</div>
+      ${renderEventArt(e)}
       <div class="ew-evcard-txt">
         <span class="ew-epoch-years">${e.year != null ? `${e.year} г.э.` : ""}</span>
         <h3>${esc(e.title)}</h3>
         ${paras(e.text).map(t => `<p>${L(t)}</p>`).join("")}
       </div>
     </article>`).join("");
-  return `<article class="ew-epoch" style="--ep:${esc(ep.color || "#e0b553")}">
+  return `<article class="ew-epoch" data-epoch="${esc(ep.id)}" style="--ep:${esc(ep.color || "#e0b553")}">
     <section class="ew-epochhero">
       ${bg ? `<img class="ew-epochhero-bg" src="${esc(bg)}" alt="">` : ""}
       <div class="ew-epochhero-shade"></div>

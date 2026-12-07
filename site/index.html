@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c0a12">
-<title>Кодекс Эластрии</title>
+<title>{{PAGE_TITLE}}</title>
 <meta name="description" content="Кодекс Эластрии — земли, пантеон, летопись и герои авторского мира НРИ.">
-<meta property="og:title" content="Кодекс Эластрии">
+<meta property="og:title" content="{{PAGE_TITLE}}">
 <meta property="og:description" content="Земли, пантеон, летопись и герои авторского мира Эластрия.">
-<meta property="og:image" content="modules/elastria-wiki/chronicle/assets/images/pereselenie/fon.webp">
+<meta property="og:image" content="modules/elastria-wiki/chronicle/{{PAGE_COVER}}">
 <link rel="icon" href="favicon.webp">
 <link rel="stylesheet" href="modules/elastria-wiki/styles/codex.css?v={{V}}">
 <style>
@@ -34,7 +34,7 @@
 <script type="module">
   import "./modules/elastria-wiki/scripts/codex.js?v={{V}}";
   __hooks.init?.forEach(f => f()); __hooks.ready?.forEach(f => f());
-  const start = decodeURIComponent(location.hash.slice(1)) || "home";
+  const start = decodeURIComponent(location.hash.slice(1)) || "{{START_ROUTE}}";
   await ElastriaCodex.open(start);
   document.getElementById("ew-boot")?.remove();
 </script>

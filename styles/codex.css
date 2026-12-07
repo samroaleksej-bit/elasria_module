@@ -697,3 +697,34 @@
   #ew-codex .ew-tl-go:hover { background: none; }
 }
 #ew-codex .ew-entry-emb:has(img.ew-broken), #ew-codex .ew-card-emb:has(img.ew-broken) { display: none; }
+
+#ew-codex .ew-epoch[data-epoch="ancients-uprising"] .ew-epochside .ew-timeline-sm { max-height: min(50vh, 28rem); overflow-y: auto; scrollbar-gutter: stable; }
+#ew-codex .ew-evcard-art.ew-evcard-art--fracture { aspect-ratio: 3 / 2; background: #120e18; }
+#ew-codex .ew-fracture { position: absolute; inset: 0; pointer-events: none; visibility: hidden; }
+#ew-codex .ew-fracture-pane { position: absolute; inset: 0; }
+#ew-codex .ew-fracture-pane--left {
+  clip-path: polygon(0 0, 52% 0, 51.8% 13%, 54.5% 23%, 50.7% 41%, 53.7% 49%, 50.1% 60%, 54.1% 68%, 51.5% 82%, 49% 100%, 0 100%);
+}
+#ew-codex .ew-fracture-pane--right {
+  clip-path: polygon(52% 0, 100% 0, 100% 100%, 49% 100%, 51.5% 82%, 54.1% 68%, 50.1% 60%, 53.7% 49%, 50.7% 41%, 54.5% 23%, 51.8% 13%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #ew-codex .ew-evcard-art--fracture img { transition: none; }
+  #ew-codex .ew-evcard:hover .ew-evcard-art--fracture img { transform: none; }
+  #ew-codex .ew-evcard-art--fracture:hover > img { opacity: 0; }
+  #ew-codex .ew-evcard-art--fracture:hover .ew-fracture { visibility: visible; }
+  #ew-codex .ew-evcard-art--fracture:hover .ew-fracture-pane--left {
+    --ew-fracture-shift: -3.2%;
+    --ew-fracture-tilt: -1.2deg;
+    animation: ew-fracture-apart 380ms cubic-bezier(.2,.75,.3,1) both;
+  }
+  #ew-codex .ew-evcard-art--fracture:hover .ew-fracture-pane--right {
+    --ew-fracture-shift: 3.2%;
+    --ew-fracture-tilt: 1.2deg;
+    animation: ew-fracture-apart 380ms cubic-bezier(.2,.75,.3,1) both;
+  }
+}
+@keyframes ew-fracture-apart {
+  from { transform: none; }
+  to { transform: translateX(var(--ew-fracture-shift)) rotate(var(--ew-fracture-tilt)); }
+}
