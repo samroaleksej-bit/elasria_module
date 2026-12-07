@@ -32,7 +32,12 @@ function linkify(html) {
     (m, uuid, text) => `<a class="ew-link" data-uuid="${esc(uuid)}">${text}</a>`);
 }
 
-function parseEntry(doc, kind, group) {
+function journalArtPath(src, imageOverrides) {
+  const replacement = imageOverrides[src] ?? src;
+  return replacement.startsWith("assets/") || replacement.startsWith("chronicle/") ? `${P}${replacement}` : replacement;
+}
+
+function parseEntry(doc, kind, group, art) {
   const pages = (doc.pages?.contents ?? Array.from(doc.pages ?? []))
     .slice().sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
   const raw = pages.map(p => p.text?.content ?? "").join("\n");
@@ -42,22 +47,28 @@ function parseEntry(doc, kind, group) {
   let emblem = "", region = "", subtitle = "", title = "", headerCover = "";
   if (header) {
     const hImg = header.querySelector("img");
-    const hs = hImg?.getAttribute("src") ?? "";
+    const hs = journalArtPath(hImg?.getAttribute("src") ?? "", art.images);
     // svg/png в шапке — герб; фото в шапке — обложка
     // любая картинка в шапке журнала — герб/флаг страны (у историй — обложка, см. ниже)
     if (hs) emblem = hs;
     region = (header.querySelector("div")?.textContent ?? "").replace(/\s+/g, " ").trim();
     subtitle = (header.querySelector("em")?.textContent ?? "").trim();
     title = (header.querySelector("h1")?.textContent ?? "").trim();
-    headerCover = header.querySelector("img[data-ew-cover]")?.getAttribute("data-ew-cover") ?? "";
+    headerCover = journalArtPath(header.querySelector("img[data-ew-cover]")?.getAttribute("data-ew-cover") ?? "", art.images);
     header.remove();
   }
   box.querySelectorAll("footer").forEach(f => f.remove());
+  box.querySelectorAll("img[src]").forEach(img => {
+    const src = journalArtPath(img.getAttribute("src"), art.images);
+    if (src) img.setAttribute("src", src);
+    else img.remove();
+  });
   // первая «настоящая» картинка — обложка
   const firstImg = Array.from(box.querySelectorAll("img")).find(i => !/\.svg(\?|$)/i.test(i.getAttribute("src") ?? ""));
   let cover = headerCover || (firstImg?.getAttribute("src") ?? "");
   if (kind === "story" && emblem && !/\.svg/i.test(emblem)) { cover = emblem; emblem = ""; }
   if (!cover && emblem && !/\.svg/i.test(emblem)) cover = emblem;
+  if (art.covers[doc.id]) cover = journalArtPath(art.covers[doc.id], art.images);
   // пустые абзацы-обёртки
   box.querySelectorAll("p").forEach(p => { if (!p.textContent.trim() && !p.querySelector("img,a")) p.remove(); });
   // заголовки получают якоря
@@ -76,7 +87,11 @@ function parseEntry(doc, kind, group) {
 
 async function loadDB(force = false) {
   if (DB && !force) return DB;
-  const data = await (await fetch(`${P}data/gods.json`)).json();
+  const [data, art] = await Promise.all([
+    fetch(`${P}data/gods.json`).then(res => res.json()),
+    fetch(`${P}data/journal-art.json`, { cache: "no-store" }).then(res => res.json())
+      .catch(() => ({ images: {}, covers: {} }))
+  ]);
   const gods = data.gods;
   const byId = Object.fromEntries(gods.map(g => [g.id, g]));
   const pageToGod = Object.fromEntries(gods.map(g => [g.pageId, g.id]));
@@ -91,7 +106,7 @@ async function loadDB(force = false) {
       const group = fName[fid] ?? "Страны";
       if (SKIP_FOLDERS.includes(group)) continue;
       const kind = group === STORY_FOLDER ? "story" : "country";
-      try { entries[doc.id] = parseEntry(doc, kind, group); }
+      try { entries[doc.id] = parseEntry(doc, kind, group, art); }
       catch (e) { console.warn("Кодекс Эластрии | не разобрал", doc.name, e); }
     }
   }
