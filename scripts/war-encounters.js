@@ -7,7 +7,7 @@ const cards = {
   },
   "mines": {
     "title": "Мины",
-    "sub": "Север · срабатывают в конце хода на земле",
+    "sub": "По полю боя · срабатывают в конце хода на земле",
     "verdict": "Ловкость СЛ 13 · 2к6 огнём",
     "tone": "fumble"
   },
@@ -41,7 +41,7 @@ export async function runEncounter(op) {
   const markerKey = "arenaVojnaEventMarker";
   const insetByRound = [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   const banner = [12, 12];
-  const mineCells = [[10, 3], [12, 3], [14, 3], [11, 4], [13, 4]];
+  const mineCells = [[11, 4], [17, 5], [15, 7], [6, 15], [18, 20]];
   const south = [8, 19, 16, 21];
   const lines = [
     { id: "north", name: "Северный строй", bounds: [2,8,12,10], push: "на восток", color: "#dc8261" },
@@ -120,7 +120,7 @@ export async function runEncounter(op) {
         if (state.mines !== null) return warn("Мины уже запускались в этом матче.");
         state.mines = mineCells.filter(([x,y]) => onField(x,y));
         if (!state.mines.length) return warn("Все клетки минного поля уже за границей зоны.");
-        message = `<b>Мины.</b> На северном подходе помечены клетки: ${state.mines.length}. Если боец закончит ход на одной из них на высоте 0, клетка сработает один раз. Спасбросок Ловкости СЛ 13, 2к6 урона огнём, при успехе половина.`;
+        message = `<b>Мины.</b> По территории поля боя помечены клетки: ${state.mines.length}. Если боец закончит ход на одной из них на высоте 0, клетка сработает один раз. Спасбросок Ловкости СЛ 13, 2к6 урона огнём, при успехе половина.`;
         break;
       case "detonate": {
         const token = selected();
