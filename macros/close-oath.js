@@ -1,0 +1,1 @@
+await ArenaVojna.runEncounter("closeOath");

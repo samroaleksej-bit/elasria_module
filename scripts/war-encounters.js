@@ -85,7 +85,8 @@ export async function runEncounter(op) {
       const box = [Math.max(edge,x1), Math.max(edge,y1), Math.min(24-edge,x2), Math.min(24-edge,y2)];
       return box[2]>box[0] && box[3]>box[1] ? box : null;
     };
-    const inOath = oath => oath && combat?.id === oath.combatId && round >= oath.round && round <= oath.round+1;
+    const inOath = oath => oath && !oath.spent && (oath.combatId == null ||
+      (combat?.id === oath.combatId && round >= oath.round && round <= oath.round + 1));
     const opponent = fighter => {
       const [target, other] = game.user.targets;
       return target?.actor && !other && target.document.id !== fighter.document.id &&
@@ -134,14 +135,12 @@ export async function runEncounter(op) {
       }
       case "shell":
         if (state.shell !== null) return warn("Обстрел уже запускался в этом матче.");
-        if (!round) return warn("Сначала запусти бой на этой сцене.");
         if (!clip(south)) return warn("Южная полоса уже за границей зоны.");
-        state.shell = { combatId: combat.id, round, spent: false };
-        message = `<b>Обстрел.</b> Южная полоса подсвечена. В начале раунда ${round+1} она попадёт под удар. Бойцы на любой высоте: Ловкость СЛ 13, 3к6 дробящего урона, при успехе половина.`;
+        state.shell = { spent: false };
+        message = `<b>Обстрел.</b> Южная полоса подсвечена. В начале следующего раунда нажми «Разрешить обстрел». Бойцы на любой высоте: Ловкость СЛ 13, 3к6 дробящего урона, при успехе половина.`;
         break;
       case "resolve": {
         if (!state.shell || state.shell.spent) return warn("Ожидающего обстрела нет.");
-        if (combat?.id !== state.shell.combatId || round <= state.shell.round) return warn("Разреши обстрел в начале следующего раунда.");
         const hit = canvas.tokens.placeables.filter(token => {
           const [x,y] = cell(token);
           return token.actor && !token.document.hidden && onField(x,y) && inside(south,x,y);
@@ -155,9 +154,13 @@ export async function runEncounter(op) {
       }
       case "oath":
         if (state.oath) return warn("Присяга уже запускалась в этом матче.");
-        if (!round) return warn("Сначала запусти бой на этой сцене.");
-        state.oath = { combatId: combat.id, round, pledges: {} };
-        message = `<b>Присяга.</b> Каждый боец может назвать одного соперника. До конца раунда ${round+1} первое попадание атакой по нему наносит дополнительно 1к6 урона типа атаки. Один раз на бойца.`;
+        state.oath = { combatId: round ? combat.id : null, round, pledges: {} };
+        message = `<b>Присяга.</b> Каждый боец может назвать одного соперника. До конца следующего раунда первое попадание атакой по нему наносит дополнительно 1к6 урона типа атаки. Один раз на бойца.`;
+        break;
+      case "closeOath":
+        if (!state.oath || state.oath.spent) return warn("Активной присяги нет.");
+        state.oath.spent = true;
+        message = "<b>Присяга завершена.</b>";
         break;
       case "swear":
       case "fulfill": {
@@ -186,15 +189,13 @@ export async function runEncounter(op) {
       }
       case "battle":
         if (state.battle) return warn("Сражение уже запускалось в этом матче.");
-        if (!round) return warn("Сначала запусти бой на этой сцене.");
         if (!lines.some(line => clip(line.bounds))) return warn("Оба строя уже за границей зоны.");
-        state.battle = { combatId: combat.id, round, spent: false };
-        message = `<b>Сражение.</b> Два призрачных строя готовы пройти по отмеченным полосам. Столкновение — в начале раунда ${round+1}. Выше +5 футов и ниже −5 футов строй не достанет.`;
+        state.battle = { spent: false };
+        message = `<b>Сражение.</b> Два призрачных строя готовы пройти по отмеченным полосам. В начале следующего раунда нажми «Разрешить сражение». Выше +5 футов и ниже −5 футов строй не достанет.`;
         break;
       case "clash": {
         const battle = state.battle;
         if (!battle || battle.spent) return warn("Ожидающего сражения нет.");
-        if (combat?.id !== battle.combatId || round <= battle.round) return warn("Разреши столкновение в начале следующего раунда.");
         const entries = [];
         for (const line of lines) {
           const box = clip(line.bounds);
