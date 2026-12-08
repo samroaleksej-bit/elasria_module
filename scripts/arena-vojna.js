@@ -1,5 +1,5 @@
 import { installMedia } from "./war-media.js";
-import { checkAssets, downloadAssets } from "./war-map.js";
+import { buildBackdrop, checkAssets, downloadAssets, prepareScene } from "./war-map.js";
 import { runEncounter } from "./war-encounters.js";
 
 const ID = "arena-vojna";
@@ -54,7 +54,7 @@ function buildScene() {
     await pendingAssets;
     const missing = await checkAssets(picker(), await get("fa-assets.json"));
     if (missing.length) throw new Error(`Не хватает ассетов FA Nexus (${missing.length}). Запусти «Война • Докачать ассеты».`);
-    const data = await get("scene.json");
+    const data = await prepareScene(picker(), await get("scene.json"));
     const originalName = data.name;
     const used = new Set(game.scenes.map(scene => scene.name));
     for (let n = 2; used.has(data.name); n++) data.name = `${originalName} ${n}`;
@@ -73,16 +73,18 @@ function buildScene() {
 async function restoreBackdrop() {
   if (!requireManager()) return;
   const scene = canvas.scene;
-  if (!scene?.getFlag(ID, "scene")) return ui.notifications.warn("Открой новую сцену «Война».");
+  if (scene?.getFlag("world", "arenaVojnaMap") !== "fa-nexus-v2") {
+    return ui.notifications.warn("Открой сцену, собранную в «Войне» 0.1.5 или новее.");
+  }
   try {
-    const template = await get("scene.json");
-    const backdrop = template.tiles.filter(tile => Number.isInteger(tile.flags[ID]?.backdrop));
-    const existing = new Map(scene.tiles.filter(tile => Number.isInteger(tile.getFlag(ID, "backdrop")))
-      .map(tile => [tile.getFlag(ID, "backdrop"), tile]));
-    const missing = backdrop.filter(tile => !existing.has(tile.flags[ID].backdrop));
-    const visible = [...existing.values()].filter(tile => !tile.hidden);
-    if (missing.length) await scene.createEmbeddedDocuments("Tile", missing);
-    if (visible.length) await scene.updateEmbeddedDocuments("Tile", visible.map(tile => ({ _id: tile.id, hidden: true })));
+    const existing = scene.tiles.find(tile => tile.getFlag(ID, "backdrop") === 0);
+    if (existing) {
+      if (!existing.hidden) await existing.update({ hidden: true });
+    } else {
+      const { sceneX: x, sceneY: y, sceneWidth: width, sceneHeight: height } = canvas.dimensions;
+      const tile = await buildBackdrop(picker(), await get("scene.json"), { x, y, width, height, padding: Math.min(x, y) });
+      await scene.createEmbeddedDocuments("Tile", [tile]);
+    }
     ui.notifications.info("Задний фон доступен ведущему.");
   } catch (error) {
     reportMapError(error);
