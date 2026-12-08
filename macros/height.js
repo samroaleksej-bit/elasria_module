@@ -32,7 +32,11 @@
         const angle = (tile.rotation ?? 0) * Math.PI / 180;
         const x = dx * Math.cos(angle) + dy * Math.sin(angle);
         const y = -dx * Math.sin(angle) + dy * Math.cos(angle);
-        return Math.abs(x) < tile.width / 2 && Math.abs(y) < tile.height / 2;
+        const u = x / tile.width + 0.5;
+        const v = y / tile.height + 0.5;
+        const shape = tile.getFlag("world", "arenaVojnaSurfaceShape") ?? [[0, 0, 1, 1]];
+        return shape.some(([left, top, width, height]) =>
+          u >= left && u < left + width && v >= top && v < top + height);
       });
       return { _id: token.document.id, elevation: surface?.elevation ?? 0 };
     }

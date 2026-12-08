@@ -1,72 +1,72 @@
 {
   "items": {
     "javelin": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgJavelinOfLigh",
+      "uuid": "Compendium.fifthpendium.items.Item.dmgJavelinOfLigh",
       "name": "Метательное копьё молнии"
     },
     "missile": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgWandOfMagicMi",
-      "name": "Палочка волшебных снарядов"
+      "uuid": "Compendium.fifthpendium.items.Item.dmgWandOfMagicMi",
+      "name": "Волшебная палочка снарядов"
     },
     "web": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgWandOfWeb0000",
-      "name": "Палочка паутины"
+      "uuid": "Compendium.fifthpendium.items.Item.dmgWandOfWeb0000",
+      "name": "Волшебная палочка паутины"
     },
     "circlet": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgCircletOfBlas",
+      "uuid": "Compendium.fifthpendium.items.Item.dmgCircletOfBlas",
       "name": "Обруч сжигания"
     },
     "gauntlets": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgGauntletsOfOg",
+      "uuid": "Compendium.fifthpendium.items.Item.dmgGauntletsOfOg",
       "name": "Рукавицы силы огра"
     },
-    "rapier": {
-      "uuid": "Compendium.dnd5e.items.Item.S7AhpCPDBGUBbg7b",
-      "name": "Рапира +1"
-    },
-    "shortsword": {
-      "uuid": "Compendium.dnd5e.items.Item.sl6yiYSlqkHiVVSN",
-      "name": "Короткий меч +1"
-    },
     "brooch": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgBroochOfShiel",
+      "uuid": "Compendium.fifthpendium.items.Item.dmgBroochOfShiel",
       "name": "Брошь защиты"
     },
     "gloves": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgGlovesOfMissi",
+      "uuid": "Compendium.fifthpendium.items.Item.dmgGlovesOfMissi",
       "name": "Перчатки ловли снарядов"
     },
     "periapt": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgPeriaptOfWoun",
+      "uuid": "Compendium.fifthpendium.items.Item.dmgPeriaptOfWoun",
       "name": "Медальон затягивающихся ран"
     },
     "boots": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgBootsOfStridi",
+      "uuid": "Compendium.fifthpendium.items.Item.dmgBootsOfStridi",
       "name": "Сапоги ходьбы и прыжков"
     },
     "jumping": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgRingOfJumping",
+      "uuid": "Compendium.fifthpendium.items.Item.dmgRingOfJumping",
       "name": "Кольцо прыжков"
     },
     "heal": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgGreaterPotion",
-      "name": "Зелье улучшенного исцеления"
+      "uuid": "Compendium.fifthpendium.items.Item.dmgGreaterPotion",
+      "name": "Зелье лечения (большое)"
     },
     "climb": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgPotionOfClimb",
+      "uuid": "Compendium.fifthpendium.items.Item.dmgPotionOfClimb",
       "name": "Зелье лазания"
     },
     "growth": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgPotionOfGrowt",
+      "uuid": "Compendium.fifthpendium.items.Item.dmgPotionOfGrowt",
       "name": "Зелье увеличения"
     },
     "resistance": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgPotionOfResis",
+      "uuid": "Compendium.fifthpendium.items.Item.dmgPotionOfResis",
       "name": "Зелье сопротивления"
     },
-    "oil": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgOilOfSlipperi",
-      "name": "Масло ускользания"
+    "adder": {
+      "uuid": "Compendium.fifthpendium.items.Item.dmgStaffOfTheAdd",
+      "name": "Посох гадюки"
+    },
+    "firebreath": {
+      "uuid": "Compendium.fifthpendium.items.Item.dmgPotionOfFireB",
+      "name": "Зелье огненного дыхания"
+    },
+    "pugilism": {
+      "uuid": "Compendium.fifthpendium.items.Item.dmgPotionOfPugil",
+      "name": "Зелье кулачного боя"
     }
   },
   "fighters": [
@@ -107,7 +107,7 @@
         ],
         "Расходники": [
           "heal",
-          "oil",
+          "firebreath",
           "resistance"
         ]
       }
@@ -117,7 +117,7 @@
       "name": "Катаклизм",
       "tables": {
         "Оружие": [
-          "shortsword",
+          "adder",
           "javelin",
           "gauntlets"
         ],
@@ -129,7 +129,7 @@
         "Расходники": [
           "heal",
           "growth",
-          "resistance"
+          "pugilism"
         ]
       }
     },
@@ -138,7 +138,7 @@
       "name": "Сателла",
       "tables": {
         "Оружие": [
-          "rapier",
+          "web",
           "circlet",
           "missile"
         ],
@@ -150,7 +150,7 @@
         "Расходники": [
           "heal",
           "climb",
-          "oil"
+          "firebreath"
         ]
       }
     },
@@ -159,7 +159,7 @@
       "name": "Уайтон",
       "tables": {
         "Оружие": [
-          "rapier",
+          "circlet",
           "javelin",
           "missile"
         ],

@@ -151,6 +151,35 @@ export async function buildBackdrop(picker, template, bounds, files = sceneryFil
   };
 }
 
+async function assembleSurfaces(tiles, files, grid) {
+  const groups = Map.groupBy(tiles, tile => tile.flags.tagger.tags[1]);
+  const surfaces = [];
+  for (const [tag, pieces] of groups) {
+    const first = pieces[0];
+    const x = Math.min(...pieces.map(tile => tile.x));
+    const y = Math.min(...pieces.map(tile => tile.y));
+    const width = Math.max(...pieces.map(tile => tile.x + tile.width)) - x;
+    const height = Math.max(...pieces.map(tile => tile.y + tile.height)) - y;
+    const ctx = raster(width, height);
+    ctx.beginPath();
+    const shape = pieces.map(tile => {
+      const left = tile.x - x;
+      const top = tile.y - y;
+      ctx.rect(left, top, tile.width, tile.height);
+      return [left / width, top / height, tile.width / width, tile.height / height];
+    });
+    ctx.clip();
+    fillTexture(ctx, await files.bitmap(first.texture.src), 4 * grid, 0, 0, width, height, first.texture.tint);
+    const src = await files.save(ctx, `nastil-${tag}.webp`);
+    surfaces.push({
+      ...first, x, y, width, height, locked: false,
+      texture: { ...first.texture, src, tint: "#ffffff" },
+      flags: { ...first.flags, world: { ...first.flags.world, arenaVojnaSurfaceShape: shape } }
+    });
+  }
+  return surfaces;
+}
+
 export async function prepareScene(picker, data) {
   const files = sceneryFiles(picker);
   const ground = data.tiles.filter(tile => terrainTag(tile, "grunt"));
@@ -164,31 +193,20 @@ export async function prepareScene(picker, data) {
   }
   data.background.src = await files.save(floor, "pole.webp");
   const backdrop = await buildBackdrop(picker, data, { x, y, width: data.width, height: data.height, padding: Math.min(x, y) }, files);
-  const surfaces = new Map();
-  data.tiles = data.tiles.filter(tile => !terrainTag(tile, "grunt") && !terrainTag(tile, "vojna-okruga"));
+  const isSurface = tile => Number.isFinite(tile.flags.world?.arenaVojnaSurface);
+  const surfaces = await assembleSurfaces(data.tiles.filter(isSurface), files, grid);
+  data.tiles = data.tiles.filter(tile => !terrainTag(tile, "grunt") && !terrainTag(tile, "vojna-okruga") && !isSurface(tile));
   for (const tile of data.tiles) {
     const bitmap = await files.bitmap(tile.texture.src);
-    if (Number.isFinite(tile.flags.world?.arenaVojnaSurface)) {
-      const basename = tile.texture.src.split("/").at(-1).split(".")[0];
-      const file = `${basename}-${tile.width}-${tile.height}-${tile.texture.tint.slice(1)}.webp`;
-      if (!surfaces.has(file)) {
-        const ctx = raster(tile.width, tile.height);
-        fillTexture(ctx, bitmap, 4 * grid, 0, 0, tile.width, tile.height, tile.texture.tint);
-        surfaces.set(file, await files.save(ctx, file));
-      }
-      tile.texture.src = surfaces.get(file);
-      tile.texture.tint = "#ffffff";
-    } else {
-      const centerX = tile.x + tile.width / 2;
-      const centerY = tile.y + tile.height / 2;
-      const alongWall = ["palisade", "curb", "wall", "barricade"].some(tag => terrainTag(tile, tag));
-      const scale = alongWall ? tile.width / bitmap.width : Math.min(tile.width / bitmap.width, tile.height / bitmap.height);
-      tile.width = bitmap.width * scale;
-      tile.height = bitmap.height * scale;
-      tile.x = centerX - tile.width / 2;
-      tile.y = centerY - tile.height / 2;
-    }
+    const centerX = tile.x + tile.width / 2;
+    const centerY = tile.y + tile.height / 2;
+    const alongWall = ["palisade", "curb", "wall", "barricade"].some(tag => terrainTag(tile, tag));
+    const scale = alongWall ? tile.width / bitmap.width : Math.min(tile.width / bitmap.width, tile.height / bitmap.height);
+    tile.width = bitmap.width * scale;
+    tile.height = bitmap.height * scale;
+    tile.x = centerX - tile.width / 2;
+    tile.y = centerY - tile.height / 2;
   }
-  data.tiles.push(backdrop);
+  data.tiles.push(...surfaces, backdrop);
   return data;
 }

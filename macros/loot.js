@@ -6,192 +6,17 @@
   if (globalThis.arenaVojnaBuildingTables) return ui.notifications.warn("Таблицы уже создаются.");
   globalThis.arenaVojnaBuildingTables = true;
   const ID = "arena-vojna";
-  const REV = "official-dnd5e-5.1.10";
+  const REV = "fifthpendium-dmg2024-v1";
   const CATEGORY = { Оружие:"⚔️ Оружие", Защита:"🛡️ Защита", Расходники:"🧪 Расходники" };
-  const { items,fighters } = {
-  "items": {
-    "javelin": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgJavelinOfLigh",
-      "name": "Метательное копьё молнии"
-    },
-    "missile": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgWandOfMagicMi",
-      "name": "Палочка волшебных снарядов"
-    },
-    "web": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgWandOfWeb0000",
-      "name": "Палочка паутины"
-    },
-    "circlet": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgCircletOfBlas",
-      "name": "Обруч сжигания"
-    },
-    "gauntlets": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgGauntletsOfOg",
-      "name": "Рукавицы силы огра"
-    },
-    "rapier": {
-      "uuid": "Compendium.dnd5e.items.Item.S7AhpCPDBGUBbg7b",
-      "name": "Рапира +1"
-    },
-    "shortsword": {
-      "uuid": "Compendium.dnd5e.items.Item.sl6yiYSlqkHiVVSN",
-      "name": "Короткий меч +1"
-    },
-    "brooch": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgBroochOfShiel",
-      "name": "Брошь защиты"
-    },
-    "gloves": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgGlovesOfMissi",
-      "name": "Перчатки ловли снарядов"
-    },
-    "periapt": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgPeriaptOfWoun",
-      "name": "Медальон затягивающихся ран"
-    },
-    "boots": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgBootsOfStridi",
-      "name": "Сапоги ходьбы и прыжков"
-    },
-    "jumping": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgRingOfJumping",
-      "name": "Кольцо прыжков"
-    },
-    "heal": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgGreaterPotion",
-      "name": "Зелье улучшенного исцеления"
-    },
-    "climb": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgPotionOfClimb",
-      "name": "Зелье лазания"
-    },
-    "growth": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgPotionOfGrowt",
-      "name": "Зелье увеличения"
-    },
-    "resistance": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgPotionOfResis",
-      "name": "Зелье сопротивления"
-    },
-    "oil": {
-      "uuid": "Compendium.dnd5e.equipment24.Item.dmgOilOfSlipperi",
-      "name": "Масло ускользания"
-    }
-  },
-  "fighters": [
-    {
-      "id": "gUYbHVskIiuJcGXd",
-      "name": "Аю-Ларр",
-      "tables": {
-        "Оружие": [
-          "javelin",
-          "missile",
-          "web"
-        ],
-        "Защита": [
-          "brooch",
-          "gloves",
-          "jumping"
-        ],
-        "Расходники": [
-          "heal",
-          "resistance",
-          "climb"
-        ]
-      }
-    },
-    {
-      "id": "hLYz5h6TRvZ4WRr2",
-      "name": "Ажган",
-      "tables": {
-        "Оружие": [
-          "circlet",
-          "missile",
-          "web"
-        ],
-        "Защита": [
-          "brooch",
-          "periapt",
-          "gloves"
-        ],
-        "Расходники": [
-          "heal",
-          "oil",
-          "resistance"
-        ]
-      }
-    },
-    {
-      "id": "OqrgIoOtL4q31FoI",
-      "name": "Катаклизм",
-      "tables": {
-        "Оружие": [
-          "shortsword",
-          "javelin",
-          "gauntlets"
-        ],
-        "Защита": [
-          "gloves",
-          "periapt",
-          "jumping"
-        ],
-        "Расходники": [
-          "heal",
-          "growth",
-          "resistance"
-        ]
-      }
-    },
-    {
-      "id": "D4avyMr2vvherD0K",
-      "name": "Сателла",
-      "tables": {
-        "Оружие": [
-          "rapier",
-          "circlet",
-          "missile"
-        ],
-        "Защита": [
-          "boots",
-          "brooch",
-          "periapt"
-        ],
-        "Расходники": [
-          "heal",
-          "climb",
-          "oil"
-        ]
-      }
-    },
-    {
-      "id": "NiZ9dp44jmAwue7s",
-      "name": "Уайтон",
-      "tables": {
-        "Оружие": [
-          "rapier",
-          "javelin",
-          "missile"
-        ],
-        "Защита": [
-          "gloves",
-          "brooch",
-          "boots"
-        ],
-        "Расходники": [
-          "heal",
-          "climb",
-          "resistance"
-        ]
-      }
-    }
-  ]
-};
   try {
+    if (!game.packs.get("fifthpendium.items")) throw new Error("Включи Fifthpendium D&D 2024 с паком «Снаряжение».");
+    const response = await fetch("modules/arena-vojna/loot.json");
+    if (!response.ok) throw new Error(`Таблицы не загрузились (HTTP ${response.status}).`);
+    const { items, fighters } = await response.json();
     const documents = new Map();
     for (const [key,entry] of Object.entries(items)) {
       const doc = await fromUuid(entry.uuid);
-      if (doc?.documentName !== "Item") throw new Error(`В системном компендиуме отсутствует «${entry.name}» (${entry.uuid}).`);
+      if (doc?.documentName !== "Item") throw new Error(`В Fifthpendium отсутствует «${entry.name}» (${entry.uuid}).`);
       documents.set(key,doc);
     }
 
@@ -214,7 +39,8 @@
           continue;
         }
         const results = keys.map((id,index) => {
-          const { name,img,uuid } = documents.get(id);
+          const { img,uuid } = documents.get(id);
+          const name = items[id].name;
           return { type:"document", name,img,documentUuid:uuid,weight:1,range:[index+1,index+1],drawn:false };
         });
         const data = { name, folder:dir.id, formula:`1d${results.length}`, replacement:false, displayRoll:false, results,
