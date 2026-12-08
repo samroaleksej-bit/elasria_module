@@ -21,7 +21,21 @@
 
   const { sceneX, sceneY } = canvas.dimensions;
   const cell = canvas.grid.size;
+  const surfaces = scene.getFlag("arena-vojna", "scene")
+    ? scene.tiles.filter(tile => !tile.hidden && Number.isFinite(tile.getFlag("world", "arenaVojnaSurface")))
+    : null;
   const changes = tokens.map(token => {
+    if (surfaces) {
+      const surface = surfaces.find(tile => {
+        const dx = token.center.x - tile.x - tile.width / 2;
+        const dy = token.center.y - tile.y - tile.height / 2;
+        const angle = (tile.rotation ?? 0) * Math.PI / 180;
+        const x = dx * Math.cos(angle) + dy * Math.sin(angle);
+        const y = -dx * Math.sin(angle) + dy * Math.cos(angle);
+        return Math.abs(x) < tile.width / 2 && Math.abs(y) < tile.height / 2;
+      });
+      return { _id: token.document.id, elevation: surface?.elevation ?? 0 };
+    }
     const x = (token.center.x - sceneX) / cell;
     const y = (token.center.y - sceneY) / cell;
     const plot = terrain.find(({ polygon }) => contains(polygon, x, y));

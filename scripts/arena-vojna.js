@@ -1,4 +1,5 @@
 import { installMedia } from "./war-media.js";
+import { checkAssets, downloadAssets } from "./war-map.js";
 import { runEncounter } from "./war-encounters.js";
 
 const ID = "arena-vojna";
@@ -28,13 +29,64 @@ function requireManager() {
 function find(key, value, collection) {
   return collection.find(doc => doc.getFlag(ID, key) === value);
 }
-async function installScene() {
-  if (game.scenes.find(scene => scene.getFlag("world", "arenaVojna"))) return 0;
-  const data = await get("scene.json");
-  const dir = await folder("Scene");
-  data.folder = dir.id;
-  await Scene.create(data);
-  return 1;
+let pendingScene;
+let pendingAssets;
+function picker() {
+  return foundry.applications.apps.FilePicker.implementation;
+}
+function fetchAssets() {
+  if (!requireManager()) return;
+  return pendingAssets ??= (async () => {
+    const assets = await get("fa-assets.json");
+    ui.notifications.info("«Война»: докачиваю ассеты FA Nexus.");
+    const { uploaded, skipped, failed } = await downloadAssets(picker(), assets);
+    if (failed.length) throw new Error(`Не скачались ${failed.length}: ${failed.map(path => path.split("/").at(-1)).join(", ")}`);
+    ui.notifications.info(`Ассеты FA Nexus: скачано ${uploaded}, уже на сервере ${skipped}.`);
+  })().catch(reportMapError).finally(() => { pendingAssets = undefined; });
+}
+function reportMapError(error) {
+  console.error(ID, error);
+  ui.notifications.error(`«Война»: ${error.message}`);
+}
+function buildScene() {
+  if (!requireManager()) return;
+  return pendingScene ??= (async () => {
+    await pendingAssets;
+    const missing = await checkAssets(picker(), await get("fa-assets.json"));
+    if (missing.length) throw new Error(`Не хватает ассетов FA Nexus (${missing.length}). Запусти «Война • Докачать ассеты».`);
+    const data = await get("scene.json");
+    const originalName = data.name;
+    const used = new Set(game.scenes.map(scene => scene.name));
+    for (let n = 2; used.has(data.name); n++) data.name = `${originalName} ${n}`;
+    data.folder = (await folder("Scene")).id;
+    const scene = await Scene.create(data);
+    try {
+      const thumbnail = await scene.createThumbnail();
+      if (thumbnail?.thumb) await scene.update({ thumb: thumbnail.thumb });
+    } catch (error) {
+      console.warn(ID, "миниатюра сцены", error);
+    }
+    await scene.view();
+    ui.notifications.info(`Сцена «${scene.name}» собрана.`);
+  })().catch(reportMapError).finally(() => { pendingScene = undefined; });
+}
+async function restoreBackdrop() {
+  if (!requireManager()) return;
+  const scene = canvas.scene;
+  if (!scene?.getFlag(ID, "scene")) return ui.notifications.warn("Открой новую сцену «Война».");
+  try {
+    const template = await get("scene.json");
+    const backdrop = template.tiles.filter(tile => Number.isInteger(tile.flags[ID]?.backdrop));
+    const existing = new Map(scene.tiles.filter(tile => Number.isInteger(tile.getFlag(ID, "backdrop")))
+      .map(tile => [tile.getFlag(ID, "backdrop"), tile]));
+    const missing = backdrop.filter(tile => !existing.has(tile.flags[ID].backdrop));
+    const visible = [...existing.values()].filter(tile => !tile.hidden);
+    if (missing.length) await scene.createEmbeddedDocuments("Tile", missing);
+    if (visible.length) await scene.updateEmbeddedDocuments("Tile", visible.map(tile => ({ _id: tile.id, hidden: true })));
+    ui.notifications.info("Задний фон доступен ведущему.");
+  } catch (error) {
+    reportMapError(error);
+  }
 }
 async function installMacros() {
   const list = await get("macros/index.json");
@@ -86,10 +138,9 @@ function install() {
   if (game.system.id !== "dnd5e") return ui.notifications.warn("«Война» рассчитана на dnd5e.");
   return pendingInstall ??= (async () => {
     const macros = await installMacros();
-    const scenes = await installScene();
     const playlists = await installPlaylists();
-    ui.notifications.info(`Война: создано сцен ${scenes}, обновлено макросов ${macros}, плейлистов ${playlists}.`);
-    return { scenes,macros,playlists };
+    ui.notifications.info(`Война: обновлено макросов ${macros}, плейлистов ${playlists}.`);
+    return { macros, playlists };
   })().finally(() => { pendingInstall = undefined; });
 }
 
@@ -142,7 +193,7 @@ Hooks.once("init", () => {
   game.settings.register(ID, "installed", { scope: "world", config: false, type: String, default: "" });
 });
 Hooks.once("ready", async () => {
-  globalThis.ArenaVojna = { install,play,chooseMedia,runEncounter };
+  globalThis.ArenaVojna = { install, play, chooseMedia, runEncounter, fetchAssets, buildScene, restoreBackdrop };
   if (!canManage() || game.system.id !== "dnd5e") return;
   const version = game.modules.get(ID).version;
   if (game.settings.get(ID, "installed") === version) return;

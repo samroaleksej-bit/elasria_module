@@ -1,0 +1,1 @@
+await globalThis.ArenaVojna?.restoreBackdrop();
