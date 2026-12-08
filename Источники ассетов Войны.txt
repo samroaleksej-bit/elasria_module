@@ -1,0 +1,8 @@
+Forgotten Adventures, дорожки каталога FA Nexus (free)
+!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp
+!Core_Settlements/Structures/Building/Stairs_and_Ladders/Stairs_Stone/Stairs_Stone_Earthy_B_1x2.webp
+!Core_Settlements/Textures/Stone_Floors/Rock_Tiles_A_01.jpg
+!Core_Settlements/Textures/Wooden_Floors/Wooden_Flooring_C_Light.jpg
+Woodlands/!Wilderness/Textures/Dirt/Dirt_C_01.jpg
+Woodlands/!Wilderness/Textures/Forest/Forest_Floor_Leaves_A_01.jpg
+Woodlands/!Wilderness/Textures/Grass/Grass_A_01.jpg

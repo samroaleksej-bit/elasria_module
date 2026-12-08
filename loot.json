@@ -1,0 +1,179 @@
+{
+  "items": {
+    "javelin": {
+      "uuid": "Compendium.dnd5e.equipment24.Item.dmgJavelinOfLigh",
+      "name": "Метательное копьё молнии"
+    },
+    "missile": {
+      "uuid": "Compendium.dnd5e.equipment24.Item.dmgWandOfMagicMi",
+      "name": "Палочка волшебных снарядов"
+    },
+    "web": {
+      "uuid": "Compendium.dnd5e.equipment24.Item.dmgWandOfWeb0000",
+      "name": "Палочка паутины"
+    },
+    "circlet": {
+      "uuid": "Compendium.dnd5e.equipment24.Item.dmgCircletOfBlas",
+      "name": "Обруч сжигания"
+    },
+    "gauntlets": {
+      "uuid": "Compendium.dnd5e.equipment24.Item.dmgGauntletsOfOg",
+      "name": "Рукавицы силы огра"
+    },
+    "rapier": {
+      "uuid": "Compendium.dnd5e.items.Item.S7AhpCPDBGUBbg7b",
+      "name": "Рапира +1"
+    },
+    "shortsword": {
+      "uuid": "Compendium.dnd5e.items.Item.sl6yiYSlqkHiVVSN",
+      "name": "Короткий меч +1"
+    },
+    "brooch": {
+      "uuid": "Compendium.dnd5e.equipment24.Item.dmgBroochOfShiel",
+      "name": "Брошь защиты"
+    },
+    "gloves": {
+      "uuid": "Compendium.dnd5e.equipment24.Item.dmgGlovesOfMissi",
+      "name": "Перчатки ловли снарядов"
+    },
+    "periapt": {
+      "uuid": "Compendium.dnd5e.equipment24.Item.dmgPeriaptOfWoun",
+      "name": "Медальон затягивающихся ран"
+    },
+    "boots": {
+      "uuid": "Compendium.dnd5e.equipment24.Item.dmgBootsOfStridi",
+      "name": "Сапоги ходьбы и прыжков"
+    },
+    "jumping": {
+      "uuid": "Compendium.dnd5e.equipment24.Item.dmgRingOfJumping",
+      "name": "Кольцо прыжков"
+    },
+    "heal": {
+      "uuid": "Compendium.dnd5e.equipment24.Item.dmgGreaterPotion",
+      "name": "Зелье улучшенного исцеления"
+    },
+    "climb": {
+      "uuid": "Compendium.dnd5e.equipment24.Item.dmgPotionOfClimb",
+      "name": "Зелье лазания"
+    },
+    "growth": {
+      "uuid": "Compendium.dnd5e.equipment24.Item.dmgPotionOfGrowt",
+      "name": "Зелье увеличения"
+    },
+    "resistance": {
+      "uuid": "Compendium.dnd5e.equipment24.Item.dmgPotionOfResis",
+      "name": "Зелье сопротивления"
+    },
+    "oil": {
+      "uuid": "Compendium.dnd5e.equipment24.Item.dmgOilOfSlipperi",
+      "name": "Масло ускользания"
+    }
+  },
+  "fighters": [
+    {
+      "id": "gUYbHVskIiuJcGXd",
+      "name": "Аю-Ларр",
+      "tables": {
+        "Оружие": [
+          "javelin",
+          "missile",
+          "web"
+        ],
+        "Защита": [
+          "brooch",
+          "gloves",
+          "jumping"
+        ],
+        "Расходники": [
+          "heal",
+          "resistance",
+          "climb"
+        ]
+      }
+    },
+    {
+      "id": "hLYz5h6TRvZ4WRr2",
+      "name": "Ажган",
+      "tables": {
+        "Оружие": [
+          "circlet",
+          "missile",
+          "web"
+        ],
+        "Защита": [
+          "brooch",
+          "periapt",
+          "gloves"
+        ],
+        "Расходники": [
+          "heal",
+          "oil",
+          "resistance"
+        ]
+      }
+    },
+    {
+      "id": "OqrgIoOtL4q31FoI",
+      "name": "Катаклизм",
+      "tables": {
+        "Оружие": [
+          "shortsword",
+          "javelin",
+          "gauntlets"
+        ],
+        "Защита": [
+          "gloves",
+          "periapt",
+          "jumping"
+        ],
+        "Расходники": [
+          "heal",
+          "growth",
+          "resistance"
+        ]
+      }
+    },
+    {
+      "id": "D4avyMr2vvherD0K",
+      "name": "Сателла",
+      "tables": {
+        "Оружие": [
+          "rapier",
+          "circlet",
+          "missile"
+        ],
+        "Защита": [
+          "boots",
+          "brooch",
+          "periapt"
+        ],
+        "Расходники": [
+          "heal",
+          "climb",
+          "oil"
+        ]
+      }
+    },
+    {
+      "id": "NiZ9dp44jmAwue7s",
+      "name": "Уайтон",
+      "tables": {
+        "Оружие": [
+          "rapier",
+          "javelin",
+          "missile"
+        ],
+        "Защита": [
+          "gloves",
+          "brooch",
+          "boots"
+        ],
+        "Расходники": [
+          "heal",
+          "climb",
+          "resistance"
+        ]
+      }
+    }
+  ]
+}

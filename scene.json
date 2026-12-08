@@ -1,0 +1,857 @@
+{
+  "name": "Арена: Война",
+  "navigation": true,
+  "thumb": null,
+  "width": 2400,
+  "height": 2400,
+  "padding": 0.25,
+  "initial": {
+    "x": 1800,
+    "y": 1800,
+    "scale": 0.35
+  },
+  "backgroundColor": "#211814",
+  "background": {
+    "src": "arena-vojna/assets/pole-boya.webp"
+  },
+  "grid": {
+    "type": 1,
+    "size": 100,
+    "style": "solidLines",
+    "thickness": 1,
+    "color": "#191311",
+    "alpha": 0.22,
+    "distance": 5,
+    "units": "ft"
+  },
+  "tokenVision": false,
+  "fog": {
+    "exploration": false,
+    "overlay": null,
+    "colors": {
+      "explored": null,
+      "unexplored": null
+    }
+  },
+  "environment": {
+    "darknessLevel": 0.0,
+    "darknessLock": false,
+    "globalLight": {
+      "enabled": true,
+      "alpha": 0.5,
+      "bright": false,
+      "color": null,
+      "coloration": 1,
+      "luminosity": 0,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "cycle": true,
+    "base": {
+      "hue": 0,
+      "intensity": 0,
+      "luminosity": 0,
+      "saturation": 0,
+      "shadows": 0
+    },
+    "dark": {
+      "hue": 0.7138888888888889,
+      "intensity": 0,
+      "luminosity": -0.25,
+      "saturation": 0,
+      "shadows": 0
+    }
+  },
+  "drawings": [],
+  "tokens": [],
+  "lights": [],
+  "notes": [],
+  "sounds": [],
+  "regions": [],
+  "templates": [],
+  "tiles": [
+    {
+      "_id": "EyEANj1NudnIOjct",
+      "texture": {
+        "src": "arena-vojna/assets/loot.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 77,
+      "height": 77,
+      "x": 1212,
+      "y": 1722,
+      "rotation": 0,
+      "alpha": 1,
+      "hidden": false,
+      "locked": true,
+      "elevation": -5,
+      "sort": 0,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": false,
+        "weather": false
+      },
+      "flags": {
+        "tagger": {
+          "tags": [
+            "vojna-loot"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "sA1wKs61LaQB9c3w",
+      "texture": {
+        "src": "arena-vojna/assets/loot.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 77,
+      "height": 77,
+      "x": 1312,
+      "y": 1202,
+      "rotation": 0,
+      "alpha": 1,
+      "hidden": false,
+      "locked": true,
+      "elevation": 30,
+      "sort": 0,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": false,
+        "weather": false
+      },
+      "flags": {
+        "tagger": {
+          "tags": [
+            "vojna-loot"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "5TdQqPLEZKmgfhyV",
+      "texture": {
+        "src": "arena-vojna/assets/loot.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 77,
+      "height": 77,
+      "x": 2381,
+      "y": 1602,
+      "rotation": 0,
+      "alpha": 1,
+      "hidden": false,
+      "locked": true,
+      "elevation": -5,
+      "sort": 0,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": false,
+        "weather": false
+      },
+      "flags": {
+        "tagger": {
+          "tags": [
+            "vojna-loot"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "fB3g8HU3fanyjtZ7",
+      "texture": {
+        "src": "arena-vojna/assets/loot.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 77,
+      "height": 77,
+      "x": 2581,
+      "y": 2272,
+      "rotation": 0,
+      "alpha": 1,
+      "hidden": false,
+      "locked": true,
+      "elevation": 30,
+      "sort": 0,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": false,
+        "weather": false
+      },
+      "flags": {
+        "tagger": {
+          "tags": [
+            "vojna-loot"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "7ZOEDacxLNZTJvdk",
+      "texture": {
+        "src": "arena-vojna/assets/loot.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 77,
+      "height": 77,
+      "x": 1762,
+      "y": 2311,
+      "rotation": 0,
+      "alpha": 1,
+      "hidden": false,
+      "locked": true,
+      "elevation": -5,
+      "sort": 0,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": false,
+        "weather": false
+      },
+      "flags": {
+        "tagger": {
+          "tags": [
+            "vojna-loot"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    }
+  ],
+  "walls": [
+    {
+      "_id": "BRjeh4NPVVArwL1l",
+      "c": [
+        600,
+        600,
+        3000,
+        600
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {},
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      }
+    },
+    {
+      "_id": "oxGwQ1aKaUC84WQs",
+      "c": [
+        3000,
+        600,
+        3000,
+        3000
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {},
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      }
+    },
+    {
+      "_id": "gvntTRn8rluqqKFI",
+      "c": [
+        3000,
+        3000,
+        600,
+        3000
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {},
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      }
+    },
+    {
+      "_id": "o8m9pOkL9Dm5FLEa",
+      "c": [
+        600,
+        3000,
+        600,
+        600
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {},
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      }
+    },
+    {
+      "_id": "EBPe41mAdvzFsbDt",
+      "c": [
+        1600,
+        1600,
+        1800,
+        1600
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {},
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      }
+    },
+    {
+      "_id": "RkIsI95RVaMNkGZ3",
+      "c": [
+        2000,
+        1600,
+        2100,
+        1700
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {},
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      }
+    },
+    {
+      "_id": "6V9TP5Dmypkv5abR",
+      "c": [
+        2100,
+        1700,
+        2100,
+        1840
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {},
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      }
+    },
+    {
+      "_id": "w8YlXNr9Dg2ZFw1s",
+      "c": [
+        1500,
+        1900,
+        1500,
+        2000
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {},
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      }
+    },
+    {
+      "_id": "Hj5NBgR8mmoxVmUw",
+      "c": [
+        1500,
+        2000,
+        1650,
+        2100
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {},
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      }
+    },
+    {
+      "_id": "EseTfQNlOmvuG2ha",
+      "c": [
+        950,
+        2100,
+        1100,
+        2100
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {},
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      }
+    },
+    {
+      "_id": "nNkzWCQmmJv0M2fE",
+      "c": [
+        2500,
+        1070,
+        2700,
+        1070
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {},
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      }
+    },
+    {
+      "_id": "Lf8uWN4AJJiZTWSl",
+      "c": [
+        1700,
+        1200,
+        1880,
+        1200
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {},
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      }
+    },
+    {
+      "_id": "vFWeaKa0ZuQ4BmTf",
+      "c": [
+        1880,
+        1200,
+        1880,
+        1300
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {},
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      }
+    },
+    {
+      "_id": "cEgiWP5MSPP5YQIM",
+      "c": [
+        2100,
+        2600,
+        2300,
+        2600
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {},
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      }
+    }
+  ],
+  "playlist": null,
+  "playlistSound": null,
+  "journal": null,
+  "journalEntryPage": null,
+  "weather": "",
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "world": {
+      "arenaVojna": true,
+      "arenaVojnaTerrain": [
+        {
+          "height": 30,
+          "polygon": [
+            [
+              4,
+              4
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              4,
+              7
+            ]
+          ]
+        },
+        {
+          "height": 30,
+          "polygon": [
+            [
+              17,
+              14
+            ],
+            [
+              21,
+              14
+            ],
+            [
+              22,
+              17
+            ],
+            [
+              20,
+              19
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              16,
+              16
+            ]
+          ]
+        },
+        {
+          "height": 15,
+          "polygon": [
+            [
+              10,
+              10
+            ],
+            [
+              14,
+              10
+            ],
+            [
+              15,
+              11
+            ],
+            [
+              15,
+              14
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              10,
+              15
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              9,
+              12
+            ]
+          ]
+        },
+        {
+          "height": -5,
+          "polygon": [
+            [
+              3,
+              8
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              5,
+              13
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              3,
+              10
+            ]
+          ]
+        },
+        {
+          "height": -5,
+          "polygon": [
+            [
+              15,
+              9
+            ],
+            [
+              19,
+              9
+            ],
+            [
+              19,
+              7
+            ],
+            [
+              21,
+              7
+            ],
+            [
+              21,
+              10
+            ],
+            [
+              20,
+              10
+            ],
+            [
+              20,
+              12
+            ],
+            [
+              15,
+              12
+            ]
+          ]
+        },
+        {
+          "height": -5,
+          "polygon": [
+            [
+              6,
+              17
+            ],
+            [
+              9,
+              17
+            ],
+            [
+              9,
+              16
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              11,
+              18
+            ],
+            [
+              11,
+              19
+            ],
+            [
+              6,
+              19
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "foregroundElevation": 20,
+  "navName": "Война"
+}

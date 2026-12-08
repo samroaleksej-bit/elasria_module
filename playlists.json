@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "banner",
+    "title": "Знамя",
+    "tracks": [
+      {
+        "name": "Battle cinematic heroic orchestra · echoes_of_lumen",
+        "path": "arena-vojna/music/banner/echoes_of_lumen-battle-cinematic-heroic-orchestra-586988.mp3",
+        "sourceId": "586988",
+        "duration": 164.3
+      },
+      {
+        "name": "Heroic battle · leberch",
+        "path": "arena-vojna/music/banner/leberch-heroic-battle-251914.mp3",
+        "sourceId": "251914",
+        "duration": 92.03
+      },
+      {
+        "name": "Heroic heroic cinematic · yevhenastafiev",
+        "path": "arena-vojna/music/banner/yevhenastafiev-heroic-heroic-cinematic-526087.mp3",
+        "sourceId": "526087",
+        "duration": 78.77
+      }
+    ]
+  },
+  {
+    "slug": "mines",
+    "title": "Мины",
+    "tracks": [
+      {
+        "name": "Cinematic drums war · alec_koff",
+        "path": "arena-vojna/music/mines/alec_koff-cinematic-drums-war-493408.mp3",
+        "sourceId": "493408",
+        "duration": 109.98
+      },
+      {
+        "name": "Suspense epic · leberch",
+        "path": "arena-vojna/music/mines/leberch-suspense-epic-578725.mp3",
+        "sourceId": "578725",
+        "duration": 142.03
+      },
+      {
+        "name": "War epic · stereo_color",
+        "path": "arena-vojna/music/mines/stereo_color-war-epic-485963.mp3",
+        "sourceId": "485963",
+        "duration": 190.12
+      }
+    ]
+  },
+  {
+    "slug": "shell",
+    "title": "Обстрел",
+    "tracks": [
+      {
+        "name": "War battle military drums · hitslab",
+        "path": "arena-vojna/music/shell/hitslab-war-battle-military-drums-318680.mp3",
+        "sourceId": "318680",
+        "duration": 73.22
+      },
+      {
+        "name": "Battle drums · stereo_color",
+        "path": "arena-vojna/music/shell/stereo_color-battle-drums-485960.mp3",
+        "sourceId": "485960",
+        "duration": 81.27
+      },
+      {
+        "name": "War war trailer · yevhenastafiev",
+        "path": "arena-vojna/music/shell/yevhenastafiev-war-war-trailer-415577.mp3",
+        "sourceId": "415577",
+        "duration": 98.72
+      }
+    ]
+  },
+  {
+    "slug": "oath",
+    "title": "Присяга",
+    "tracks": [
+      {
+        "name": "Heroic trailer heroic · audiodollar",
+        "path": "arena-vojna/music/oath/audiodollar-heroic-trailer-heroic-331039.mp3",
+        "sourceId": "331039",
+        "duration": 146.23
+      },
+      {
+        "name": "Hero records rise again epic version · forgotten",
+        "path": "arena-vojna/music/oath/forgotten-hero-records-rise-again-epic-version-424820.mp3",
+        "sourceId": "424820",
+        "duration": 245.71
+      },
+      {
+        "name": "Battle of the ages · nocopyrightsound633",
+        "path": "arena-vojna/music/oath/nocopyrightsound633-battle-of-the-ages-280915.mp3",
+        "sourceId": "280915",
+        "duration": 240.02
+      }
+    ]
+  },
+  {
+    "slug": "battle",
+    "title": "Сражение",
+    "tracks": [
+      {
+        "name": "Battle epic · kulakovka",
+        "path": "arena-vojna/music/battle/kulakovka-battle-epic-274997.mp3",
+        "sourceId": "274997",
+        "duration": 80.72
+      },
+      {
+        "name": "The glorious army cinematic epic battle music warhammer inspired · luis_humanoide",
+        "path": "arena-vojna/music/battle/luis_humanoide-the-glorious-army-cinematic-epic-battle-music-warhammer-inspired-155892.mp3",
+        "sourceId": "155892",
+        "duration": 135.21
+      },
+      {
+        "name": "Epic epic battle · yevhenastafiev",
+        "path": "arena-vojna/music/battle/yevhenastafiev-epic-epic-battle-607250.mp3",
+        "sourceId": "607250",
+        "duration": 165.55
+      }
+    ]
+  }
+]
