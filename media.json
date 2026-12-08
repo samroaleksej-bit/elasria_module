@@ -1,0 +1,104 @@
+[
+  {
+    "path": "arena-vojna/assets/loot.webp",
+    "size": 3028,
+    "sha256": "ff9c7dd6e30efb8e141281bb62c6fe033a9e4d0c37344eb4d6547f33dc8f900f",
+    "crc32": 2328511590
+  },
+  {
+    "path": "arena-vojna/assets/pole-boya.webp",
+    "size": 1073218,
+    "sha256": "39be8551e1d1b15a4e9bb80bf43641d208e9bf3a2d491f3766fff38019ecf6cb",
+    "crc32": 2945316276
+  },
+  {
+    "path": "arena-vojna/music/banner/echoes_of_lumen-battle-cinematic-heroic-orchestra-586988.mp3",
+    "size": 5257728,
+    "sha256": "fda23c8996e0c761a836166f10f52695b44e641b42e62a63a6b2f4471f86a4eb",
+    "crc32": 4006840309
+  },
+  {
+    "path": "arena-vojna/music/banner/leberch-heroic-battle-251914.mp3",
+    "size": 2944940,
+    "sha256": "ed3cb0c9e6e2d2c8be3aaaf3c447ff8e57616853c253d84bb06026d3f0dd81b5",
+    "crc32": 3141883268
+  },
+  {
+    "path": "arena-vojna/music/banner/yevhenastafiev-heroic-heroic-cinematic-526087.mp3",
+    "size": 2520576,
+    "sha256": "6193d6d7429ba3be3c274fb59c9f7691277d2717c5687e490c21e9746f2e2f36",
+    "crc32": 1989251904
+  },
+  {
+    "path": "arena-vojna/music/battle/kulakovka-battle-epic-274997.mp3",
+    "size": 2582987,
+    "sha256": "e5ee1f49670869ef208c5c42ddcd46e7bbaf5e61221c6a95a5fc73b2961caf99",
+    "crc32": 3271582763
+  },
+  {
+    "path": "arena-vojna/music/battle/luis_humanoide-the-glorious-army-cinematic-epic-battle-music-warhammer-inspired-155892.mp3",
+    "size": 4326713,
+    "sha256": "b618925cd14c6d561a32536ccb9ee22bce4b536b1fde71364fa82c27c1a96b5f",
+    "crc32": 826196484
+  },
+  {
+    "path": "arena-vojna/music/battle/yevhenastafiev-epic-epic-battle-607250.mp3",
+    "size": 5297664,
+    "sha256": "aded4175a5ffc0a2ce92e6ea4eb89dd6cb75b49073daf8f091910ae7f0cdd006",
+    "crc32": 2613721651
+  },
+  {
+    "path": "arena-vojna/music/mines/alec_koff-cinematic-drums-war-493408.mp3",
+    "size": 3519216,
+    "sha256": "3b49495b61544e4cd28b2e36174bf2efa8a4491636dbc5abd517d28becc68f70",
+    "crc32": 4146574557
+  },
+  {
+    "path": "arena-vojna/music/mines/leberch-suspense-epic-578725.mp3",
+    "size": 4544888,
+    "sha256": "92691b9968351c84efbff31cda00a7404a912b75c31439592371ed33efb5d771",
+    "crc32": 2933596513
+  },
+  {
+    "path": "arena-vojna/music/mines/stereo_color-war-epic-485963.mp3",
+    "size": 6083813,
+    "sha256": "58a10f2f5f7418f89f17a93eaf9f03ba5ed86f18ec9c92f7cf02e696b5f6c2b9",
+    "crc32": 2218975345
+  },
+  {
+    "path": "arena-vojna/music/oath/audiodollar-heroic-trailer-heroic-331039.mp3",
+    "size": 4679471,
+    "sha256": "19fa213abe37813c8ec9e2d8a122a9f588af8ebde38df9633eccb3e67b6801b9",
+    "crc32": 1332377863
+  },
+  {
+    "path": "arena-vojna/music/oath/forgotten-hero-records-rise-again-epic-version-424820.mp3",
+    "size": 7862784,
+    "sha256": "229791ffaadbce156390b1732e93a4420c0b54659a045d00dd366309031ce542",
+    "crc32": 1561739710
+  },
+  {
+    "path": "arena-vojna/music/oath/nocopyrightsound633-battle-of-the-ages-280915.mp3",
+    "size": 7680768,
+    "sha256": "1748a4807efb8fda6809ed5fb6e97d3d3b84e2d3168733f60b65d61872200876",
+    "crc32": 2252708647
+  },
+  {
+    "path": "arena-vojna/music/shell/hitslab-war-battle-military-drums-318680.mp3",
+    "size": 2343079,
+    "sha256": "514d4ec9bf1e6a94f1ba8813c23e1c27bc3ed037377fda13c98a61cc3df11182",
+    "crc32": 1553368031
+  },
+  {
+    "path": "arena-vojna/music/shell/stereo_color-battle-drums-485960.mp3",
+    "size": 2600542,
+    "sha256": "d0f237edd98727285d93a4af0e68dcf6f791789d77883474c70004e602093a03",
+    "crc32": 1795828901
+  },
+  {
+    "path": "arena-vojna/music/shell/yevhenastafiev-war-war-trailer-415577.mp3",
+    "size": 3158935,
+    "sha256": "a30ad4e66e7e1ff92baa0a8b8a7c5d2b6ab8f3930a7fbe13fd0a40641cbe75a2",
+    "crc32": 2959451390
+  }
+]

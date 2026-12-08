@@ -1,3 +1,5 @@
+import { installMedia } from "./war-media.js";
+
 const ID = "arena-vojna";
 const NAME = "Война";
 const musicSlugs = ["banner", "mines", "shell", "oath", "battle"];
@@ -193,11 +195,38 @@ async function resetLoot() {
   }
 }
 
+let mediaBusy = false;
+async function chooseMedia() {
+  if (!requireManager()) return;
+  if (mediaBusy) return ui.notifications.warn("Загрузка медиа уже идёт.");
+  const zip = await foundry.applications.api.DialogV2.prompt({
+    window: { title: "Война — загрузка карты и музыки" },
+    content: '<p>Выбери ZIP «Война - медиа для сервера». Foundry разложит 17 файлов по своим папкам.</p><input name="archive" type="file" accept=".zip,application/zip" required>',
+    ok: { label: "Загрузить", callback: (_event, button) => button.form.elements.archive.files[0] },
+    rejectClose: false
+  });
+  if (!zip || mediaBusy) return;
+  mediaBusy = true;
+  ui.notifications.info("«Война»: загружаю карту и музыку. Оставь вкладку открытой.");
+  try {
+    const expected = await get("media.json");
+    const picker = foundry.applications.apps.FilePicker.implementation;
+    const { uploaded, skipped } = await installMedia(zip,expected,picker);
+    await install();
+    ui.notifications.info(`Медиа «Войны» готовы: загружено ${uploaded}, уже было ${skipped}.`);
+  } catch (error) {
+    console.error(ID,error);
+    ui.notifications.error(`Не удалось загрузить медиа «Войны»: ${error.message}`);
+  } finally {
+    mediaBusy = false;
+  }
+}
+
 Hooks.once("init", () => {
   game.settings.register(ID, "installed", { scope: "world", config: false, type: String, default: "" });
 });
 Hooks.once("ready", async () => {
-  globalThis.ArenaVojna = { install,play,grant,resetLoot };
+  globalThis.ArenaVojna = { install,play,grant,resetLoot,chooseMedia };
   if (!canManage() || game.system.id !== "dnd5e") return;
   const version = game.modules.get(ID).version;
   if (game.settings.get(ID, "installed") === version) return;
