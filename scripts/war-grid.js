@@ -127,10 +127,14 @@ export function evaluateVolleyTarget(token, volley, context = {}) {
   };
 }
 
-function showVolleyBanner() {
+function showVolleyBanner(summary) {
   if (typeof globalThis.ActionSplash?.show === "function") {
     globalThis.ActionSplash.show({
-      banner: "modules/arena-vojna/assets/cards/volleys.webp",
+      actor: { name: "Бехолдер", img: "icons/svg/eye.svg" },
+      title: "Залпы",
+      sub: summary || "Постоянный · квадрат 20×20 от чата",
+      verdict: "Ловкость СЛ 14 · 3d6 колющего",
+      tone: "fumble",
       duration: 8
     }).catch((err) => console.warn(MODULE_ID, "ActionSplash", err));
   }
@@ -316,12 +320,11 @@ export async function runVolleyGrid() {
   );
   await scene.setFlag(MODULE_ID, GRID_STATE_KEY, { mode: "locked", volleys });
 
-  showVolleyBanner();
-  await globalThis.ArenaVojna?.play?.("shell").catch?.(() => {});
-
   const summary = volleys
     .map((v) => `${v.faction === "crimson" ? "Алые" : "Лазурные"}: №${v.square.num}`)
     .join(" · ");
+  showVolleyBanner(summary);
+  await globalThis.ArenaVojna?.play?.("shell").catch?.(() => {});
   await ChatMessage.create({
     speaker: { alias: "Бехолдер" },
     content: `<p><b>Залпы наведены (${summary}).</b> В конце раунда: Ловкость СЛ 14 или 3к6 колющего. Окоп или обломки — укрытие.</p>`

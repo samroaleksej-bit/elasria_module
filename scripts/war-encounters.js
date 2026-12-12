@@ -7,35 +7,30 @@ const INSET_BY_ROUND = [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 const CARDS = {
   banner: {
-    banner: "modules/arena-vojna/assets/cards/banner.webp",
     title: "Знамя",
-    sub: "Временный энкаунтер · +1d6 к урону, залп бьёт и по тебе",
+    sub: "Временный · +1d6 к урону, залп бьёт и по тебе",
     verdict: "2 раунда подряд: хил 2d8 + 1 предмет",
     tone: "crit"
   },
   undermine: {
-    banner: "modules/arena-vojna/assets/cards/undermine.webp",
     title: "Подкоп",
     sub: "d2 — северный или южный окоп",
-    verdict: "Телосложение СЛ 14 · 3d8 громом · воронки без укрытия",
+    verdict: "Телосложение СЛ 14 · 3d8 громом · без укрытия",
     tone: "fumble"
   },
   volleys: {
-    banner: "modules/arena-vojna/assets/cards/volleys.webp",
     title: "Залпы",
     sub: "Постоянный · квадрат 20×20 от чата",
     verdict: "Ловкость СЛ 14 · 3d6 колющего",
     tone: "fumble"
   },
   oath: {
-    banner: "modules/arena-vojna/assets/cards/oath.webp",
     title: "Присяга",
     sub: "Постоянный · Алые или Лазурные",
     verdict: "Залп своей армии тебя не задевает",
     tone: "magic"
   },
   battle: {
-    banner: "modules/arena-vojna/assets/cards/battle.webp",
     title: "Генеральное сражение",
     sub: "Эпический · ≤3 на арене · Присяги раскрываются",
     verdict: "Залпы обеих армий · края 2d8 · +10 фт к центру",
@@ -59,7 +54,11 @@ function showCard(key) {
   if (!card) return;
   try {
     if (typeof globalThis.ActionSplash?.show === "function") {
-      globalThis.ActionSplash.show({ banner: card.banner, duration: 8 });
+      globalThis.ActionSplash.show({
+        actor: { name: "Бехолдер", img: "icons/svg/eye.svg" },
+        ...card,
+        duration: 8
+      });
     } else {
       ui.notifications.info(`${card.title} · ${card.sub} · ${card.verdict}`);
     }

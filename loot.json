@@ -1,5 +1,17 @@
 {
   "items": {
+    "ram": {
+      "uuid": "Compendium.fifthpendium.items.Item.dmgRingOfTheRam0",
+      "name": "Кольцо барана"
+    },
+    "repulsion": {
+      "uuid": "Compendium.fifthpendium.items.Item.AT4FF7wWvsRhfwz2",
+      "name": "Отталкивающий щит"
+    },
+    "windfan": {
+      "uuid": "Compendium.fifthpendium.items.Item.dmgWindFan000000",
+      "name": "Веер ветра"
+    },
     "javelin": {
       "uuid": "Compendium.fifthpendium.items.Item.dmgJavelinOfLigh",
       "name": "Метательное копьё молнии"
@@ -20,13 +32,29 @@
       "uuid": "Compendium.fifthpendium.items.Item.dmgGauntletsOfOg",
       "name": "Рукавицы силы огра"
     },
-    "brooch": {
-      "uuid": "Compendium.fifthpendium.items.Item.dmgBroochOfShiel",
-      "name": "Брошь защиты"
+    "adder": {
+      "uuid": "Compendium.fifthpendium.items.Item.dmgStaffOfTheAdd",
+      "name": "Посох гадюки"
     },
     "gloves": {
       "uuid": "Compendium.fifthpendium.items.Item.dmgGlovesOfMissi",
       "name": "Перчатки ловли снарядов"
+    },
+    "cloak": {
+      "uuid": "Compendium.fifthpendium.items.Item.dmgCloakOfProtec",
+      "name": "Плащ защиты"
+    },
+    "winding": {
+      "uuid": "Compendium.fifthpendium.items.Item.8mILf30pP5nDr6es",
+      "name": "Сапоги извилистого пути"
+    },
+    "slippers": {
+      "uuid": "Compendium.fifthpendium.items.Item.dmgSlippersOfSpi",
+      "name": "Туфли паука"
+    },
+    "brooch": {
+      "uuid": "Compendium.fifthpendium.items.Item.dmgBroochOfShiel",
+      "name": "Брошь защиты"
     },
     "periapt": {
       "uuid": "Compendium.fifthpendium.items.Item.dmgPeriaptOfWoun",
@@ -39,6 +67,11 @@
     "jumping": {
       "uuid": "Compendium.fifthpendium.items.Item.dmgRingOfJumping",
       "name": "Кольцо прыжков"
+    },
+    "thunderwave": {
+      "spell": ["Волна грома", "Thunderwave"],
+      "fallbackUuid": "Compendium.fifthpendium.items.Item.q6YLWR8gaE9PlBJO",
+      "name": "Свиток: Волна грома"
     },
     "heal": {
       "uuid": "Compendium.fifthpendium.items.Item.dmgGreaterPotion",
@@ -56,17 +89,13 @@
       "uuid": "Compendium.fifthpendium.items.Item.dmgPotionOfResis",
       "name": "Зелье сопротивления"
     },
-    "adder": {
-      "uuid": "Compendium.fifthpendium.items.Item.dmgStaffOfTheAdd",
-      "name": "Посох гадюки"
-    },
     "firebreath": {
       "uuid": "Compendium.fifthpendium.items.Item.dmgPotionOfFireB",
       "name": "Зелье огненного дыхания"
     },
-    "pugilism": {
-      "uuid": "Compendium.fifthpendium.items.Item.dmgPotionOfPugil",
-      "name": "Зелье кулачного боя"
+    "heroism": {
+      "uuid": "Compendium.fifthpendium.items.Item.dmgPotionOfHeroi",
+      "name": "Зелье героизма"
     }
   },
   "fighters": [
@@ -74,105 +103,45 @@
       "id": "gUYbHVskIiuJcGXd",
       "name": "Аю-Ларр",
       "tables": {
-        "Оружие": [
-          "javelin",
-          "missile",
-          "web"
-        ],
-        "Защита": [
-          "brooch",
-          "gloves",
-          "jumping"
-        ],
-        "Расходники": [
-          "heal",
-          "resistance",
-          "climb"
-        ]
+        "Оружие": ["ram", "windfan", "javelin"],
+        "Защита": ["gloves", "cloak", "jumping"],
+        "Расходники": ["thunderwave", "heal", "resistance"]
       }
     },
     {
       "id": "hLYz5h6TRvZ4WRr2",
       "name": "Ажган",
       "tables": {
-        "Оружие": [
-          "circlet",
-          "missile",
-          "web"
-        ],
-        "Защита": [
-          "brooch",
-          "periapt",
-          "gloves"
-        ],
-        "Расходники": [
-          "heal",
-          "firebreath",
-          "resistance"
-        ]
+        "Оружие": ["web", "missile", "circlet"],
+        "Защита": ["winding", "cloak", "brooch"],
+        "Расходники": ["thunderwave", "heal", "heroism"]
       }
     },
     {
       "id": "OqrgIoOtL4q31FoI",
       "name": "Катаклизм",
       "tables": {
-        "Оружие": [
-          "adder",
-          "javelin",
-          "gauntlets"
-        ],
-        "Защита": [
-          "gloves",
-          "periapt",
-          "jumping"
-        ],
-        "Расходники": [
-          "heal",
-          "growth",
-          "pugilism"
-        ]
+        "Оружие": ["repulsion", "gauntlets", "ram"],
+        "Защита": ["gloves", "periapt", "jumping"],
+        "Расходники": ["thunderwave", "heal", "growth"]
       }
     },
     {
       "id": "D4avyMr2vvherD0K",
       "name": "Сателла",
       "tables": {
-        "Оружие": [
-          "web",
-          "circlet",
-          "missile"
-        ],
-        "Защита": [
-          "boots",
-          "brooch",
-          "periapt"
-        ],
-        "Расходники": [
-          "heal",
-          "climb",
-          "firebreath"
-        ]
+        "Оружие": ["windfan", "web", "missile"],
+        "Защита": ["slippers", "winding", "brooch"],
+        "Расходники": ["thunderwave", "heal", "firebreath"]
       }
     },
     {
       "id": "NiZ9dp44jmAwue7s",
       "name": "Уайтон",
       "tables": {
-        "Оружие": [
-          "circlet",
-          "javelin",
-          "missile"
-        ],
-        "Защита": [
-          "gloves",
-          "brooch",
-          "boots"
-        ],
-        "Расходники": [
-          "heal",
-          "climb",
-          "resistance"
-        ]
+        "Оружие": ["repulsion", "javelin", "adder"],
+        "Защита": ["boots", "gloves", "cloak"],
+        "Расходники": ["thunderwave", "heal", "climb"]
       }
     }
   ]
