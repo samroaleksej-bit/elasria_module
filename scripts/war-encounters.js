@@ -1,304 +1,406 @@
-const cards = {
-  "banner": {
-    "title": "Знамя",
-    "sub": "Центральный бруствер · +15 фт",
-    "verdict": "Первый захват: 8 временных хитов",
-    "tone": "crit"
+import { GRID_MARKER_KEY, GRID_STATE_KEY, classifyTrenchSide, pointInPolygon, runVolleyGrid, resolveVolleys } from "./war-grid.js";
+
+const MODULE_ID = "arena-vojna";
+const STATE_KEY = "arenaVojnaEvents";
+const MARKER_KEY = "arenaVojnaEventMarker";
+const INSET_BY_ROUND = [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+const CARDS = {
+  banner: {
+    banner: "modules/arena-vojna/assets/cards/banner.webp",
+    title: "Знамя",
+    sub: "Временный энкаунтер · +1d6 к урону, залп бьёт и по тебе",
+    verdict: "2 раунда подряд: хил 2d8 + 1 предмет",
+    tone: "crit"
   },
-  "mines": {
-    "title": "Мины",
-    "sub": "Скрыты у мостов · срабатывают в конце хода на земле",
-    "verdict": "Ловкость СЛ 13 · 2к6 огнём",
-    "tone": "fumble"
+  undermine: {
+    banner: "modules/arena-vojna/assets/cards/undermine.webp",
+    title: "Подкоп",
+    sub: "d2 — северный или южный окоп",
+    verdict: "Телосложение СЛ 14 · 3d8 громом · воронки без укрытия",
+    tone: "fumble"
   },
-  "shell": {
-    "title": "Обстрел",
-    "sub": "Край зоны · удар в начале следующего раунда",
-    "verdict": "Ловкость СЛ 13 · 3к6 дробящего",
-    "tone": "fumble"
+  volleys: {
+    banner: "modules/arena-vojna/assets/cards/volleys.webp",
+    title: "Залпы",
+    sub: "Постоянный · квадрат 20×20 от чата",
+    verdict: "Ловкость СЛ 14 · 3d6 колющего",
+    tone: "fumble"
   },
-  "oath": {
-    "title": "Присяга",
-    "sub": "Назови соперника · до конца следующего раунда",
-    "verdict": "Первое попадание по нему: +1к6",
-    "tone": "magic"
+  oath: {
+    banner: "modules/arena-vojna/assets/cards/oath.webp",
+    title: "Присяга",
+    sub: "Постоянный · Алые или Лазурные",
+    verdict: "Залп своей армии тебя не задевает",
+    tone: "magic"
   },
-  "battle": {
-    "title": "Сражение",
-    "sub": "Два строя · столкновение в начале следующего раунда",
-    "verdict": "Сила СЛ 14 · 2к6 рубящего и сдвиг",
-    "tone": "steel"
+  battle: {
+    banner: "modules/arena-vojna/assets/cards/battle.webp",
+    title: "Генеральное сражение",
+    sub: "Эпический · ≤3 на арене · Присяги раскрываются",
+    verdict: "Залпы обеих армий · края 2d8 · +10 фт к центру",
+    tone: "steel"
   }
 };
 
-export function computeShellBounds(edge, arenaCells = 24) {
-  const safeSize = arenaCells - 2 * edge;
-  if (safeSize <= 0) return null;
-  const y2 = arenaCells - edge;
-  const y1 = Math.max(edge, y2 - 2);
-  const center = arenaCells / 2;
-  const x1 = Math.max(edge, center - 5);
-  const x2 = Math.min(arenaCells - edge, center + 5);
-  return [x1, y1, x2, y2];
+function cleanState() {
+  return {
+    oaths: {},
+    oathsRevealed: false,
+    undermine: null,
+    ruinedTrenches: [],
+    banner: { status: "idle", holderId: null, holderName: null, streak: 0 },
+    grandBattle: false
+  };
+}
+
+function showCard(key) {
+  const card = CARDS[key];
+  if (!card) return;
+  try {
+    if (typeof globalThis.ActionSplash?.show === "function") {
+      globalThis.ActionSplash.show({ banner: card.banner, duration: 8 });
+    } else {
+      ui.notifications.info(`${card.title} · ${card.sub} · ${card.verdict}`);
+    }
+  } catch (err) {
+    console.warn("Война: не удалось показать кадр", err);
+  }
 }
 
 export async function runEncounter(op) {
-  if (!game.user.isGM) return;
+  if (!game.user?.isGM) return;
   const scene = canvas.scene;
-  const warn = message => ui.notifications.warn(message);
+  const warn = (msg) => ui.notifications.warn(msg);
   if (!scene?.getFlag("world", "arenaVojna")) return warn("Открой сцену «Арена: Война».");
-  const dialog = foundry.applications.api.DialogV2;
-  const stateKey = "arenaVojnaEvents";
-  const markerKey = "arenaVojnaEventMarker";
-  const insetByRound = [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-  const banner = [12, 12];
-  const mineCells = [[12, 8], [8, 12], [15, 11], [11, 15], [14, 8]];
-  const fallbackSouth = [8, 19, 16, 21];
-  const lines = [
-    { id: "north", name: "Северный строй", bounds: [2,8,12,10], push: "на восток", color: "#dc8261" },
-    { id: "south", name: "Южный строй", bounds: [12,14,22,16], push: "на запад", color: "#81acd8" }
-  ];
-  const cleanState = () => ({ banner: "idle", mines: null, shell: null, oath: null, battle: null });
-  const getState = () => ({ ...cleanState(), ...scene.getFlag("world", stateKey) });
-  if (op === "reset" && !await dialog.confirm({
-    window: { title: "Сбросить энкаунтеры?" },
-    content: "<p>Все пять энкаунтеров станут доступны заново.</p>",
-    rejectClose: false
-  })) return;
-  if (canvas.scene?.id !== scene.id) return warn("Сцена изменилась. Запусти макрос на нужной сцене.");
+
+  // Delegate volley grid & resolution cleanly
+  if (op === "shell" || op === "volley-grid") return runVolleyGrid();
+  if (op === "resolve" || op === "resolve-volley") return resolveVolleys();
+
+  const DialogV2 = foundry.applications.api.DialogV2;
+  if (op === "reset") {
+    const ok = await DialogV2.confirm({
+      window: { title: "Сбросить энкаунтеры «Войны»?" },
+      content: "<p>Будут сброшены присяги, знамя, подкопы, воронки, залпы и режим генерального сражения.</p>",
+      rejectClose: false
+    });
+    if (!ok) return;
+  }
 
   const lock = `arena-vojna-events:${scene.id}`;
-  const locks = globalThis.arenaVojnaEventLocks ??= new Set();
+  const locks = (globalThis.arenaVojnaEventLocks ??= new Set());
   if (locks.has(lock)) return warn("Дождись завершения предыдущего действия.");
   locks.add(lock);
+
   try {
-    const old = getState();
+    const old = { ...cleanState(), ...scene.getFlag("world", STATE_KEY) };
     const state = structuredClone(old);
     const stage = Number(scene.getFlag("world", "arenaZona") ?? 0);
-    const edge = insetByRound[stage] ?? 0;
-    const onField = (x, y) => x >= edge && y >= edge && x < 24-edge && y < 24-edge;
-    const combat = game.combat;
-    const round = combat?.scene?.id === scene.id ? Number(combat.round) : 0;
-    const { sceneX, sceneY } = canvas.dimensions;
+    const edge = INSET_BY_ROUND[stage] ?? 0;
+    const { sceneX, sceneY, sceneWidth } = canvas.dimensions;
     const grid = canvas.grid.size;
-    const cell = token => [
+    const arenaCells = Math.round(sceneWidth / grid);
+    const onField = (x, y) => x >= edge && y >= edge && x < arenaCells - edge && y < arenaCells - edge;
+    const terrain = scene.getFlag("world", "arenaVojnaTerrain") ?? [];
+    const bannerCell = [Math.floor(arenaCells / 2), Math.floor(arenaCells / 2)];
+    const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+    const cell = (token) => [
       Math.floor((token.center.x - sceneX) / grid),
       Math.floor((token.center.y - sceneY) / grid)
     ];
-    const occupied = (token, x, y) => {
-      const [cx, cy] = cell(token);
-      return x === cx && y === cy;
-    };
-    const elevation = token => Number(token.document.elevation ?? 0);
-    const tokenName = token => String(token.name).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-    const inside = ([x1,y1,x2,y2],x,y) => x>=x1 && y>=y1 && x<x2 && y<y2;
-    const clip = ([x1,y1,x2,y2]) => {
-      const box = [Math.max(edge,x1), Math.max(edge,y1), Math.min(24-edge,x2), Math.min(24-edge,y2)];
-      return box[2]>box[0] && box[3]>box[1] ? box : null;
-    };
-    const inOath = oath => oath && !oath.spent && (oath.combatId == null ||
-      (combat?.id === oath.combatId && round >= oath.round && round <= oath.round + 1));
-    const opponent = fighter => {
-      const [target, other] = game.user.targets;
-      return target?.actor && !other && target.document.id !== fighter.document.id &&
-        !target.document.hidden && onField(...cell(target)) ? target : null;
-    };
+    const elevation = (token) => Number(token.document.elevation ?? 0);
     const selected = () => {
       const tokens = canvas.tokens.controlled;
       return tokens.length === 1 && tokens[0].actor ? tokens[0] : null;
     };
 
-    let message;
+    const trenchPolys = (side) =>
+      terrain.filter((p) => p.height < 0 && classifyTrenchSide(p.polygon, arenaCells / 2) === side);
+
+    let publicMsg = null;
+    let whisperMsg = null;
+    let cardKey = null;
+    let musicSlug = null;
+
     switch (op) {
-      case "banner":
-        if (state.banner !== "idle") return warn("Знамя уже запускалось в этом матче.");
-        if (!onField(...banner)) return warn("Знамя уже за границей безопасной зоны.");
-        state.banner = "active";
-        message = "<b>Знамя.</b> Боец в 5 футах на высоте +15 может потратить действие и получить 8 временных хитов. Знамя забирает только первый.";
-        break;
-      case "claim": {
-        if (state.banner !== "active" || !onField(...banner)) return warn("Знамя недоступно.");
-        const token = selected();
-        if (!token) return warn("Выдели одного бойца.");
-        const [x,y] = cell(token);
-        const distance = Math.max(Math.abs(x-banner[0]), Math.abs(y-banner[1]));
-        if (distance > 1 || elevation(token) !== 15 || !onField(x,y)) return warn("Боец должен быть на высоте +15 в пределах 5 футов от знамени и в безопасной зоне.");
-        state.banner = "taken";
-        message = `<b>Знамя захвачено.</b> ${tokenName(token)} получает 8 временных хитов. Ведущий выдаёт их вручную.`;
-        break;
-      }
-      case "mines":
-        if (state.mines !== null) return warn("Мины уже запускались в этом матче.");
-        state.mines = mineCells.filter(([x,y]) => onField(x,y));
-        if (!state.mines.length) return warn("Все клетки минного поля уже за границей зоны.");
-        message = `<b>Мины.</b> В кольце у мостов скрытно заложены мины (видны только ведущему): ${state.mines.length}. Если боец закончит ход на одной из них на высоте 0 или его туда столкнёт, клетка сработает один раз. Спасбросок Ловкости СЛ 13, 2к6 урона огнём, при успехе половина.`;
-        break;
-      case "detonate": {
-        const token = selected();
-        if (!token) return warn("Выдели одного бойца, который закончил ход на мине.");
-        const mines = state.mines ?? [];
-        const i = mines.findIndex(([x,y]) => onField(x,y) && occupied(token,x,y));
-        if (i < 0 || elevation(token) !== 0) return warn("Под бойцом нет активной мины на высоте 0.");
-        mines.splice(i,1);
-        state.mines = mines;
-        message = `<b>Мина сработала.</b> ${tokenName(token)}: Ловкость СЛ 13, 2к6 урона огнём, при успехе половина.`;
-        break;
-      }
-      case "shell": {
-        if (state.shell !== null) return warn("Обстрел уже запускался в этом матче.");
-        const bounds = computeShellBounds(edge, 24);
-        if (!bounds) return warn("Безопасная зона уже закрылась.");
-        state.shell = { spent: false, bounds };
-        message = `<b>Обстрел.</b> Полоса у южного края зоны подсвечена. В начале следующего раунда нажми «Разрешить обстрел». Бойцы на любой высоте: Ловкость СЛ 13, 3к6 дробящего урона, при успехе половина.`;
-        break;
-      }
-      case "resolve": {
-        if (!state.shell || state.shell.spent) return warn("Ожидающего обстрела нет.");
-        const box = clip(state.shell.bounds ?? fallbackSouth);
-        const hit = box
-          ? canvas.tokens.placeables.filter(token => {
-              const [x,y] = cell(token);
-              return token.actor && !token.document.hidden && onField(x,y) && inside(box,x,y);
-            })
-          : [];
-        state.shell.spent = true;
-        const names = hit.map(tokenName).join(", ");
-        message = names
-          ? `<b>Обстрел.</b> Под ударом: ${names}. Ловкость СЛ 13, 3к6 дробящего урона, при успехе половина.`
-          : "<b>Обстрел.</b> В подсвеченной полосе никого не осталось.";
-        break;
-      }
       case "oath":
-        if (state.oath) return warn("Присяга уже запускалась в этом матче.");
-        state.oath = { combatId: round ? combat.id : null, round, pledges: {} };
-        message = `<b>Присяга.</b> Каждый боец может назвать одного соперника. До конца следующего раунда первое попадание атакой по нему наносит дополнительно 1к6 урона типа атаки. Один раз на бойца.`;
+      case "swear": {
+        const token = selected();
+        if (!token) return warn("Выдели одного бойца для тайной присяги.");
+        const picked = await DialogV2.wait({
+          window: { title: `Тайная присяга: ${token.name}` },
+          content: "<p>Выбери армию, которой тайно присягает боец. Залп этой армии не будет его задевать.</p>",
+          buttons: [
+            { action: "crimson", label: "Алые", default: true, callback: () => "crimson" },
+            { action: "azure", label: "Лазурные", callback: () => "azure" }
+          ],
+          rejectClose: false
+        });
+        if (!picked) return;
+        state.oaths[token.document.id] = { name: token.name, faction: picked, switched: false };
+        cardKey = "oath";
+        musicSlug = "oath";
+        whisperMsg = `<b>Тайная присяга:</b> ${esc(token.name)} выбрал(а) армию <b>${picked === "crimson" ? "Алые" : "Лазурные"}</b>.`;
         break;
-      case "closeOath":
-        if (!state.oath || state.oath.spent) return warn("Активной присяги нет.");
-        state.oath.spent = true;
-        message = "<b>Присяга завершена.</b>";
-        break;
-      case "swear":
-      case "fulfill": {
-        const oath = state.oath;
-        if (!inOath(oath)) return warn("Присяга ещё не объявлена или уже закончилась.");
-        const fighter = selected();
-        if (!fighter || fighter.document.hidden || !onField(...cell(fighter))) {
-          return warn("Выдели одного бойца в безопасной зоне.");
-        }
-        const target = opponent(fighter);
-        if (!target) return warn("Отметь ровно одного другого бойца целью.");
-        const id = fighter.document.id;
-        const pledge = oath.pledges[id];
-        if (op === "swear") {
-          if (pledge) return warn("Этот боец уже назвал соперника.");
-          oath.pledges[id] = { target: target.document.id, spent: false };
-          message = `<b>Присяга.</b> ${tokenName(fighter)} называет соперником бойца ${tokenName(target)}.`;
+      }
+
+      case "switch-oath":
+      case "close-oath": {
+        const token = selected();
+        if (!token) return warn("Выдели одного бойца для смены присяги.");
+        const rec = state.oaths[token.document.id];
+        if (!rec) return warn("У этого бойца ещё нет присяги. Сначала выбери «Присяга: выбрать».");
+        if (rec.switched) return warn(`${token.name} уже менял(а) присягу в этом бою.`);
+        const nextFaction = rec.faction === "crimson" ? "azure" : "crimson";
+        rec.faction = nextFaction;
+        rec.switched = true;
+        rec.name = token.name;
+        const label = nextFaction === "crimson" ? "Алые" : "Лазурные";
+        if (state.oathsRevealed) {
+          publicMsg = `<b>Смена присяги!</b> ${esc(token.name)} бонусным действием переходит на сторону: <b>${label}</b>.`;
         } else {
-          if (!pledge || pledge.spent || pledge.target !== target.document.id) {
-            return warn("Для этой цели нет неисполненной присяги бойца.");
-          }
-          pledge.spent = true;
-          message = `<b>Присяга исполнена.</b> ${tokenName(fighter)} добавляет 1к6 урона типа атаки по бойцу ${tokenName(target)}. Ведущий применяет бонус вручную.`;
+          whisperMsg = `<b>Смена присяги (тайно):</b> ${esc(token.name)} сменил(а) армию на <b>${label}</b> (раз за бой использован).`;
         }
         break;
       }
-      case "battle":
-        if (state.battle) return warn("Сражение уже запускалось в этом матче.");
-        if (!lines.some(line => clip(line.bounds))) return warn("Оба строя уже за границей зоны.");
-        state.battle = { spent: false };
-        message = `<b>Сражение.</b> Два призрачных строя готовы пройти по отмеченным полосам. В начале следующего раунда нажми «Разрешить сражение». Выше +5 футов и ниже −5 футов строй не достанет.`;
-        break;
+
+      case "reveal-oaths":
       case "clash": {
-        const battle = state.battle;
-        if (!battle || battle.spent) return warn("Ожидающего сражения нет.");
-        const entries = [];
-        for (const line of lines) {
-          const box = clip(line.bounds);
-          if (!box) continue;
-          const affected = canvas.tokens.placeables.filter(token => token.actor && !token.document.hidden &&
-            elevation(token)>=-5 && elevation(token)<=5 && inside(box,...cell(token)));
-          if (affected.length) entries.push(`${line.name}: ${affected.map(tokenName).join(", ")}. При провале сдвиг на 5 футов ${line.push}, если клетка доступна и в зоне.`);
-        }
-        battle.spent = true;
-        message = entries.length
-          ? `<b>Столкновение.</b> Сила СЛ 14, 2к6 рубящего урона, при успехе половина и без сдвига.<br>${entries.join("<br>")}`
-          : "<b>Столкновение.</b> В полосах ни одного бойца в пределах высоты строя.";
+        state.oathsRevealed = true;
+        const entries = Object.values(state.oaths);
+        publicMsg = entries.length
+          ? `<b>Присяги раскрыты!</b><br>${entries.map((e) => `${esc(e.name)} — <b>${e.faction === "crimson" ? "Алые" : "Лазурные"}</b>`).join("<br>")}`
+          : "<b>Присяги раскрыты!</b> Никто не закрепил присягу заранее.";
         break;
       }
-      case "reset":
-        Object.assign(state, cleanState());
-        message = "<b>Энкаунтеры «Войны» сброшены.</b>";
+
+      case "mines":
+      case "undermine": {
+        if (state.undermine?.active) return warn("Подкоп уже объявлен на этот раунд. Сначала взорви его.");
+        const side = Math.random() < 0.5 ? "north" : "south";
+        state.undermine = { side, active: true };
+        cardKey = "undermine";
+        musicSlug = "mines";
+        const sideRu = side === "north" ? "Северный окоп (верхние рвы)" : "Южный окоп (нижние рвы)";
+        publicMsg = `<b>Подкоп (d2)!</b> Сапёры заложили заряды под <b>${sideRu}</b>. В конце раунда: Телосложение СЛ 14 или 3к8 урона громом; окоп станет воронками без укрытия.`;
         break;
+      }
+
+      case "detonate":
+      case "undermine-resolve": {
+        if (!state.undermine?.active) return warn("Нет активного подкопа. Сначала объяви «Подкоп (d2)».");
+        const side = state.undermine.side;
+        const polys = trenchPolys(side);
+        const victims = canvas.tokens.placeables.filter((token) => {
+          if (!token.actor || token.document.hidden) return false;
+          const [cx, cy] = cell(token);
+          if (!onField(cx, cy) || elevation(token) > 0) return false;
+          return polys.some((p) => pointInPolygon(p.polygon, cx + 0.5, cy + 0.5));
+        });
+        state.undermine.active = false;
+        if (!state.ruinedTrenches.includes(side)) state.ruinedTrenches.push(side);
+        const sideRu = side === "north" ? "Северный окоп" : "Южный окоп";
+        const names = victims.map((t) => esc(t.name)).join(", ");
+        publicMsg = names
+          ? `<b>Взрыв подкопа (${sideRu})!</b> Под ударом: ${names}. Телосложение СЛ 14 или 3к8 громом. Окоп превратился в воронки (трудная местность, без укрытия).`
+          : `<b>Взрыв подкопа (${sideRu})!</b> Внутри никого нет. Окоп превратился в воронки (трудная местность, без укрытия).`;
+        break;
+      }
+
+      case "banner": {
+        if (state.banner.status === "active") return warn("Знамя уже выставлено в центре.");
+        if (!onField(...bannerCell)) return warn("Центр уже за границей безопасной зоны.");
+        state.banner = { status: "active", holderId: null, holderName: null, streak: 0 };
+        cardKey = "banner";
+        musicSlug = "banner";
+        publicMsg = `<b>Знамя поднято!</b> Центр [+15 фт]. Схватить — действие (+1к6 к урону, но залп бьёт и по тебе). 2 раунда подряд — хил 2к8 + 1 предмет. Отобрать — Атлетика против Атлетики/Акробатики.`;
+        break;
+      }
+
+      case "claim": {
+        if (state.banner.status === "idle") return warn("Сначала выставь Знамя кнопкой «Знамя: поставить».");
+        const token = selected();
+        if (!token) return warn("Выдели бойца, который хватает или отбирает знамя.");
+        const [x, y] = cell(token);
+        if (!onField(x, y)) return warn("Боец вне безопасной зоны.");
+
+        if (state.banner.status === "active") {
+          const dist = Math.max(Math.abs(x - bannerCell[0]), Math.abs(y - bannerCell[1]));
+          if (dist > 1 || elevation(token) < 15) {
+            return warn("Чтобы схватить знамя с земли, нужно быть на +15 фт в пределах 5 футов от центра.");
+          }
+          state.banner = { status: "held", holderId: token.document.id, holderName: token.name, streak: 0 };
+          publicMsg = `<b>Знамя захвачено!</b> ${esc(token.name)} получает <b>+1к6 к урону</b>, но теперь <b>залпы любой армии бьют по нему</b>! Удержи 2 раунда подряд ради хила 2к8 + 1 предмета.`;
+        } else {
+          if (state.banner.holderId === token.document.id) {
+            return warn(`${token.name} уже держит знамя.`);
+          }
+          const prevName = state.banner.holderName || "прежнего держателя";
+          state.banner = { status: "held", holderId: token.document.id, holderName: token.name, streak: 0 };
+          publicMsg = `<b>Знамя отобрано!</b> ${esc(token.name)} вырывает знамя у ${esc(prevName)} (Атлетика vs Атлетика/Акробатика) и начинает отсчёт удержания заново!`;
+        }
+        break;
+      }
+
+      case "banner-tick":
+      case "fulfill": {
+        if (state.banner.status !== "held") return warn("Сейчас никто не держит Знамя.");
+        state.banner.streak = Number(state.banner.streak ?? 0) + 1;
+        const holder = esc(state.banner.holderName || "Держатель");
+        if (state.banner.streak >= 2) {
+          state.banner = { status: "idle", holderId: null, holderName: null, streak: 0 };
+          publicMsg = `<b>Триумф Знамени!</b> ${holder} удерживает знамя <b>2 раунда подряд</b> — получает <b>хил 2к8 + 1 предмет лута</b>! Знамя снова можно будет поднять позже.`;
+        } else {
+          publicMsg = `<b>Знамя удержано 1 раунд из 2:</b> ${holder} держится под обстрелом! Ещё один раунд до награды.`;
+        }
+        break;
+      }
+
+      case "battle":
+      case "events": {
+        state.grandBattle = true;
+        state.oathsRevealed = true;
+        cardKey = "battle";
+        musicSlug = "battle";
+        const entries = Object.values(state.oaths);
+        const oathText = entries.length
+          ? `<br><b>Присяги раскрываются:</b> ${entries.map((e) => `${esc(e.name)} (${e.faction === "crimson" ? "Алые" : "Лазурные"})`).join(", ")}.`
+          : "";
+        publicMsg = `<b>ГЕНЕРАЛЬНОЕ СРАЖЕНИЕ!</b> Залпы обеих армий каждый раунд! Края — свалка: 2к8 в конце хода, кольцо +10 фт к центру за раунд.${oathText}`;
+        break;
+      }
+
+      case "reset": {
+        Object.assign(state, cleanState());
+        const gridDrawings = scene.drawings.filter((d) => d.flags?.world?.[GRID_MARKER_KEY]);
+        if (gridDrawings.length) await scene.deleteEmbeddedDocuments("Drawing", gridDrawings.map((d) => d.id));
+        await scene.unsetFlag(MODULE_ID, GRID_STATE_KEY);
+        publicMsg = "<b>Энкаунтеры «Войны» сброшены.</b>";
+        break;
+      }
+
       default:
         return;
     }
 
-    function drawing(key,x,y,w,h,color,text) {
+    function polyDrawing(key, poly, color, fillAlpha, text) {
+      const xs = poly.map(([px]) => px);
+      const ys = poly.map(([, py]) => py);
+      const minX = Math.min(...xs);
+      const minY = Math.min(...ys);
+      const maxX = Math.max(...xs);
+      const maxY = Math.max(...ys);
       return {
-        author: game.user.id, elevation: 0, sort: 0, rotation: 0, bezierFactor: 0, hidden: false,
-        locked: true, interface: false, texture: null,
-        x: sceneX+x*grid, y: sceneY+y*grid,
-        shape: { type: "r", width: w*grid, height: h*grid, radius: null, points: [] },
-        fillType: 1, fillColor: color, fillAlpha: .34, strokeColor: color, strokeWidth: 3, strokeAlpha: .95,
-        fontFamily: "Signika", fontSize: Math.round(grid*.34), textColor: "#fff4dc", textAlpha: 1, text,
-        flags: { world: { [markerKey]: key } }
+        author: game.user.id,
+        elevation: 180,
+        sort: 999900,
+        rotation: 0,
+        bezierFactor: 0,
+        hidden: false,
+        locked: true,
+        interface: false,
+        texture: null,
+        x: sceneX + minX * grid,
+        y: sceneY + minY * grid,
+        shape: {
+          type: "p",
+          width: (maxX - minX) * grid,
+          height: (maxY - minY) * grid,
+          radius: null,
+          points: poly.flatMap(([px, py]) => [(px - minX) * grid, (py - minY) * grid])
+        },
+        fillType: 1,
+        fillColor: color,
+        fillAlpha,
+        strokeColor: color,
+        strokeWidth: 4,
+        strokeAlpha: 0.95,
+        fontFamily: "Signika",
+        fontSize: Math.round(grid * 0.34),
+        textColor: "#fff4dc",
+        textAlpha: 1,
+        text,
+        flags: { world: { [MARKER_KEY]: key } }
       };
     }
-    function markers(value) {
+
+    function buildMarkers(value) {
       const docs = [];
-      if (value.banner === "active" && onField(...banner)) docs.push({ ...drawing("banner",...banner,1,1,"#c4a260","⚑"), elevation: 15 });
-      for (const [x,y] of value.mines ?? []) {
-        if (onField(x,y)) docs.push({ ...drawing(`mine:${x}:${y}`,x,y,1,1,"#fab048","✦"), hidden: true });
+      if (value.banner?.status === "active" && onField(...bannerCell)) {
+        docs.push({
+          author: game.user.id,
+          elevation: 180,
+          sort: 999905,
+          rotation: 0,
+          bezierFactor: 0,
+          hidden: false,
+          locked: true,
+          interface: false,
+          texture: null,
+          x: sceneX + bannerCell[0] * grid,
+          y: sceneY + bannerCell[1] * grid,
+          shape: { type: "r", width: grid, height: grid, radius: null, points: [] },
+          fillType: 1,
+          fillColor: "#d4af37",
+          fillAlpha: 0.38,
+          strokeColor: "#fff0b3",
+          strokeWidth: 3,
+          strokeAlpha: 0.95,
+          fontFamily: "Signika",
+          fontSize: Math.round(grid * 0.45),
+          textColor: "#fff4dc",
+          textAlpha: 1,
+          text: "⚑",
+          flags: { world: { [MARKER_KEY]: "banner" } }
+        });
       }
-      const addStrip = (key,bounds,color,label) => {
-        const box = clip(bounds);
-        if (!box) return;
-        const [x1,y1,x2,y2] = box;
-        docs.push(drawing(key,x1,y1,x2-x1,y2-y1,color,label));
-      };
-      if (value.shell && !value.shell.spent) addStrip("shell", value.shell.bounds ?? fallbackSouth, "#fb6556", "ОБСТРЕЛ");
-      if (value.battle && !value.battle.spent) {
-        for (const line of lines) addStrip("battle:"+line.id,line.bounds,line.color,line.name.toUpperCase());
+
+      if (value.undermine?.active) {
+        trenchPolys(value.undermine.side).forEach((p, idx) => {
+          docs.push(polyDrawing(`undermine:${value.undermine.side}:${idx}`, p.polygon, "#ff7b29", 0.32, "ПОДКОП"));
+        });
+      }
+
+      for (const side of value.ruinedTrenches ?? []) {
+        trenchPolys(side).forEach((p, idx) => {
+          docs.push(polyDrawing(`ruined:${side}:${idx}`, p.polygon, "#4d231d", 0.42, "ВОРОНКИ"));
+        });
       }
       return docs;
     }
+
     async function paint(value) {
-      const existing = scene.drawings.filter(doc => doc.flags?.world?.[markerKey]);
-      if (existing.length) await scene.deleteEmbeddedDocuments("Drawing", existing.map(doc => doc.id));
-      const docs = markers(value);
+      const existing = scene.drawings.filter((doc) => doc.flags?.world?.[MARKER_KEY]);
+      if (existing.length) await scene.deleteEmbeddedDocuments("Drawing", existing.map((doc) => doc.id));
+      const docs = buildMarkers(value);
       if (docs.length) await scene.createEmbeddedDocuments("Drawing", docs);
     }
+
     try {
       await paint(state);
-      await scene.setFlag("world", stateKey, state);
-    } catch (error) {
+      await scene.setFlag("world", STATE_KEY, state);
+    } catch (err) {
       await paint(old);
-      throw error;
+      throw err;
     }
-    const card = cards[op];
-    if (card) {
-      try {
-        if (typeof globalThis.ActionSplash?.show === "function") {
-          await globalThis.ActionSplash.show({
-            actor: { name: "Бехолдер", img: "icons/svg/eye.svg" },
-            ...card, duration: 8
-          });
-        } else {
-          ui.notifications.info(`${card.title} · ${card.sub} · ${card.verdict}`);
-        }
-      } catch (error) {
-        console.warn("Война: не удалось показать кадр", error);
-        ui.notifications.info(`${card.title} · ${card.sub} · ${card.verdict}`);
-      }
+
+    if (cardKey) showCard(cardKey);
+    if (publicMsg) {
+      await ChatMessage.create({ speaker: { alias: "Бехолдер" }, content: `<p>${publicMsg}</p>` });
     }
-    await ChatMessage.create({ speaker: { alias: "Бехолдер" }, content: `<p>${message}</p>` });
+    if (whisperMsg) {
+      const gmIds = ChatMessage.getWhisperRecipients("GM").map((u) => u.id);
+      await ChatMessage.create({ speaker: { alias: "Тайная присяга" }, whisper: gmIds, content: `<p>${whisperMsg}</p>` });
+      ui.notifications.info("Тайная присяга обновлена (видно только GM в чате).");
+    }
+
     try {
-      if (["banner", "mines", "shell", "oath", "battle"].includes(op)) await globalThis.ArenaVojna?.play(op);
-      if (op === "reset") await globalThis.ArenaVojna?.play(null);
-    } catch (error) {
-      console.warn("Война: музыка не переключилась", error);
-      ui.notifications.warn("Энкаунтер применён. Музыку можно переключить отдельным макросом.");
+      if (musicSlug) await globalThis.ArenaVojna?.play?.(musicSlug);
+      if (op === "reset") await globalThis.ArenaVojna?.play?.(null);
+    } catch (err) {
+      console.warn("Война: музыка не переключилась", err);
     }
   } finally {
     locks.delete(lock);

@@ -4,33 +4,37 @@ export const PANEL_SECTIONS = Object.freeze([
   {
     title: "Арена и укрытия",
     buttons: [
-      { id: "zone", label: "Зона / Потолок", hint: "сузить край и потолок", color: "#ff5a3c" },
+      { id: "zone", label: "Зона / Потолок", hint: "сузить край (+10 фт)", color: "#ff5a3c" },
       { id: "rotate-shields", label: "Повернуть щиты (+45°)", hint: "сдвиг по кольцу", color: "#f5a623" },
       { id: "height", label: "Высота токенов", hint: "выставить по поверхности", color: "#56d39a" },
       { id: "music", label: "Музыка", hint: "выбрать плейлист", color: "#8fb3ff" }
     ]
   },
   {
-    title: "Энкаунтеры",
+    title: "Постоянные: Присяга и Залпы",
     buttons: [
-      { id: "banner", label: "Знамя (+15 фт)", hint: "выставить в центре", color: "#d4af37" },
-      { id: "claim", label: "Захватить знамя", hint: "выделенный +8 тХП", color: "#e6c367" },
-      { id: "mines", label: "Мины (по полю)", hint: "5 точек на земле", color: "#fb8c42" },
-      { id: "detonate", label: "Сработала мина", hint: "подорвать под токеном", color: "#ff7043" },
-      { id: "shell", label: "Обстрел (предупр.)", hint: "подсветить полосу", color: "#e05347" },
-      { id: "resolve", label: "Разрешить обстрел", hint: "проверить попадания", color: "#ff7961" },
-      { id: "oath", label: "Присяга", hint: "объявить +1к6 по цели", color: "#9c7af2" },
-      { id: "swear", label: "Закрепить соперника", hint: "выделенный → цель", color: "#b397ff" },
-      { id: "fulfill", label: "Подтвердить присягу", hint: "первое попадание +1к6", color: "#cbb7ff" },
-      { id: "close-oath", label: "Завершить присягу", hint: "закрыть без трекера", color: "#8e7cc3" },
-      { id: "battle", label: "Сражение (строи)", hint: "показать два строя", color: "#5ea4e8" },
-      { id: "clash", label: "Разрешить сражение", hint: "урон и сдвиг строёв", color: "#82c4ff" }
+      { id: "oath", label: "Присяга: выбрать", hint: "тайно Алые / Лазурные", color: "#9c7af2" },
+      { id: "switch-oath", label: "Сменить присягу", hint: "1 раз за бой (токен)", color: "#b397ff" },
+      { id: "volley-grid", label: "Залпы: сетка 20×20", hint: "номера для чата → выбор", color: "#e5483b" },
+      { id: "resolve-volley", label: "Залпы: разрешить", hint: "Лов СЛ 14 · 3к6 колющ.", color: "#ff7961" }
     ]
   },
   {
-    title: "Сброс",
+    title: "Временные: Подкоп и Знамя",
     buttons: [
-      { id: "reset", label: "Сбросить события", hint: "обнулить все 5 энкаунтеров", color: "#9aa4b8" }
+      { id: "undermine", label: "Подкоп (d2)", hint: "север или юг окоп", color: "#fb8c42" },
+      { id: "undermine-resolve", label: "Подкоп: взорвать", hint: "Тел СЛ 14 · 3к8 + воронки", color: "#ff7043" },
+      { id: "banner", label: "Знамя: поставить", hint: "центр +15 фт (+1к6)", color: "#d4af37" },
+      { id: "claim", label: "Знамя: схватить", hint: "взять или отобрать", color: "#e6c367" },
+      { id: "banner-tick", label: "Знамя: +1 раунд", hint: "2 раунда → 2к8 + лут", color: "#ffe082" }
+    ]
+  },
+  {
+    title: "Эпик и сброс",
+    buttons: [
+      { id: "battle", label: "Генеральное сражение", hint: "≤3 · раскрытие + 2 залпа", color: "#5ea4e8" },
+      { id: "reveal-oaths", label: "Раскрыть присяги", hint: "показать всем в чат", color: "#cbb7ff" },
+      { id: "reset", label: "Сбросить события", hint: "обнулить все энкаунтеры", color: "#9aa4b8" }
     ]
   }
 ]);
@@ -45,8 +49,13 @@ function readLiveStatus() {
   const zona = Number(scene.getFlag("world", "arenaZona") ?? 0);
   const shieldDeg = Number(scene.getFlag(MODULE_ID, "shieldStep") ?? 0) * 45;
   const ev = scene.getFlag("world", "arenaVojnaEvents") ?? {};
-  const minesLeft = Array.isArray(ev.mines) ? ev.mines.length : "—";
-  return `Зона: раунд ${zona} • Щиты: ${shieldDeg}° • Мин активно: ${minesLeft}`;
+  const bannerTxt = ev.banner?.status === "held"
+    ? `${ev.banner.holderName} (${ev.banner.streak}/2)`
+    : ev.banner?.status === "active"
+      ? "на центре"
+      : "—";
+  const epicTxt = ev.grandBattle ? " • ГЕН. СРАЖЕНИЕ" : "";
+  return `Зона: раунд ${zona} • Щиты: ${shieldDeg}° • Знамя: ${bannerTxt}${epicTxt}`;
 }
 
 function getPanelClass() {
@@ -65,7 +74,7 @@ function getPanelClass() {
         resizable: true
       },
       position: {
-        width: 440,
+        width: 450,
         height: "auto"
       }
     });

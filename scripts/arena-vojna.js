@@ -3,6 +3,7 @@ import { buildBackdrop, checkAssets, downloadAssets, prepareScene } from "./war-
 import { runEncounter } from "./war-encounters.js";
 import { rotateShields } from "./war-shields.js";
 import { openControlPanel, refreshControlPanel } from "./war-panel.js";
+import { runVolleyGrid, resolveVolleys } from "./war-grid.js";
 
 const ID = "arena-vojna";
 const NAME = "Война";
@@ -197,6 +198,7 @@ async function runPanelAction(action) {
   if (!requireManager()) return;
   try {
     if (action === "rotate-shields") return await rotateShields(1);
+    if (action === "volley-grid") return await runVolleyGrid();
     if (action === "zone" || action === "height" || action === "music" || action === "loot") {
       const macro = find("macro", action, game.macros);
       if (!macro) return ui.notifications.warn(`Макрос «${action}» не найден. Запусти ArenaVojna.install().`);
@@ -231,7 +233,7 @@ Hooks.on("updateScene", (scene) => {
   if (scene.id === canvas.scene?.id) refreshControlPanel();
 });
 Hooks.once("ready", async () => {
-  globalThis.ArenaVojna = { install, play, chooseMedia, runEncounter, fetchAssets, buildScene, restoreBackdrop, rotateShields, openPanel, runPanelAction };
+  globalThis.ArenaVojna = { install, play, chooseMedia, runEncounter, fetchAssets, buildScene, restoreBackdrop, rotateShields, openPanel, runPanelAction, volleyGrid: runVolleyGrid, resolveVolleys };
   if (!canManage() || game.system.id !== "dnd5e") return;
   const version = game.modules.get(ID).version;
   if (game.settings.get(ID, "installed") === version) return;

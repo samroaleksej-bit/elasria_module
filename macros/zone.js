@@ -18,7 +18,8 @@
     const inset = INSET[next], safeEdge = N - inset;
     const updates = [], remove = [];
     for (const d of s.drawings) {
-      if (!d.flags?.world?.arenaVojnaEventMarker) continue;
+      if (!d.flags?.world?.arenaVojnaEventMarker && !d.flags?.world?.arenaVojnaVolleyGrid) continue;
+      if (d.shape?.type !== "r") continue;
       const x1 = Math.max(inset, (d.x-D.sceneX)/g);
       const y1 = Math.max(inset, (d.y-D.sceneY)/g);
       const x2 = Math.min(safeEdge, (d.x-D.sceneX+d.shape.width)/g);
@@ -36,7 +37,7 @@
   await s.setFlag('world', 'arenaZona', next);
   if (!next) { await ChatMessage.create({ speaker: { alias: 'Бехолдер' }, content: '<p><b>Зона убрана.</b> Арена и потолок снова целые.</p>' }); return ui.notifications.info('Зона убрана.'); }
   const a = INSET[next], side = N - 2 * a, ceil = CEIL[next];
-  const base = { author: game.user.id, elevation: 0, sort: 0, rotation: 0, bezierFactor: 0, hidden: false, locked: true, interface: false, texture: null };
+  const base = { author: game.user.id, elevation: 200, sort: 999999, rotation: 0, bezierFactor: 0, hidden: false, locked: true, interface: false, texture: null };
   const rect = (x1, y1, x2, y2) => ({ ...base, x: D.sceneX + x1 * g, y: D.sceneY + y1 * g, shape: { type: 'r', width: (x2 - x1) * g, height: (y2 - y1) * g, radius: null, points: [] },
     fillType: 1, fillColor: COLOR, fillAlpha: 0.4, strokeWidth: 4, strokeColor: COLOR, strokeAlpha: 1, text: '', flags: { tagger: { tags: ['zona'] } } });
   const R = side > 0 ? [rect(0, 0, N, a), rect(0, N - a, N, N), rect(0, a, a, N - a), rect(N - a, a, N, N - a)] : [rect(0, 0, N, N)];
