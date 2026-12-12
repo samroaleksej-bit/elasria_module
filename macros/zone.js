@@ -57,4 +57,8 @@
     <p style="margin:2px 0">Потолок опустился на <b>${drop} футов</b>${ceil > 0 ? `, теперь <b>${ceil} футов</b>` : ' и <b>закрылся</b>'}.</p>
     <p style="margin:6px 0 0">${hit.length ? '<b>Попали:</b> ' + hit.join(', ') : 'Никто не попал.'}</p></div>` });
   ui.notifications.info(side > 0 ? `Раунд ${next}: осталось ${side}x${side}, потолок ${ceil} фт.` : `Раунд ${next}: зона закрылась.`);
+  if (next > 0 && s.getFlag('arena-vojna', 'autoRotateOnZone') !== false) {
+    const hasShields = s.tiles.some(t => Number.isInteger(t.getFlag('arena-vojna', 'movingShield')));
+    if (hasShields) await globalThis.ArenaVojna?.rotateShields?.(1);
+  }
 })();

@@ -10,7 +10,7 @@
     "y": 1800,
     "scale": 0.35
   },
-  "backgroundColor": "#171410",
+  "backgroundColor": "#12100d",
   "background": {
     "src": null,
     "scaleX": 1,
@@ -40,7 +40,7 @@
     }
   },
   "environment": {
-    "darknessLevel": 0.15,
+    "darknessLevel": 0.34,
     "darknessLock": false,
     "globalLight": {
       "enabled": true,
@@ -54,7 +54,7 @@
       "shadows": 0,
       "darkness": {
         "min": 0,
-        "max": 0.8
+        "max": 0.85
       }
     },
     "cycle": true,
@@ -77,9 +77,9 @@
   "tokens": [],
   "lights": [
     {
-      "_id": "jcx1idaNIyCYHTVe",
-      "x": 1420,
-      "y": 1420,
+      "_id": "ZGeIaonLWBEDlLQW",
+      "x": 1560,
+      "y": 1560,
       "elevation": 0,
       "rotation": 0,
       "walls": true,
@@ -87,21 +87,21 @@
       "config": {
         "negative": false,
         "priority": 0,
-        "alpha": 0.42,
+        "alpha": 0.48,
         "angle": 360,
-        "bright": 1.5,
-        "color": "#ff9336",
+        "bright": 1.7,
+        "color": "#ff8e2b",
         "coloration": 1,
-        "dim": 3.5,
-        "attenuation": 0.5,
-        "luminosity": 0.45,
-        "saturation": 0,
-        "contrast": 0,
+        "dim": 4.0,
+        "attenuation": 0.55,
+        "luminosity": 0.5,
+        "saturation": 0.1,
+        "contrast": 0.05,
         "shadows": 0,
         "animation": {
           "type": "torch",
-          "speed": 3,
-          "intensity": 4,
+          "speed": 4,
+          "intensity": 5,
           "reverse": false
         },
         "darkness": {
@@ -113,9 +113,9 @@
       "flags": {}
     },
     {
-      "_id": "QCITgwvRgY4wx1n9",
-      "x": 2180,
-      "y": 1420,
+      "_id": "yCzJaE84df1FGV9t",
+      "x": 2040,
+      "y": 1560,
       "elevation": 0,
       "rotation": 0,
       "walls": true,
@@ -123,21 +123,21 @@
       "config": {
         "negative": false,
         "priority": 0,
-        "alpha": 0.42,
+        "alpha": 0.48,
         "angle": 360,
-        "bright": 1.5,
-        "color": "#ff9336",
+        "bright": 1.7,
+        "color": "#ff8e2b",
         "coloration": 1,
-        "dim": 3.5,
-        "attenuation": 0.5,
-        "luminosity": 0.45,
-        "saturation": 0,
-        "contrast": 0,
+        "dim": 4.0,
+        "attenuation": 0.55,
+        "luminosity": 0.5,
+        "saturation": 0.1,
+        "contrast": 0.05,
         "shadows": 0,
         "animation": {
           "type": "torch",
-          "speed": 3,
-          "intensity": 4,
+          "speed": 4,
+          "intensity": 5,
           "reverse": false
         },
         "darkness": {
@@ -149,9 +149,9 @@
       "flags": {}
     },
     {
-      "_id": "R6pUb9UlUIwKEhUS",
-      "x": 2180,
-      "y": 2180,
+      "_id": "eO8bGVAmxfP1zQK8",
+      "x": 2040,
+      "y": 2040,
       "elevation": 0,
       "rotation": 0,
       "walls": true,
@@ -159,21 +159,21 @@
       "config": {
         "negative": false,
         "priority": 0,
-        "alpha": 0.42,
+        "alpha": 0.48,
         "angle": 360,
-        "bright": 1.5,
-        "color": "#ff9336",
+        "bright": 1.7,
+        "color": "#ff8e2b",
         "coloration": 1,
-        "dim": 3.5,
-        "attenuation": 0.5,
-        "luminosity": 0.45,
-        "saturation": 0,
-        "contrast": 0,
+        "dim": 4.0,
+        "attenuation": 0.55,
+        "luminosity": 0.5,
+        "saturation": 0.1,
+        "contrast": 0.05,
         "shadows": 0,
         "animation": {
           "type": "torch",
-          "speed": 3,
-          "intensity": 4,
+          "speed": 4,
+          "intensity": 5,
           "reverse": false
         },
         "darkness": {
@@ -185,9 +185,9 @@
       "flags": {}
     },
     {
-      "_id": "Smp1Ag4Lwg6RqI5H",
-      "x": 1420,
-      "y": 2180,
+      "_id": "rGCWctcQ7tzTgnYz",
+      "x": 1560,
+      "y": 2040,
       "elevation": 0,
       "rotation": 0,
       "walls": true,
@@ -195,21 +195,21 @@
       "config": {
         "negative": false,
         "priority": 0,
-        "alpha": 0.42,
+        "alpha": 0.48,
         "angle": 360,
-        "bright": 1.5,
-        "color": "#ff9336",
+        "bright": 1.7,
+        "color": "#ff8e2b",
         "coloration": 1,
-        "dim": 3.5,
-        "attenuation": 0.5,
-        "luminosity": 0.45,
-        "saturation": 0,
-        "contrast": 0,
+        "dim": 4.0,
+        "attenuation": 0.55,
+        "luminosity": 0.5,
+        "saturation": 0.1,
+        "contrast": 0.05,
         "shadows": 0,
         "animation": {
           "type": "torch",
-          "speed": 3,
-          "intensity": 4,
+          "speed": 4,
+          "intensity": 5,
           "reverse": false
         },
         "darkness": {
@@ -221,7 +221,7 @@
       "flags": {}
     },
     {
-      "_id": "zIVpNjfGGZWYQ8f4",
+      "_id": "fCkQjvv23SFyXYre",
       "x": 1800,
       "y": 1800,
       "elevation": 0,
@@ -231,21 +231,165 @@
       "config": {
         "negative": false,
         "priority": 0,
-        "alpha": 0.42,
+        "alpha": 0.48,
         "angle": 360,
-        "bright": 1.5,
-        "color": "#ff9336",
+        "bright": 2.2,
+        "color": "#ff8e2b",
         "coloration": 1,
-        "dim": 3.5,
-        "attenuation": 0.5,
-        "luminosity": 0.45,
-        "saturation": 0,
-        "contrast": 0,
+        "dim": 5.2,
+        "attenuation": 0.55,
+        "luminosity": 0.5,
+        "saturation": 0.1,
+        "contrast": 0.05,
         "shadows": 0,
         "animation": {
           "type": "torch",
-          "speed": 3,
-          "intensity": 4,
+          "speed": 4,
+          "intensity": 5,
+          "reverse": false
+        },
+        "darkness": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "hidden": false,
+      "flags": {}
+    },
+    {
+      "_id": "3ARerYBJhpV3oVto",
+      "x": 1670,
+      "y": 820,
+      "elevation": 0,
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "negative": false,
+        "priority": 0,
+        "alpha": 0.48,
+        "angle": 360,
+        "bright": 1.5,
+        "color": "#ff8e2b",
+        "coloration": 1,
+        "dim": 3.8,
+        "attenuation": 0.55,
+        "luminosity": 0.5,
+        "saturation": 0.1,
+        "contrast": 0.05,
+        "shadows": 0,
+        "animation": {
+          "type": "torch",
+          "speed": 4,
+          "intensity": 5,
+          "reverse": false
+        },
+        "darkness": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "hidden": false,
+      "flags": {}
+    },
+    {
+      "_id": "mnbOfs8kYBs5UDmU",
+      "x": 1930,
+      "y": 2780,
+      "elevation": 0,
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "negative": false,
+        "priority": 0,
+        "alpha": 0.48,
+        "angle": 360,
+        "bright": 1.5,
+        "color": "#ff8e2b",
+        "coloration": 1,
+        "dim": 3.8,
+        "attenuation": 0.55,
+        "luminosity": 0.5,
+        "saturation": 0.1,
+        "contrast": 0.05,
+        "shadows": 0,
+        "animation": {
+          "type": "torch",
+          "speed": 4,
+          "intensity": 5,
+          "reverse": false
+        },
+        "darkness": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "hidden": false,
+      "flags": {}
+    },
+    {
+      "_id": "oRet7eFxNAD1n11h",
+      "x": 820,
+      "y": 1930,
+      "elevation": 0,
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "negative": false,
+        "priority": 0,
+        "alpha": 0.48,
+        "angle": 360,
+        "bright": 1.5,
+        "color": "#ff8e2b",
+        "coloration": 1,
+        "dim": 3.8,
+        "attenuation": 0.55,
+        "luminosity": 0.5,
+        "saturation": 0.1,
+        "contrast": 0.05,
+        "shadows": 0,
+        "animation": {
+          "type": "torch",
+          "speed": 4,
+          "intensity": 5,
+          "reverse": false
+        },
+        "darkness": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "hidden": false,
+      "flags": {}
+    },
+    {
+      "_id": "WEsZFMV5tq3gPsyT",
+      "x": 2780,
+      "y": 1670,
+      "elevation": 0,
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "negative": false,
+        "priority": 0,
+        "alpha": 0.48,
+        "angle": 360,
+        "bright": 1.5,
+        "color": "#ff8e2b",
+        "coloration": 1,
+        "dim": 3.8,
+        "attenuation": 0.55,
+        "luminosity": 0.5,
+        "saturation": 0.1,
+        "contrast": 0.05,
+        "shadows": 0,
+        "animation": {
+          "type": "torch",
+          "speed": 4,
+          "intensity": 5,
           "reverse": false
         },
         "darkness": {
@@ -2074,7 +2218,7 @@
         "offsetY": 0,
         "rotation": 0,
         "fit": "fill",
-        "tint": "#c8bca6",
+        "tint": "#c2b69f",
         "alphaThreshold": 0.75
       },
       "width": 400,
@@ -2086,7 +2230,7 @@
       "hidden": false,
       "locked": false,
       "elevation": 15,
-      "sort": 25,
+      "sort": 35,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -2097,7 +2241,15 @@
       },
       "flags": {
         "fa-nexus": {
-          "shadow": false
+          "shadow": true,
+          "shadowAlpha": 0.78,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 14,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -9.9,
+          "shadowOffsetY": 9.9,
+          "shadowOnly": false
         },
         "tagger": {
           "tags": [
@@ -2127,7 +2279,7 @@
         "offsetY": 0,
         "rotation": 0,
         "fit": "fill",
-        "tint": "#c8bca6",
+        "tint": "#c2b69f",
         "alphaThreshold": 0.75
       },
       "width": 100,
@@ -2139,7 +2291,7 @@
       "hidden": false,
       "locked": false,
       "elevation": 15,
-      "sort": 25,
+      "sort": 35,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -2150,7 +2302,15 @@
       },
       "flags": {
         "fa-nexus": {
-          "shadow": false
+          "shadow": true,
+          "shadowAlpha": 0.78,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 14,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -9.9,
+          "shadowOffsetY": 9.9,
+          "shadowOnly": false
         },
         "tagger": {
           "tags": [
@@ -2180,7 +2340,7 @@
         "offsetY": 0,
         "rotation": 0,
         "fit": "fill",
-        "tint": "#c8bca6",
+        "tint": "#c2b69f",
         "alphaThreshold": 0.75
       },
       "width": 100,
@@ -2192,7 +2352,7 @@
       "hidden": false,
       "locked": false,
       "elevation": 15,
-      "sort": 25,
+      "sort": 35,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -2203,7 +2363,15 @@
       },
       "flags": {
         "fa-nexus": {
-          "shadow": false
+          "shadow": true,
+          "shadowAlpha": 0.78,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 14,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -9.9,
+          "shadowOffsetY": 9.9,
+          "shadowOnly": false
         },
         "tagger": {
           "tags": [
@@ -2233,7 +2401,7 @@
         "offsetY": 0,
         "rotation": 0,
         "fit": "fill",
-        "tint": "#bda582",
+        "tint": "#b59a74",
         "alphaThreshold": 0.75
       },
       "width": 200,
@@ -2245,7 +2413,7 @@
       "hidden": false,
       "locked": false,
       "elevation": 10,
-      "sort": 20,
+      "sort": 30,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -2256,7 +2424,15 @@
       },
       "flags": {
         "fa-nexus": {
-          "shadow": false
+          "shadow": true,
+          "shadowAlpha": 0.75,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 12,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -8.49,
+          "shadowOffsetY": 8.49,
+          "shadowOnly": false
         },
         "tagger": {
           "tags": [
@@ -2286,7 +2462,7 @@
         "offsetY": 0,
         "rotation": 0,
         "fit": "fill",
-        "tint": "#bda582",
+        "tint": "#b59a74",
         "alphaThreshold": 0.75
       },
       "width": 200,
@@ -2298,7 +2474,7 @@
       "hidden": false,
       "locked": false,
       "elevation": 10,
-      "sort": 20,
+      "sort": 30,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -2309,7 +2485,15 @@
       },
       "flags": {
         "fa-nexus": {
-          "shadow": false
+          "shadow": true,
+          "shadowAlpha": 0.75,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 12,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -8.49,
+          "shadowOffsetY": 8.49,
+          "shadowOnly": false
         },
         "tagger": {
           "tags": [
@@ -2339,7 +2523,7 @@
         "offsetY": 0,
         "rotation": 0,
         "fit": "fill",
-        "tint": "#bda582",
+        "tint": "#b59a74",
         "alphaThreshold": 0.75
       },
       "width": 400,
@@ -2351,7 +2535,7 @@
       "hidden": false,
       "locked": false,
       "elevation": 10,
-      "sort": 20,
+      "sort": 30,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -2362,7 +2546,15 @@
       },
       "flags": {
         "fa-nexus": {
-          "shadow": false
+          "shadow": true,
+          "shadowAlpha": 0.75,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 12,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -8.49,
+          "shadowOffsetY": 8.49,
+          "shadowOnly": false
         },
         "tagger": {
           "tags": [
@@ -2392,7 +2584,7 @@
         "offsetY": 0,
         "rotation": 0,
         "fit": "fill",
-        "tint": "#bda582",
+        "tint": "#b59a74",
         "alphaThreshold": 0.75
       },
       "width": 400,
@@ -2404,7 +2596,7 @@
       "hidden": false,
       "locked": false,
       "elevation": 10,
-      "sort": 20,
+      "sort": 30,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -2415,7 +2607,15 @@
       },
       "flags": {
         "fa-nexus": {
-          "shadow": false
+          "shadow": true,
+          "shadowAlpha": 0.75,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 12,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -8.49,
+          "shadowOffsetY": 8.49,
+          "shadowOnly": false
         },
         "tagger": {
           "tags": [
@@ -2445,7 +2645,7 @@
         "offsetY": 0,
         "rotation": 0,
         "fit": "fill",
-        "tint": "#695d4c",
+        "tint": "#54493b",
         "alphaThreshold": 0.75
       },
       "width": 400,
@@ -2457,7 +2657,7 @@
       "hidden": false,
       "locked": false,
       "elevation": -5,
-      "sort": 5,
+      "sort": 15,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -2498,7 +2698,7 @@
         "offsetY": 0,
         "rotation": 0,
         "fit": "fill",
-        "tint": "#695d4c",
+        "tint": "#54493b",
         "alphaThreshold": 0.75
       },
       "width": 300,
@@ -2510,7 +2710,7 @@
       "hidden": false,
       "locked": false,
       "elevation": -5,
-      "sort": 5,
+      "sort": 15,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -2551,7 +2751,7 @@
         "offsetY": 0,
         "rotation": 0,
         "fit": "fill",
-        "tint": "#695d4c",
+        "tint": "#54493b",
         "alphaThreshold": 0.75
       },
       "width": 400,
@@ -2563,7 +2763,7 @@
       "hidden": false,
       "locked": false,
       "elevation": -5,
-      "sort": 5,
+      "sort": 15,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -2604,7 +2804,7 @@
         "offsetY": 0,
         "rotation": 0,
         "fit": "fill",
-        "tint": "#695d4c",
+        "tint": "#54493b",
         "alphaThreshold": 0.75
       },
       "width": 300,
@@ -2616,7 +2816,7 @@
       "hidden": false,
       "locked": false,
       "elevation": -5,
-      "sort": 5,
+      "sort": 15,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -2657,7 +2857,7 @@
         "offsetY": 0,
         "rotation": 0,
         "fit": "fill",
-        "tint": "#695d4c",
+        "tint": "#54493b",
         "alphaThreshold": 0.75
       },
       "width": 300,
@@ -2669,7 +2869,7 @@
       "hidden": false,
       "locked": false,
       "elevation": -5,
-      "sort": 5,
+      "sort": 15,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -2710,7 +2910,7 @@
         "offsetY": 0,
         "rotation": 0,
         "fit": "fill",
-        "tint": "#695d4c",
+        "tint": "#54493b",
         "alphaThreshold": 0.75
       },
       "width": 400,
@@ -2722,7 +2922,7 @@
       "hidden": false,
       "locked": false,
       "elevation": -5,
-      "sort": 5,
+      "sort": 15,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -2763,7 +2963,7 @@
         "offsetY": 0,
         "rotation": 0,
         "fit": "fill",
-        "tint": "#695d4c",
+        "tint": "#54493b",
         "alphaThreshold": 0.75
       },
       "width": 300,
@@ -2775,7 +2975,7 @@
       "hidden": false,
       "locked": false,
       "elevation": -5,
-      "sort": 5,
+      "sort": 15,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -2816,7 +3016,7 @@
         "offsetY": 0,
         "rotation": 0,
         "fit": "fill",
-        "tint": "#695d4c",
+        "tint": "#54493b",
         "alphaThreshold": 0.75
       },
       "width": 400,
@@ -2828,7 +3028,7 @@
       "hidden": false,
       "locked": false,
       "elevation": -5,
-      "sort": 5,
+      "sort": 15,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -2872,10 +3072,10 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 160,
-      "height": 70,
-      "x": 1525,
-      "y": 1570,
+      "width": 170,
+      "height": 75,
+      "x": 1520,
+      "y": 1568,
       "rotation": 315.0,
       "alpha": 1,
       "hidden": false,
@@ -2893,13 +3093,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 6,
+          "shadowAlpha": 0.8,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 9,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -4.24,
-          "shadowOffsetY": 4.24,
+          "shadowOffsetX": -6.36,
+          "shadowOffsetY": 6.36,
           "shadowOnly": false
         },
         "tagger": {
@@ -2930,10 +3130,10 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 160,
-      "height": 70,
-      "x": 1915,
-      "y": 1570,
+      "width": 170,
+      "height": 75,
+      "x": 1910,
+      "y": 1568,
       "rotation": 45.0,
       "alpha": 1,
       "hidden": false,
@@ -2951,13 +3151,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 6,
+          "shadowAlpha": 0.8,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 9,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -4.24,
-          "shadowOffsetY": 4.24,
+          "shadowOffsetX": -6.36,
+          "shadowOffsetY": 6.36,
           "shadowOnly": false
         },
         "tagger": {
@@ -2988,10 +3188,10 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 160,
-      "height": 70,
-      "x": 1915,
-      "y": 1960,
+      "width": 170,
+      "height": 75,
+      "x": 1910,
+      "y": 1958,
       "rotation": 135.0,
       "alpha": 1,
       "hidden": false,
@@ -3009,13 +3209,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 6,
+          "shadowAlpha": 0.8,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 9,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -4.24,
-          "shadowOffsetY": 4.24,
+          "shadowOffsetX": -6.36,
+          "shadowOffsetY": 6.36,
           "shadowOnly": false
         },
         "tagger": {
@@ -3046,10 +3246,10 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 160,
-      "height": 70,
-      "x": 1525,
-      "y": 1960,
+      "width": 170,
+      "height": 75,
+      "x": 1520,
+      "y": 1958,
       "rotation": 225.0,
       "alpha": 1,
       "hidden": false,
@@ -3067,13 +3267,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 6,
+          "shadowAlpha": 0.8,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 9,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -4.24,
-          "shadowOffsetY": 4.24,
+          "shadowOffsetX": -6.36,
+          "shadowOffsetY": 6.36,
           "shadowOnly": false
         },
         "tagger": {
@@ -3104,10 +3304,10 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 100,
-      "height": 140,
-      "x": 1750,
-      "y": 1480,
+      "width": 200,
+      "height": 90,
+      "x": 1700,
+      "y": 1510,
       "rotation": 0,
       "alpha": 1,
       "hidden": false,
@@ -3125,13 +3325,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 4,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 6,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -2.83,
-          "shadowOffsetY": 2.83,
+          "shadowOffsetX": -4.24,
+          "shadowOffsetY": 4.24,
           "shadowOnly": false
         },
         "tagger": {
@@ -3162,10 +3362,10 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 100,
-      "height": 140,
-      "x": 1750,
-      "y": 1980,
+      "width": 200,
+      "height": 90,
+      "x": 1700,
+      "y": 2000,
       "rotation": 180,
       "alpha": 1,
       "hidden": false,
@@ -3183,13 +3383,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 4,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 6,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -2.83,
-          "shadowOffsetY": 2.83,
+          "shadowOffsetX": -4.24,
+          "shadowOffsetY": 4.24,
           "shadowOnly": false
         },
         "tagger": {
@@ -3220,10 +3420,10 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 100,
-      "height": 140,
-      "x": 1500,
-      "y": 1730,
+      "width": 200,
+      "height": 90,
+      "x": 1455,
+      "y": 1755,
       "rotation": 270,
       "alpha": 1,
       "hidden": false,
@@ -3241,13 +3441,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 4,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 6,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -2.83,
-          "shadowOffsetY": 2.83,
+          "shadowOffsetX": -4.24,
+          "shadowOffsetY": 4.24,
           "shadowOnly": false
         },
         "tagger": {
@@ -3278,10 +3478,10 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 100,
-      "height": 140,
-      "x": 2000,
-      "y": 1730,
+      "width": 200,
+      "height": 90,
+      "x": 1945,
+      "y": 1755,
       "rotation": 90,
       "alpha": 1,
       "hidden": false,
@@ -3299,13 +3499,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 4,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 6,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -2.83,
-          "shadowOffsetY": 2.83,
+          "shadowOffsetX": -4.24,
+          "shadowOffsetY": 4.24,
           "shadowOnly": false
         },
         "tagger": {
@@ -3324,7 +3524,7 @@
     {
       "_id": "aojaRQZLf4mEXq96",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Decor/Wall_Hangings/Flags_and_Banners/Angled_Flags/Angled_Flag_Poles/Flag_Angled_Pole_Wood_Red_A1_2x1.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Structures/Building/Stairs_and_Ladders/Stairs_Wood/Stairs_Wood_Dark_B_1x2.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -3336,16 +3536,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 170,
-      "height": 95,
-      "x": 1735,
-      "y": 1732,
-      "rotation": 335,
+      "width": 200,
+      "height": 90,
+      "x": 1700,
+      "y": 720,
+      "rotation": 0,
       "alpha": 1,
       "hidden": false,
       "locked": false,
-      "elevation": 16,
-      "sort": 300,
+      "elevation": 10,
+      "sort": 180,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -3357,18 +3557,19 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 10,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 7,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -7.07,
-          "shadowOffsetY": 7.07,
+          "shadowOffsetX": -4.95,
+          "shadowOffsetY": 4.95,
           "shadowOnly": false
         },
         "tagger": {
           "tags": [
-            "banner"
+            "stairs",
+            "bridge-stairs"
           ]
         }
       },
@@ -3393,11 +3594,11 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 100,
-      "height": 140,
-      "x": 1750,
-      "y": 700,
-      "rotation": 0,
+      "width": 200,
+      "height": 90,
+      "x": 1700,
+      "y": 1190,
+      "rotation": 180,
       "alpha": 1,
       "hidden": false,
       "locked": false,
@@ -3414,13 +3615,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 4,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 7,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -2.83,
-          "shadowOffsetY": 2.83,
+          "shadowOffsetX": -4.95,
+          "shadowOffsetY": 4.95,
           "shadowOnly": false
         },
         "tagger": {
@@ -3451,11 +3652,11 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 100,
-      "height": 140,
-      "x": 1750,
-      "y": 1160,
-      "rotation": 180,
+      "width": 200,
+      "height": 90,
+      "x": 1700,
+      "y": 2320,
+      "rotation": 0,
       "alpha": 1,
       "hidden": false,
       "locked": false,
@@ -3472,13 +3673,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 4,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 7,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -2.83,
-          "shadowOffsetY": 2.83,
+          "shadowOffsetX": -4.95,
+          "shadowOffsetY": 4.95,
           "shadowOnly": false
         },
         "tagger": {
@@ -3509,11 +3710,11 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 100,
-      "height": 140,
-      "x": 1750,
-      "y": 2300,
-      "rotation": 0,
+      "width": 200,
+      "height": 90,
+      "x": 1700,
+      "y": 2790,
+      "rotation": 180,
       "alpha": 1,
       "hidden": false,
       "locked": false,
@@ -3530,13 +3731,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 4,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 7,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -2.83,
-          "shadowOffsetY": 2.83,
+          "shadowOffsetX": -4.95,
+          "shadowOffsetY": 4.95,
           "shadowOnly": false
         },
         "tagger": {
@@ -3567,11 +3768,11 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 100,
-      "height": 140,
-      "x": 1750,
-      "y": 2760,
-      "rotation": 180,
+      "width": 200,
+      "height": 90,
+      "x": 665,
+      "y": 1755,
+      "rotation": 270,
       "alpha": 1,
       "hidden": false,
       "locked": false,
@@ -3588,13 +3789,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 4,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 7,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -2.83,
-          "shadowOffsetY": 2.83,
+          "shadowOffsetX": -4.95,
+          "shadowOffsetY": 4.95,
           "shadowOnly": false
         },
         "tagger": {
@@ -3625,11 +3826,11 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 100,
-      "height": 140,
-      "x": 720,
-      "y": 1730,
-      "rotation": 270,
+      "width": 200,
+      "height": 90,
+      "x": 1135,
+      "y": 1755,
+      "rotation": 90,
       "alpha": 1,
       "hidden": false,
       "locked": false,
@@ -3646,13 +3847,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 4,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 7,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -2.83,
-          "shadowOffsetY": 2.83,
+          "shadowOffsetX": -4.95,
+          "shadowOffsetY": 4.95,
           "shadowOnly": false
         },
         "tagger": {
@@ -3683,11 +3884,11 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 100,
-      "height": 140,
-      "x": 1180,
-      "y": 1730,
-      "rotation": 90,
+      "width": 200,
+      "height": 90,
+      "x": 2265,
+      "y": 1755,
+      "rotation": 270,
       "alpha": 1,
       "hidden": false,
       "locked": false,
@@ -3704,13 +3905,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 4,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 7,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -2.83,
-          "shadowOffsetY": 2.83,
+          "shadowOffsetX": -4.95,
+          "shadowOffsetY": 4.95,
           "shadowOnly": false
         },
         "tagger": {
@@ -3741,11 +3942,11 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 100,
-      "height": 140,
-      "x": 2320,
-      "y": 1730,
-      "rotation": 270,
+      "width": 200,
+      "height": 90,
+      "x": 2735,
+      "y": 1755,
+      "rotation": 90,
       "alpha": 1,
       "hidden": false,
       "locked": false,
@@ -3762,13 +3963,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 4,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 7,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -2.83,
-          "shadowOffsetY": 2.83,
+          "shadowOffsetX": -4.95,
+          "shadowOffsetY": 4.95,
           "shadowOnly": false
         },
         "tagger": {
@@ -3787,7 +3988,7 @@
     {
       "_id": "sBnG6tPHEX43OhYn",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Structures/Building/Stairs_and_Ladders/Stairs_Wood/Stairs_Wood_Dark_B_1x2.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Decor/Wall_Hangings/Flags_and_Banners/Angled_Flags/Angled_Flag_Poles/Flag_Angled_Pole_Wood_Red_A1_2x1.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -3799,16 +4000,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 100,
-      "height": 140,
-      "x": 2780,
-      "y": 1730,
-      "rotation": 90,
+      "width": 195,
+      "height": 105,
+      "x": 1718,
+      "y": 1732,
+      "rotation": 332,
       "alpha": 1,
       "hidden": false,
       "locked": false,
-      "elevation": 10,
-      "sort": 180,
+      "elevation": 17,
+      "sort": 310,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -3820,19 +4021,18 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 4,
+          "shadowAlpha": 0.8,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 12,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -2.83,
-          "shadowOffsetY": 2.83,
+          "shadowOffsetX": -8.49,
+          "shadowOffsetY": 8.49,
           "shadowOnly": false
         },
         "tagger": {
           "tags": [
-            "stairs",
-            "bridge-stairs"
+            "banner"
           ]
         }
       },
@@ -3844,6 +4044,120 @@
     },
     {
       "_id": "Ew1a9ohmWRbiFOT1",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Weapons/Shields/Shield_Metal_01_A1_Bloody_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 70,
+      "height": 70,
+      "x": 1655,
+      "y": 1705,
+      "rotation": 35,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 16,
+      "sort": 250,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 5,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -3.54,
+          "shadowOffsetY": 3.54,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "A1UqEjfodzBelBzc",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Weapons/Shields/Shield_Metal_01_A2_Bloody_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 70,
+      "height": 70,
+      "x": 1875,
+      "y": 1845,
+      "rotation": 145,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 16,
+      "sort": 251,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 5,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -3.54,
+          "shadowOffsetY": 3.54,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "KUdRsJMrm638BHri",
       "texture": {
         "src": "fa-nexus-assets/!Core_Settlements/Combat/Barricades/Barricade_Spike_Dark_A1_2x2.webp",
         "scaleX": 1,
@@ -3857,10 +4171,10 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 210,
-      "height": 130,
-      "x": 2148,
-      "y": 1946,
+      "width": 220,
+      "height": 140,
+      "x": 2143,
+      "y": 1941,
       "rotation": 115,
       "alpha": 1,
       "hidden": false,
@@ -3878,13 +4192,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.72,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 10,
+          "shadowAlpha": 0.82,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 12,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -7.07,
-          "shadowOffsetY": 7.07,
+          "shadowOffsetX": -8.49,
+          "shadowOffsetY": 8.49,
           "shadowOnly": false
         },
         "tagger": {
@@ -3905,7 +4219,7 @@
       }
     },
     {
-      "_id": "KUdRsJMrm638BHri",
+      "_id": "WVuvdTgL71eT4Ac1",
       "texture": {
         "src": "fa-nexus-assets/!Core_Settlements/Combat/Barricades/Barricade_Spike_Dark_B1_2x2.webp",
         "scaleX": 1,
@@ -3919,10 +4233,10 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 210,
-      "height": 130,
-      "x": 1484,
-      "y": 2188,
+      "width": 220,
+      "height": 140,
+      "x": 1479,
+      "y": 2183,
       "rotation": 205,
       "alpha": 1,
       "hidden": false,
@@ -3940,13 +4254,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.72,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 10,
+          "shadowAlpha": 0.82,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 12,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -7.07,
-          "shadowOffsetY": 7.07,
+          "shadowOffsetX": -8.49,
+          "shadowOffsetY": 8.49,
           "shadowOnly": false
         },
         "tagger": {
@@ -3967,7 +4281,7 @@
       }
     },
     {
-      "_id": "WVuvdTgL71eT4Ac1",
+      "_id": "MW4pxkr3U4Pb696s",
       "texture": {
         "src": "fa-nexus-assets/!Core_Settlements/Combat/Barricades/Barricade_Spike_Dark_A1_2x2.webp",
         "scaleX": 1,
@@ -3981,10 +4295,10 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 210,
-      "height": 130,
-      "x": 1242,
-      "y": 1524,
+      "width": 220,
+      "height": 140,
+      "x": 1237,
+      "y": 1519,
       "rotation": 295,
       "alpha": 1,
       "hidden": false,
@@ -4002,13 +4316,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.72,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 10,
+          "shadowAlpha": 0.82,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 12,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -7.07,
-          "shadowOffsetY": 7.07,
+          "shadowOffsetX": -8.49,
+          "shadowOffsetY": 8.49,
           "shadowOnly": false
         },
         "tagger": {
@@ -4029,7 +4343,7 @@
       }
     },
     {
-      "_id": "MW4pxkr3U4Pb696s",
+      "_id": "QZbbhdZxIItjyJAx",
       "texture": {
         "src": "fa-nexus-assets/!Core_Settlements/Combat/Barricades/Barricade_Spike_Dark_B1_2x2.webp",
         "scaleX": 1,
@@ -4043,10 +4357,10 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 210,
-      "height": 130,
-      "x": 1906,
-      "y": 1282,
+      "width": 220,
+      "height": 140,
+      "x": 1901,
+      "y": 1277,
       "rotation": 25,
       "alpha": 1,
       "hidden": false,
@@ -4064,13 +4378,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.72,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 10,
+          "shadowAlpha": 0.82,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 12,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -7.07,
-          "shadowOffsetY": 7.07,
+          "shadowOffsetX": -8.49,
+          "shadowOffsetY": 8.49,
           "shadowOnly": false
         },
         "tagger": {
@@ -4091,9 +4405,9 @@
       }
     },
     {
-      "_id": "QZbbhdZxIItjyJAx",
+      "_id": "5W4Ysdurh2H5sDwk",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Siege_Weapons/Ballistas/Ballista_Base_Wood_Dark_Metal_Gray_A1_2x2.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -4105,11 +4419,11 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 85,
-      "height": 85,
-      "x": 998,
-      "y": 878,
-      "rotation": 90,
+      "width": 190,
+      "height": 190,
+      "x": 1185,
+      "y": 735,
+      "rotation": 135,
       "alpha": 1,
       "hidden": false,
       "locked": false,
@@ -4126,127 +4440,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
-          "shadowOnly": false
-        },
-        "tagger": {
-          "tags": [
-            "decor"
-          ]
-        }
-      },
-      "video": {
-        "loop": true,
-        "autoplay": true,
-        "volume": 0
-      }
-    },
-    {
-      "_id": "nAEVK3Tj4Kq9UHVa",
-      "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Combat/Siege_Weapons/Cannons/Cannon_Ammo/Cannonball_Pile_Metal_Rusty_A1_1x1.webp",
-        "scaleX": 1,
-        "scaleY": 1,
-        "anchorX": 0.5,
-        "anchorY": 0.5,
-        "offsetX": 0,
-        "offsetY": 0,
-        "rotation": 0,
-        "fit": "fill",
-        "tint": "#ffffff",
-        "alphaThreshold": 0.75
-      },
-      "width": 70,
-      "height": 70,
-      "x": 1075,
-      "y": 915,
-      "rotation": 0,
-      "alpha": 1,
-      "hidden": false,
-      "locked": false,
-      "elevation": 0,
-      "sort": 121,
-      "occlusion": {
-        "mode": 0,
-        "alpha": 0
-      },
-      "restrictions": {
-        "light": true,
-        "weather": false
-      },
-      "flags": {
-        "fa-nexus": {
-          "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
-          "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
-          "shadowOnly": false
-        },
-        "tagger": {
-          "tags": [
-            "decor"
-          ]
-        }
-      },
-      "video": {
-        "loop": true,
-        "autoplay": true,
-        "volume": 0
-      }
-    },
-    {
-      "_id": "5W4Ysdurh2H5sDwk",
-      "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
-        "scaleX": 1,
-        "scaleY": 1,
-        "anchorX": 0.5,
-        "anchorY": 0.5,
-        "offsetX": 0,
-        "offsetY": 0,
-        "rotation": 0,
-        "fit": "fill",
-        "tint": "#ffffff",
-        "alphaThreshold": 0.75
-      },
-      "width": 85,
-      "height": 85,
-      "x": 2518,
-      "y": 878,
-      "rotation": 12,
-      "alpha": 1,
-      "hidden": false,
-      "locked": false,
-      "elevation": 0,
-      "sort": 122,
-      "occlusion": {
-        "mode": 0,
-        "alpha": 0
-      },
-      "restrictions": {
-        "light": true,
-        "weather": false
-      },
-      "flags": {
-        "fa-nexus": {
-          "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
-          "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -4264,7 +4464,7 @@
     {
       "_id": "teaDhJVB53eAL00r",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Structures/Rubble/Rubble_Pieces/Brick/Rubble_Brick_Stone_Earthy_A1_1x1.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Siege_Weapons/Ballistas/Ballista_Base_Wood_Dark_Metal_Gray_B1_2x2.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -4276,16 +4476,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 75,
-      "height": 75,
-      "x": 2442,
-      "y": 902,
-      "rotation": 40,
+      "width": 190,
+      "height": 190,
+      "x": 2225,
+      "y": 2675,
+      "rotation": 315,
       "alpha": 1,
       "hidden": false,
       "locked": false,
       "elevation": 0,
-      "sort": 123,
+      "sort": 121,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -4297,13 +4497,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -4321,7 +4521,7 @@
     {
       "_id": "JBrRaHzYdoQIWTjB",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Vehicles/Carts_and_Wagons/Cart_Wood_Ashen_A1_2x3.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -4333,16 +4533,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 85,
-      "height": 85,
-      "x": 998,
-      "y": 2618,
-      "rotation": 25,
+      "width": 220,
+      "height": 220,
+      "x": 720,
+      "y": 1170,
+      "rotation": 75,
       "alpha": 1,
       "hidden": false,
       "locked": false,
       "elevation": 0,
-      "sort": 124,
+      "sort": 122,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -4354,13 +4554,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -4378,7 +4578,7 @@
     {
       "_id": "3mau3WsVxSXaXO6D",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Structures/Rubble/Rubble_Pieces/Brick/Rubble_Brick_Stone_Earthy_A1_1x1.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Vehicles/Carts_and_Wagons/Cart_Wood_Ashen_B1_2x3.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -4390,16 +4590,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 75,
-      "height": 75,
-      "x": 1082,
-      "y": 2582,
-      "rotation": 110,
+      "width": 220,
+      "height": 220,
+      "x": 2660,
+      "y": 2210,
+      "rotation": 255,
       "alpha": 1,
       "hidden": false,
       "locked": false,
       "elevation": 0,
-      "sort": 125,
+      "sort": 123,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -4411,13 +4611,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -4447,16 +4647,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 85,
-      "height": 85,
-      "x": 2518,
-      "y": 2618,
-      "rotation": 65,
+      "width": 82,
+      "height": 82,
+      "x": 999,
+      "y": 839,
+      "rotation": 18,
       "alpha": 1,
       "hidden": false,
       "locked": false,
       "elevation": 0,
-      "sort": 126,
+      "sort": 124,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -4468,13 +4668,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -4492,7 +4692,7 @@
     {
       "_id": "V46SCP7Wcz1u0z6Y",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Combat/Siege_Weapons/Cannons/Cannon_Ammo/Cannonball_Pile_Metal_Rusty_A1_1x1.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_C_TNT_1x1.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -4504,16 +4704,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 70,
-      "height": 70,
-      "x": 2445,
-      "y": 2585,
-      "rotation": 0,
+      "width": 72,
+      "height": 72,
+      "x": 1074,
+      "y": 814,
+      "rotation": 45,
       "alpha": 1,
       "hidden": false,
       "locked": false,
       "elevation": 0,
-      "sort": 127,
+      "sort": 125,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -4525,13 +4725,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -4549,7 +4749,7 @@
     {
       "_id": "uxRr8vBOTugHYGaI",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Wood_Debris_Burnt/Debris_Wood_Burnt_A4_2x2.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Siege_Weapons/Cannons/Cannon_Ammo/Cannonball_Pile_Metal_Rusty_A1_1x1.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -4561,16 +4761,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 150,
-      "height": 150,
-      "x": 1345,
-      "y": 1345,
-      "rotation": 35,
+      "width": 68,
+      "height": 68,
+      "x": 1146,
+      "y": 866,
+      "rotation": 0,
       "alpha": 1,
       "hidden": false,
       "locked": false,
       "elevation": 0,
-      "sort": 130,
+      "sort": 126,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -4582,13 +4782,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -4606,7 +4806,7 @@
     {
       "_id": "eNAjaE13aHqq1Wxk",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Wood_Debris_Burnt/Debris_Wood_Burnt_A5_2x2.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -4618,16 +4818,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 150,
-      "height": 150,
-      "x": 2105,
-      "y": 1345,
-      "rotation": 145,
+      "width": 82,
+      "height": 82,
+      "x": 2519,
+      "y": 839,
+      "rotation": 72,
       "alpha": 1,
       "hidden": false,
       "locked": false,
       "elevation": 0,
-      "sort": 131,
+      "sort": 127,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -4639,13 +4839,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -4663,7 +4863,7 @@
     {
       "_id": "fP4vN2Olls0d8YIy",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Wood_Debris_Burnt/Debris_Wood_Burnt_A4_2x2.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_A_1x1.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -4675,16 +4875,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 150,
-      "height": 150,
-      "x": 2105,
-      "y": 2105,
-      "rotation": 215,
+      "width": 74,
+      "height": 74,
+      "x": 2443,
+      "y": 813,
+      "rotation": 12,
       "alpha": 1,
       "hidden": false,
       "locked": false,
       "elevation": 0,
-      "sort": 132,
+      "sort": 128,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -4696,13 +4896,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -4720,7 +4920,7 @@
     {
       "_id": "Tl4uqtI1ffzFoTzR",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Wood_Debris_Burnt/Debris_Wood_Burnt_A5_2x2.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Structures/Rubble/Rubble_Pieces/Brick/Rubble_Brick_Stone_Earthy_A1_1x1.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -4732,16 +4932,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 150,
-      "height": 150,
-      "x": 1345,
-      "y": 2105,
-      "rotation": 305,
+      "width": 82,
+      "height": 82,
+      "x": 2389,
+      "y": 889,
+      "rotation": 40,
       "alpha": 1,
       "hidden": false,
       "locked": false,
       "elevation": 0,
-      "sort": 133,
+      "sort": 129,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -4753,13 +4953,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -4777,7 +4977,7 @@
     {
       "_id": "Xr7aLCBGOIDHDbIa",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Wood_Debris_Burnt/Debris_Wood_Burnt_A8_1x1.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -4789,16 +4989,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 90,
-      "height": 90,
-      "x": 1575,
-      "y": 1255,
-      "rotation": 0,
+      "width": 82,
+      "height": 82,
+      "x": 999,
+      "y": 2659,
+      "rotation": 28,
       "alpha": 1,
       "hidden": false,
       "locked": false,
       "elevation": 0,
-      "sort": 134,
+      "sort": 130,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -4810,13 +5010,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -4834,7 +5034,7 @@
     {
       "_id": "hNl1vC6WmTSolMNd",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Wood_Debris_Burnt/Debris_Wood_Burnt_A8_1x1.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_A_1x1.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -4846,16 +5046,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 90,
-      "height": 90,
-      "x": 1935,
-      "y": 2255,
-      "rotation": 90,
+      "width": 74,
+      "height": 74,
+      "x": 1083,
+      "y": 2693,
+      "rotation": 95,
       "alpha": 1,
       "hidden": false,
       "locked": false,
       "elevation": 0,
-      "sort": 135,
+      "sort": 131,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -4867,13 +5067,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -4891,7 +5091,7 @@
     {
       "_id": "KZq0CxCpDLOCgUFU",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Structures/Rubble/Rubble_Pieces/Brick/Rubble_Brick_Stone_Earthy_A1_1x1.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -4903,16 +5103,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 80,
-      "height": 80,
-      "x": 1760,
-      "y": 960,
-      "rotation": 0,
+      "width": 82,
+      "height": 82,
+      "x": 1139,
+      "y": 2619,
+      "rotation": 115,
       "alpha": 1,
       "hidden": false,
       "locked": false,
-      "elevation": 10,
-      "sort": 290,
+      "elevation": 0,
+      "sort": 132,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -4924,13 +5124,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -4960,16 +5160,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 80,
-      "height": 80,
-      "x": 1760,
-      "y": 2560,
-      "rotation": 0,
+      "width": 82,
+      "height": 82,
+      "x": 2519,
+      "y": 2659,
+      "rotation": 64,
       "alpha": 1,
       "hidden": false,
       "locked": false,
-      "elevation": 10,
-      "sort": 291,
+      "elevation": 0,
+      "sort": 133,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -4981,13 +5181,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -5005,7 +5205,7 @@
     {
       "_id": "hbhBFkyV3ycGubcR",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Barrels/Barrel_Wood_Dark_C_TNT_1x1.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -5017,16 +5217,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 80,
-      "height": 80,
-      "x": 960,
-      "y": 1760,
-      "rotation": 90,
+      "width": 72,
+      "height": 72,
+      "x": 2434,
+      "y": 2694,
+      "rotation": 10,
       "alpha": 1,
       "hidden": false,
       "locked": false,
-      "elevation": 10,
-      "sort": 292,
+      "elevation": 0,
+      "sort": 134,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -5038,13 +5238,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -5062,7 +5262,7 @@
     {
       "_id": "QhPRUSJHt90eVR1p",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Siege_Weapons/Cannons/Cannon_Ammo/Cannonball_Pile_Metal_Rusty_A1_1x1.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -5074,16 +5274,16 @@
         "tint": "#ffffff",
         "alphaThreshold": 0.75
       },
-      "width": 80,
-      "height": 80,
-      "x": 2560,
-      "y": 1760,
-      "rotation": 90,
+      "width": 68,
+      "height": 68,
+      "x": 2386,
+      "y": 2616,
+      "rotation": 0,
       "alpha": 1,
       "hidden": false,
       "locked": false,
-      "elevation": 10,
-      "sort": 293,
+      "elevation": 0,
+      "sort": 135,
       "occlusion": {
         "mode": 0,
         "alpha": 0
@@ -5095,13 +5295,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -5119,7 +5319,463 @@
     {
       "_id": "Fm1GH3h3kPvD8myI",
       "texture": {
-        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+        "src": "fa-nexus-assets/Woodlands/!Wilderness/Decor/Puddles/Puddle_Water_Muddy_A1_2x2.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 175,
+      "height": 175,
+      "x": 1072,
+      "y": 1272,
+      "rotation": 25,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": -4,
+      "sort": 40,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.55,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 4,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -2.83,
+          "shadowOffsetY": 2.83,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "jcx1idaNIyCYHTVe",
+      "texture": {
+        "src": "fa-nexus-assets/Woodlands/!Wilderness/Decor/Puddles/Puddle_Water_Muddy_A12_2x2.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 175,
+      "height": 175,
+      "x": 2352,
+      "y": 1272,
+      "rotation": 110,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": -4,
+      "sort": 41,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.55,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 4,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -2.83,
+          "shadowOffsetY": 2.83,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "QCITgwvRgY4wx1n9",
+      "texture": {
+        "src": "fa-nexus-assets/Woodlands/!Wilderness/Decor/Puddles/Puddle_Water_Muddy_A1_2x2.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 175,
+      "height": 175,
+      "x": 2352,
+      "y": 2152,
+      "rotation": 205,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": -4,
+      "sort": 42,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.55,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 4,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -2.83,
+          "shadowOffsetY": 2.83,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "R6pUb9UlUIwKEhUS",
+      "texture": {
+        "src": "fa-nexus-assets/Woodlands/!Wilderness/Decor/Puddles/Puddle_Water_Muddy_A12_2x2.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 175,
+      "height": 175,
+      "x": 1072,
+      "y": 2152,
+      "rotation": 295,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": -4,
+      "sort": 43,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.55,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 4,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -2.83,
+          "shadowOffsetY": 2.83,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "Smp1Ag4Lwg6RqI5H",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Structures/Rubble/Rubble_Piles/Stone/Rubble_Pile_Stone_Earthy_A10_2x2.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 145,
+      "height": 145,
+      "x": 1388,
+      "y": 1028,
+      "rotation": 15,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": -3,
+      "sort": 45,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.55,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 4,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -2.83,
+          "shadowOffsetY": 2.83,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "zIVpNjfGGZWYQ8f4",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Structures/Rubble/Rubble_Piles/Stone/Rubble_Pile_Stone_Earthy_A11_2x2.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 145,
+      "height": 145,
+      "x": 2068,
+      "y": 1028,
+      "rotation": 145,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": -3,
+      "sort": 46,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.55,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 4,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -2.83,
+          "shadowOffsetY": 2.83,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "6ERXpmkw9kFEjaHu",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Structures/Rubble/Rubble_Piles/Stone/Rubble_Pile_Stone_Earthy_A10_2x2.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 145,
+      "height": 145,
+      "x": 2068,
+      "y": 2428,
+      "rotation": 210,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": -3,
+      "sort": 47,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.55,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 4,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -2.83,
+          "shadowOffsetY": 2.83,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "k5tz8oKdEyLnUpXy",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Structures/Rubble/Rubble_Piles/Stone/Rubble_Pile_Stone_Earthy_A11_2x2.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 145,
+      "height": 145,
+      "x": 1388,
+      "y": 2428,
+      "rotation": 320,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": -3,
+      "sort": 48,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.55,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 4,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -2.83,
+          "shadowOffsetY": 2.83,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "qsUvHbB7Nwu8xHfz",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Weapons/Special/Stake_Wood_Dark_A_1x1.webp",
         "scaleX": 1,
         "scaleY": 1,
         "anchorX": 0.5,
@@ -5133,8 +5789,1604 @@
       },
       "width": 80,
       "height": 80,
-      "x": 1760,
-      "y": 1860,
+      "x": 1300,
+      "y": 930,
+      "rotation": 15,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 140,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "0kJA3knbzZWZ1MjP",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Weapons/Special/Stake_Wood_Dark_B_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 80,
+      "height": 80,
+      "x": 1390,
+      "y": 920,
+      "rotation": 350,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 141,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "KwWDjWwDBR9kvh8g",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Weapons/Special/Stake_Wood_Dark_A_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 80,
+      "height": 80,
+      "x": 2130,
+      "y": 920,
+      "rotation": 12,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 142,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "jytA3uyyqJC4Z4G6",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Weapons/Special/Stake_Wood_Dark_B_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 80,
+      "height": 80,
+      "x": 2220,
+      "y": 930,
+      "rotation": 342,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 143,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "hyPLTiHNmxIhyQkL",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Weapons/Special/Stake_Wood_Dark_A_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 80,
+      "height": 80,
+      "x": 1300,
+      "y": 2590,
+      "rotation": 175,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 144,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "ERqzqg7opy5GRXaV",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Weapons/Special/Stake_Wood_Dark_B_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 80,
+      "height": 80,
+      "x": 1390,
+      "y": 2600,
+      "rotation": 190,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 145,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "tty9kqYZgdQcoWnE",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Weapons/Special/Stake_Wood_Dark_A_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 80,
+      "height": 80,
+      "x": 2130,
+      "y": 2600,
+      "rotation": 168,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 146,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "byJOpuNp3oSlIegf",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Weapons/Special/Stake_Wood_Dark_B_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 80,
+      "height": 80,
+      "x": 2220,
+      "y": 2590,
+      "rotation": 195,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 147,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "FYwz6mA1TCFRDLFh",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Wood_Debris_Burnt/Debris_Wood_Burnt_A4_2x2.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 155,
+      "height": 155,
+      "x": 1342,
+      "y": 1342,
+      "rotation": 35,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 150,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "BnceppUtl8TrKeIi",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Wood_Debris_Burnt/Debris_Wood_Burnt_A5_2x2.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 155,
+      "height": 155,
+      "x": 2102,
+      "y": 1342,
+      "rotation": 145,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 151,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "amGldlj3UXIz7ZvB",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Wood_Debris_Burnt/Debris_Wood_Burnt_A4_2x2.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 155,
+      "height": 155,
+      "x": 2102,
+      "y": 2102,
+      "rotation": 215,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 152,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "FFgyhP97Qm5ysRDC",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Wood_Debris_Burnt/Debris_Wood_Burnt_A5_2x2.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 155,
+      "height": 155,
+      "x": 1342,
+      "y": 2102,
+      "rotation": 305,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 153,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "4bQ9Pl6GCDcdIsDg",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Weapons/Shields/Shield_Metal_01_A1_Bloody_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 70,
+      "height": 70,
+      "x": 1495,
+      "y": 2045,
+      "rotation": 45,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 154,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "QgixisMeSL60tFjm",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Combat/Weapons/Shields/Shield_Metal_01_A2_Bloody_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 70,
+      "height": 70,
+      "x": 2045,
+      "y": 1505,
+      "rotation": 225,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 155,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "1TJnNPtut59kXbJk",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Wood_Debris_Burnt/Debris_Wood_Burnt_A8_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 95,
+      "height": 95,
+      "x": 1572,
+      "y": 1252,
+      "rotation": 0,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 156,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "FHoyto5txMIdwv2I",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Wood_Debris_Burnt/Debris_Wood_Burnt_A8_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 95,
+      "height": 95,
+      "x": 1932,
+      "y": 2252,
+      "rotation": 90,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 157,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "FtifWnmWdJjpd0o0",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Braziers/Lit/Brazier_Orange_A_Lit_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 82,
+      "height": 82,
+      "x": 1519,
+      "y": 1519,
+      "rotation": 0,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 15,
+      "sort": 270,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "eutSMsGQOBhNj9i5",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Braziers/Lit/Brazier_Orange_B_Lit_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 82,
+      "height": 82,
+      "x": 1999,
+      "y": 1519,
+      "rotation": 90,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 15,
+      "sort": 271,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "d1ogaSMDmnggwMEY",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Braziers/Lit/Brazier_Orange_A_Lit_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 82,
+      "height": 82,
+      "x": 1999,
+      "y": 1999,
+      "rotation": 180,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 15,
+      "sort": 272,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "N0EZZgnxonCFkQ9u",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Braziers/Lit/Brazier_Orange_B_Lit_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 82,
+      "height": 82,
+      "x": 1519,
+      "y": 1999,
+      "rotation": 270,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 15,
+      "sort": 273,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "qGitQSbR466br7wz",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Braziers/Lit/Brazier_Orange_A_Lit_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 82,
+      "height": 82,
+      "x": 1629,
+      "y": 779,
+      "rotation": 45,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 274,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "BKywQH0dBQsgm9tz",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Braziers/Lit/Brazier_Orange_B_Lit_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 82,
+      "height": 82,
+      "x": 1889,
+      "y": 2739,
+      "rotation": 135,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 275,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "ugNlgHr5s9oJ7cM2",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Braziers/Lit/Brazier_Orange_A_Lit_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 82,
+      "height": 82,
+      "x": 779,
+      "y": 1889,
+      "rotation": 225,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 276,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "AB9inqON0xRbXYm9",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Lightsources/Braziers/Lit/Brazier_Orange_B_Lit_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 82,
+      "height": 82,
+      "x": 2739,
+      "y": 1629,
+      "rotation": 315,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 0,
+      "sort": 277,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "CppaZF06oU8ZdTlw",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 85,
+      "height": 85,
+      "x": 1758,
+      "y": 958,
+      "rotation": 0,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 10,
+      "sort": 290,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "xKysCdyL9XGtD2F8",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 85,
+      "height": 85,
+      "x": 1758,
+      "y": 2558,
+      "rotation": 0,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 10,
+      "sort": 291,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "kqqa0LdZK0dqlDPS",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 85,
+      "height": 85,
+      "x": 958,
+      "y": 1758,
+      "rotation": 90,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 10,
+      "sort": 292,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "MXIPVPYLVD0IK6X0",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 85,
+      "height": 85,
+      "x": 2558,
+      "y": 1758,
+      "rotation": 90,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "elevation": 10,
+      "sort": 293,
+      "occlusion": {
+        "mode": 0,
+        "alpha": 0
+      },
+      "restrictions": {
+        "light": true,
+        "weather": false
+      },
+      "flags": {
+        "fa-nexus": {
+          "shadow": true,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
+          "shadowOffsetAngle": 135,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
+          "shadowOnly": false
+        },
+        "tagger": {
+          "tags": [
+            "decor"
+          ]
+        }
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      }
+    },
+    {
+      "_id": "cJQWqewNnUNPz1U6",
+      "texture": {
+        "src": "fa-nexus-assets/!Core_Settlements/Decor/Storage/Boxes_and_Crates/Crates/Crate_Wood_Dark_A_1x1.webp",
+        "scaleX": 1,
+        "scaleY": 1,
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "fit": "fill",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "width": 85,
+      "height": 85,
+      "x": 1758,
+      "y": 1858,
       "rotation": 45,
       "alpha": 1,
       "hidden": false,
@@ -5152,13 +7404,13 @@
       "flags": {
         "fa-nexus": {
           "shadow": true,
-          "shadowAlpha": 0.65,
-          "shadowDilation": 1.4,
-          "shadowBlur": 1.8,
-          "shadowOffsetDistance": 5,
+          "shadowAlpha": 0.72,
+          "shadowDilation": 1.5,
+          "shadowBlur": 2.0,
+          "shadowOffsetDistance": 8,
           "shadowOffsetAngle": 135,
-          "shadowOffsetX": -3.54,
-          "shadowOffsetY": 3.54,
+          "shadowOffsetX": -5.66,
+          "shadowOffsetY": 5.66,
           "shadowOnly": false
         },
         "tagger": {
@@ -5368,7 +7620,7 @@
       "flags": {}
     },
     {
-      "_id": "A1UqEjfodzBelBzc",
+      "_id": "vqlC5Q82SLVddYy0",
       "c": [
         2298,
         1916,
@@ -5396,7 +7648,7 @@
       }
     },
     {
-      "_id": "vqlC5Q82SLVddYy0",
+      "_id": "n31DEPhHq9nyVgOf",
       "c": [
         1684,
         2298,
@@ -5424,7 +7676,7 @@
       }
     },
     {
-      "_id": "n31DEPhHq9nyVgOf",
+      "_id": "9UdkA2KtSjI7MRbh",
       "c": [
         1302,
         1684,
@@ -5452,7 +7704,7 @@
       }
     },
     {
-      "_id": "9UdkA2KtSjI7MRbh",
+      "_id": "nAEVK3Tj4Kq9UHVa",
       "c": [
         1916,
         1302,
@@ -5774,7 +8026,8 @@
       ]
     },
     "arena-vojna": {
-      "shieldStep": 0
+      "shieldStep": 0,
+      "autoRotateOnZone": true
     }
   }
 }

@@ -7,13 +7,13 @@ const cards = {
   },
   "mines": {
     "title": "Мины",
-    "sub": "По полю боя · срабатывают в конце хода на земле",
+    "sub": "Скрыты у мостов · срабатывают в конце хода на земле",
     "verdict": "Ловкость СЛ 13 · 2к6 огнём",
     "tone": "fumble"
   },
   "shell": {
     "title": "Обстрел",
-    "sub": "Южная полоса · удар в начале следующего раунда",
+    "sub": "Край зоны · удар в начале следующего раунда",
     "verdict": "Ловкость СЛ 13 · 3к6 дробящего",
     "tone": "fumble"
   },
@@ -31,6 +31,17 @@ const cards = {
   }
 };
 
+export function computeShellBounds(edge, arenaCells = 24) {
+  const safeSize = arenaCells - 2 * edge;
+  if (safeSize <= 0) return null;
+  const y2 = arenaCells - edge;
+  const y1 = Math.max(edge, y2 - 2);
+  const center = arenaCells / 2;
+  const x1 = Math.max(edge, center - 5);
+  const x2 = Math.min(arenaCells - edge, center + 5);
+  return [x1, y1, x2, y2];
+}
+
 export async function runEncounter(op) {
   if (!game.user.isGM) return;
   const scene = canvas.scene;
@@ -41,8 +52,8 @@ export async function runEncounter(op) {
   const markerKey = "arenaVojnaEventMarker";
   const insetByRound = [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   const banner = [12, 12];
-  const mineCells = [[10, 3], [20, 9], [14, 20], [3, 14], [12, 8]];
-  const south = [8, 19, 16, 21];
+  const mineCells = [[12, 8], [8, 12], [15, 11], [11, 15], [14, 8]];
+  const fallbackSouth = [8, 19, 16, 21];
   const lines = [
     { id: "north", name: "Северный строй", bounds: [2,8,12,10], push: "на восток", color: "#dc8261" },
     { id: "south", name: "Южный строй", bounds: [12,14,22,16], push: "на запад", color: "#81acd8" }
@@ -120,7 +131,7 @@ export async function runEncounter(op) {
         if (state.mines !== null) return warn("Мины уже запускались в этом матче.");
         state.mines = mineCells.filter(([x,y]) => onField(x,y));
         if (!state.mines.length) return warn("Все клетки минного поля уже за границей зоны.");
-        message = `<b>Мины.</b> По территории поля боя помечены клетки: ${state.mines.length}. Если боец закончит ход на одной из них на высоте 0, клетка сработает один раз. Спасбросок Ловкости СЛ 13, 2к6 урона огнём, при успехе половина.`;
+        message = `<b>Мины.</b> В кольце у мостов скрытно заложены мины (видны только ведущему): ${state.mines.length}. Если боец закончит ход на одной из них на высоте 0 или его туда столкнёт, клетка сработает один раз. Спасбросок Ловкости СЛ 13, 2к6 урона огнём, при успехе половина.`;
         break;
       case "detonate": {
         const token = selected();
@@ -133,18 +144,23 @@ export async function runEncounter(op) {
         message = `<b>Мина сработала.</b> ${tokenName(token)}: Ловкость СЛ 13, 2к6 урона огнём, при успехе половина.`;
         break;
       }
-      case "shell":
+      case "shell": {
         if (state.shell !== null) return warn("Обстрел уже запускался в этом матче.");
-        if (!clip(south)) return warn("Южная полоса уже за границей зоны.");
-        state.shell = { spent: false };
-        message = `<b>Обстрел.</b> Южная полоса подсвечена. В начале следующего раунда нажми «Разрешить обстрел». Бойцы на любой высоте: Ловкость СЛ 13, 3к6 дробящего урона, при успехе половина.`;
+        const bounds = computeShellBounds(edge, 24);
+        if (!bounds) return warn("Безопасная зона уже закрылась.");
+        state.shell = { spent: false, bounds };
+        message = `<b>Обстрел.</b> Полоса у южного края зоны подсвечена. В начале следующего раунда нажми «Разрешить обстрел». Бойцы на любой высоте: Ловкость СЛ 13, 3к6 дробящего урона, при успехе половина.`;
         break;
+      }
       case "resolve": {
         if (!state.shell || state.shell.spent) return warn("Ожидающего обстрела нет.");
-        const hit = canvas.tokens.placeables.filter(token => {
-          const [x,y] = cell(token);
-          return token.actor && !token.document.hidden && onField(x,y) && inside(south,x,y);
-        });
+        const box = clip(state.shell.bounds ?? fallbackSouth);
+        const hit = box
+          ? canvas.tokens.placeables.filter(token => {
+              const [x,y] = cell(token);
+              return token.actor && !token.document.hidden && onField(x,y) && inside(box,x,y);
+            })
+          : [];
         state.shell.spent = true;
         const names = hit.map(tokenName).join(", ");
         message = names
@@ -233,7 +249,7 @@ export async function runEncounter(op) {
       const docs = [];
       if (value.banner === "active" && onField(...banner)) docs.push({ ...drawing("banner",...banner,1,1,"#c4a260","⚑"), elevation: 15 });
       for (const [x,y] of value.mines ?? []) {
-        if (onField(x,y)) docs.push(drawing(`mine:${x}:${y}`,x,y,1,1,"#fab048","✦"));
+        if (onField(x,y)) docs.push({ ...drawing(`mine:${x}:${y}`,x,y,1,1,"#fab048","✦"), hidden: true });
       }
       const addStrip = (key,bounds,color,label) => {
         const box = clip(bounds);
@@ -241,7 +257,7 @@ export async function runEncounter(op) {
         const [x1,y1,x2,y2] = box;
         docs.push(drawing(key,x1,y1,x2-x1,y2-y1,color,label));
       };
-      if (value.shell && !value.shell.spent) addStrip("shell",south,"#fb6556","ОБСТРЕЛ");
+      if (value.shell && !value.shell.spent) addStrip("shell", value.shell.bounds ?? fallbackSouth, "#fb6556", "ОБСТРЕЛ");
       if (value.battle && !value.battle.spent) {
         for (const line of lines) addStrip("battle:"+line.id,line.bounds,line.color,line.name.toUpperCase());
       }

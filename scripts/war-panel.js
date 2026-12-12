@@ -86,6 +86,23 @@ function getPanelClass() {
         "background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.14);";
       root.appendChild(status);
 
+      const autoWrap = document.createElement("label");
+      autoWrap.style.cssText =
+        "display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;user-select:none;";
+      const autoBox = document.createElement("input");
+      autoBox.type = "checkbox";
+      const scene = canvas?.scene;
+      autoBox.checked = scene ? scene.getFlag(MODULE_ID, "autoRotateOnZone") !== false : true;
+      autoBox.addEventListener("change", async () => {
+        if (canvas?.scene?.getFlag("world", "arenaVojna")) {
+          await canvas.scene.setFlag(MODULE_ID, "autoRotateOnZone", autoBox.checked);
+        }
+      });
+      const autoLabel = document.createElement("span");
+      autoLabel.textContent = "Автоповорот щитов (+45°) при сужении зоны";
+      autoWrap.append(autoBox, autoLabel);
+      root.appendChild(autoWrap);
+
       for (const section of PANEL_SECTIONS) {
         const block = document.createElement("div");
         block.style.cssText = "display:flex;flex-direction:column;gap:5px;";

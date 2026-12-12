@@ -176,6 +176,25 @@ export async function rotateShields(steps = 1) {
     ? ` Сдвинуты с пути щитов: ${tokenMoves.map((t) => t.name).join(", ")}.`
     : "";
 
+  // Warn GM if any pushed token landed on an active hidden mine at elevation 0.
+  const activeMines = scene.getFlag("world", "arenaVojnaEvents")?.mines ?? [];
+  const mineHits = [];
+  if (activeMines.length && tokenMoves.length) {
+    for (const moved of tokenMoves) {
+      const tok = canvas.tokens.get(moved._id);
+      const elev = Number(tok?.document?.elevation ?? 0);
+      if (elev !== 0) continue;
+      const cx = Math.floor((moved.x + (tok?.document?.width ?? 1) * gridSize / 2 - sceneX) / gridSize);
+      const cy = Math.floor((moved.y + (tok?.document?.height ?? 1) * gridSize / 2 - sceneY) / gridSize);
+      if (activeMines.some(([mx, my]) => mx === cx && my === cy)) {
+        mineHits.push(`${moved.name} ([${cx}, ${cy}])`);
+      }
+    }
+  }
+  const mineAlert = mineHits.length
+    ? `<br><b>⚠ Наезд на скрытую мину:</b> ${mineHits.join(", ")} — проверь подрыв!`
+    : "";
+
   if (typeof globalThis.ActionSplash?.show === "function") {
     try {
       await globalThis.ActionSplash.show({
@@ -193,7 +212,7 @@ export async function rotateShields(steps = 1) {
 
   await ChatMessage.create({
     speaker: { alias: "Бехолдер" },
-    content: `<p><b>Шестерни провернулись (${deg}°).</b> Все четыре осадных щита сдвинулись по кольцу на 45°.${pushedText}</p>`
+    content: `<p><b>Шестерни провернулись (${deg}°).</b> Все четыре осадных щита сдвинулись по кольцу на 45°.${pushedText}${mineAlert}</p>`
   });
   ui.notifications.info(`Щиты повернуты на +45° (фаза ${deg}°).`);
 }
