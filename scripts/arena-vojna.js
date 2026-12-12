@@ -1,6 +1,8 @@
 import { installMedia } from "./war-media.js";
 import { buildBackdrop, checkAssets, downloadAssets, prepareScene } from "./war-map.js";
 import { runEncounter } from "./war-encounters.js";
+import { rotateShields } from "./war-shields.js";
+import { openControlPanel, refreshControlPanel } from "./war-panel.js";
 
 const ID = "arena-vojna";
 const NAME = "Война";
@@ -191,11 +193,45 @@ async function chooseMedia() {
   }
 }
 
+async function runPanelAction(action) {
+  if (!requireManager()) return;
+  try {
+    if (action === "rotate-shields") return await rotateShields(1);
+    if (action === "zone" || action === "height" || action === "music" || action === "loot") {
+      const macro = find("macro", action, game.macros);
+      if (!macro) return ui.notifications.warn(`Макрос «${action}» не найден. Запусти ArenaVojna.install().`);
+      return await macro.execute();
+    }
+    return await runEncounter(action);
+  } finally {
+    refreshControlPanel();
+  }
+}
+
+function openPanel() {
+  return openControlPanel(runPanelAction);
+}
+
 Hooks.once("init", () => {
   game.settings.register(ID, "installed", { scope: "world", config: false, type: String, default: "" });
 });
+Hooks.on("getSceneControlButtons", (controls) => {
+  if (!game.user?.isGM || !controls?.tokens?.tools) return;
+  controls.tokens.tools["arena-vojna-panel"] = {
+    name: "arena-vojna-panel",
+    title: "Война — Пульт мастера",
+    icon: "fa-solid fa-sliders",
+    order: Object.keys(controls.tokens.tools).length,
+    button: true,
+    visible: game.user.isGM,
+    onChange: () => openPanel()
+  };
+});
+Hooks.on("updateScene", (scene) => {
+  if (scene.id === canvas.scene?.id) refreshControlPanel();
+});
 Hooks.once("ready", async () => {
-  globalThis.ArenaVojna = { install, play, chooseMedia, runEncounter, fetchAssets, buildScene, restoreBackdrop };
+  globalThis.ArenaVojna = { install, play, chooseMedia, runEncounter, fetchAssets, buildScene, restoreBackdrop, rotateShields, openPanel, runPanelAction };
   if (!canManage() || game.system.id !== "dnd5e") return;
   const version = game.modules.get(ID).version;
   if (game.settings.get(ID, "installed") === version) return;

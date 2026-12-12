@@ -191,6 +191,16 @@ export async function prepareScene(picker, data) {
     fillTexture(floor, await files.bitmap(tile.texture.src), 4 * grid,
       tile.x - x, tile.y - y, tile.width, tile.height, tile.texture.tint);
   }
+  // Subtle circular gear track marking where the 4 rotating siege shields travel.
+  floor.save();
+  floor.strokeStyle = "rgba(245, 185, 85, 0.32)";
+  floor.lineWidth = Math.max(8, Math.round(grid * 0.14));
+  floor.setLineDash([Math.round(grid * 0.35), Math.round(grid * 0.25)]);
+  floor.beginPath();
+  floor.arc(data.width / 2, data.height / 2, 5.0 * grid, 0, Math.PI * 2);
+  floor.stroke();
+  floor.restore();
+
   data.background.src = await files.save(floor, "pole.webp");
   const backdrop = await buildBackdrop(picker, data, { x, y, width: data.width, height: data.height, padding: Math.min(x, y) }, files);
   const isSurface = tile => Number.isFinite(tile.flags.world?.arenaVojnaSurface);

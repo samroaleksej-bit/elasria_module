@@ -41,7 +41,7 @@ export async function runEncounter(op) {
   const markerKey = "arenaVojnaEventMarker";
   const insetByRound = [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   const banner = [12, 12];
-  const mineCells = [[11, 4], [17, 5], [15, 7], [6, 15], [18, 20]];
+  const mineCells = [[10, 3], [20, 9], [14, 20], [3, 14], [12, 8]];
   const south = [8, 19, 16, 21];
   const lines = [
     { id: "north", name: "Северный строй", bounds: [2,8,12,10], push: "на восток", color: "#dc8261" },
