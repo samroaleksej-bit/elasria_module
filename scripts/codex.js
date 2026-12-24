@@ -170,6 +170,7 @@ function entryCard(e, big = false) {
   return `<button type="button" class="ew-card${big ? " ew-card-big" : ""}${e.adult ? " ew-adult" : ""}" data-go="entry:${e.id}">
     <span class="ew-card-img">${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : ""}</span>
     <span class="ew-card-shade"></span>
+    <span class="ew-card-arrow" aria-hidden="true">↗</span>
     ${e.emblem ? `<span class="ew-card-emb"><img src="${esc(e.emblem)}" alt=""></span>` : (e.kind === "country" ? `<span class="ew-card-emb ew-mono">${esc(e.title.trim()[0] ?? "✦")}</span>` : "")}
     <span class="ew-card-txt">
       ${e.region ? `<span class="ew-eyebrow">${esc(e.region)}</span>` : ""}
@@ -325,7 +326,12 @@ function viewEntry(id) {
   const list = e.kind === "story" ? DB.stories : DB.countries;
   const i = list.indexOf(e);
   const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
+  const readingPanelOpen = matchMedia("(min-width: 1101px)").matches ? " open" : "";
   return `<article class="ew-entry ew-entry-${e.kind}">
+    <nav class="ew-entry-path" aria-label="Путь к статье">
+      <button type="button" data-go="list:${e.kind}">${e.kind === "story" ? "Истории" : "Земли и народы"}</button>
+      <span aria-hidden="true">/</span><span aria-current="page">${esc(e.title)}</span>
+    </nav>
     <section class="ew-entryhero">
       ${e.cover ? `<img class="ew-entryhero-bg" src="${esc(e.cover)}" alt="">` : ""}
       <div class="ew-entryhero-shade"></div>
@@ -340,9 +346,15 @@ function viewEntry(id) {
     </section>
     <div class="ew-entrybody">
       <aside class="ew-toc">
-        ${e.toc.length > 1 ? `<div class="ew-side-h">Содержание</div>${e.toc.map(t => `<button type="button" data-anchor="${t.id}">${esc(t.text)}</button>`).join("")}` : ""}
-        ${gods.length ? `<div class="ew-side-h">Боги</div><div class="ew-toc-gods">${gods.map(g => `<button type="button" data-go="god:${g.id}" data-tip="${esc(g.n)}">${coin(g)}</button>`).join("")}</div>` : ""}
-        ${places.length ? `<div class="ew-side-h">Связанные земли</div>${places.map(p => `<button type="button" data-go="entry:${p.id}">${esc(p.title)}</button>`).join("")}` : ""}
+        ${e.toc.length > 1 ? `<details class="ew-contents"${readingPanelOpen}>
+          <summary>Содержание</summary>
+          <div class="ew-contents-links">${e.toc.map(t => `<button type="button" data-anchor="${t.id}">${esc(t.text)}</button>`).join("")}</div>
+        </details>` : ""}
+        ${gods.length || places.length ? `<details class="ew-contents ew-related"${readingPanelOpen}>
+          <summary>Связанные статьи</summary>
+          ${gods.length ? `<div class="ew-toc-gods">${gods.map(g => `<button type="button" data-go="god:${g.id}" aria-label="${esc(g.n)}" data-tip="${esc(g.n)}">${coin(g)}</button>`).join("")}</div>` : ""}
+          ${places.length ? `<div class="ew-contents-links">${places.map(p => `<button type="button" data-go="entry:${p.id}">${esc(p.title)}</button>`).join("")}</div>` : ""}
+        </details>` : ""}
         ${e.kind === "country" ? `<button type="button" class="ew-tocmap" data-go="landmap:${e.id}">✦ на карте земель →</button>` : ""}
       </aside>
       <div class="ew-article">${e.body}</div>
@@ -355,9 +367,11 @@ function viewEntry(id) {
   </article>`;
 }
 
-function viewSearch(q) {
+function viewSearch(q, { compact = false } = {}) {
   const s = q.trim().toLowerCase();
-  if (s.length < 2) return `<section class="ew-pagehead"><h1 class="ew-title-l">Поиск</h1><p class="ew-lead">Введите хотя бы две буквы.</p></section>`;
+  if (s.length < 2) return compact
+    ? `<p class="ew-search-status">Введите хотя бы два символа.</p>`
+    : `<section class="ew-pagehead"><h1 class="ew-title-l">Поиск</h1><p class="ew-lead">Введите хотя бы два символа.</p></section>`;
   const snip = (t) => { const i = t.toLowerCase().indexOf(s); if (i < 0) return ""; const a = Math.max(0, i - 70);
     return (a ? "…" : "") + esc(t.slice(a, i)) + `<mark>${esc(t.slice(i, i + s.length))}</mark>` + esc(t.slice(i + s.length, i + s.length + 110)) + "…"; };
   const gods = DB.gods.filter(g => [g.n, g.t, g.sph, g.who, g.sym, ...g.txt, g.leg?.p?.join(" ") ?? ""].join(" ").toLowerCase().includes(s));
@@ -366,8 +380,23 @@ function viewSearch(q) {
     ...(ep.chronicle ?? []).flatMap(c => [c.title, ...paras(c.text), c.character?.name, ...paras(c.character?.bio)]),
     ...(ep.heroes ?? []).flatMap(h => [h.name, ...paras(h.bio)]), ...(ep.characters ?? []).flatMap(c => [c.name, c.description])].filter(Boolean).join(" ").replace(/\s+/g, " ");
   const eps = DB.epochs.filter(ep => epText(ep).toLowerCase().includes(s));
-  return `<section class="ew-pagehead"><div class="ew-eyebrow">Поиск</div><h1 class="ew-title-l">«${esc(q)}»</h1>
-    <p class="ew-lead">${gods.length + ents.length + eps.length ? `Найдено: ${gods.length + ents.length + eps.length}` : "Ничего не найдено"}</p></section>
+  const count = gods.length + ents.length + eps.length;
+  const status = count ? `Найдено: ${count}` : "Ничего не найдено";
+  if (compact) {
+    const rank = (title) => {
+      const name = title.toLowerCase();
+      return name === s ? 0 : name.startsWith(s) ? 1 : name.includes(s) ? 2 : 3;
+    };
+    const matches = [
+      ...ents.map(e => ({ title: e.title, kind: e.kind === "story" ? "История" : "Земля", go: `entry:${e.id}`, detail: snip(e.text) || esc(e.subtitle) })),
+      ...gods.map(g => ({ title: g.n, kind: "Пантеон", go: `god:${g.id}`, detail: esc(g.t) })),
+      ...eps.map(ep => ({ title: ep.title, kind: "Летопись", go: `epoch:${ep.id}`, detail: snip(epText(ep)) || esc(ep.tagline) }))
+    ].sort((a, b) => rank(a.title) - rank(b.title) || a.title.localeCompare(b.title, "ru"));
+    return `<p class="ew-search-status">${status}</p><div class="ew-results">${matches.map(m => `<button type="button" class="ew-result" data-go="${esc(m.go)}">
+      <b>${esc(m.title)} <small>${m.kind}</small></b>${m.detail ? `<span>${m.detail}</span>` : ""}
+    </button>`).join("")}</div>`;
+  }
+  return `<section class="ew-pagehead"><div class="ew-eyebrow">Поиск</div><h1 class="ew-title-l">«${esc(q)}»</h1><p class="ew-lead">${status}</p></section>
     ${eps.length ? `<section class="ew-sec"><div class="ew-sec-head"><h2>Летопись</h2></div><div class="ew-results">${eps.map(ep =>
       `<button type="button" class="ew-result" data-go="epoch:${esc(ep.id)}"><b>${esc(ep.title)} <small>${esc(ep.years ?? "")}</small></b><span>${snip(epText(ep)) || esc(ep.tagline ?? "")}</span></button>`).join("")}</div></section>` : ""}
     ${gods.length ? `<section class="ew-sec"><div class="ew-sec-head"><h2>Боги</h2></div><div class="ew-godgrid">${gods.map(godCard).join("")}</div></section>` : ""}
@@ -950,19 +979,29 @@ function shellHTML() {
     <header class="ew-top">
       <button type="button" class="ew-iconbtn ew-back" data-act="back" title="Назад">←</button>
       <button type="button" class="ew-brand" data-go="home"><span class="ew-brand-star">✦</span><span>Кодекс Эластрии</span></button>
-      <nav class="ew-tabs">
+      <nav class="ew-tabs" aria-label="Разделы Кодекса">
         <button type="button" data-tab="home" data-go="home">Главная</button>
         <button type="button" data-tab="list-country" data-go="list:country">Земли</button>
         <button type="button" data-tab="pantheon" data-go="pantheon">Пантеон</button>
         <button type="button" data-tab="chronicle" data-go="chronicle">Летопись</button>
         <button type="button" data-tab="list-story" data-go="list:story">Истории</button>
       </nav>
-      <label class="ew-search"><span>⌕</span><input type="search" placeholder="Поиск по миру…" autocomplete="off"></label>
+      <button type="button" class="ew-search" data-act="search" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" aria-label="Поиск по Кодексу">
+        <span class="ew-search-icon" aria-hidden="true"></span><span class="ew-search-label">Поиск по Кодексу</span><kbd aria-hidden="true">${/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}</kbd>
+      </button>
       ${isGM() ? `<button type="button" class="ew-btn ew-present" data-act="present" title="Режим показа: экраны игроков переключаются вслед за вами">◉ Показ</button>
       <button type="button" class="ew-iconbtn" data-act="share" title="Показать эту страницу всем игрокам">⇪</button>` : `<span class="ew-follow" hidden>Мастер ведёт показ</span>`}
       <button type="button" class="ew-iconbtn ew-close" data-act="close" title="Закрыть (Esc)">✕</button>
     </header>
     <main class="ew-main"><div class="ew-view"></div></main>
+    <dialog class="ew-search-dialog" aria-labelledby="ew-search-title">
+      <div class="ew-search-head">
+        <label class="ew-search-field"><span class="ew-search-icon" aria-hidden="true"></span><input type="search" aria-label="Запрос по Кодексу" placeholder="Земли, боги, истории…" autocomplete="off"></label>
+        <button type="button" class="ew-iconbtn" data-act="close-search" aria-label="Закрыть поиск">✕</button>
+      </div>
+      <h2 id="ew-search-title" class="ew-search-sr">Поиск по Кодексу</h2>
+      <div class="ew-search-results">${viewSearch("", { compact: true })}</div>
+    </dialog>
   </div>`;
 }
 
@@ -984,14 +1023,34 @@ async function open(route = null, { fromSocket = false } = {}) {
     root.innerHTML = shellHTML();
     document.body.appendChild(root);
     root.addEventListener("click", onClick);
-    const input = root.querySelector(".ew-search input");
+    const dialog = root.querySelector(".ew-search-dialog");
+    const input = dialog.querySelector("input");
+    const results = dialog.querySelector(".ew-search-results");
     let t;
-    input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => {
-      const q = input.value.trim();
-      if (q.length >= 2) go({ v: "search", q }, { replace: state.route.v === "search" });
-      else if (!q && state.route.v === "search") back();
-    }, 220); });
-    input.addEventListener("keydown", ev => ev.stopPropagation());
+    const updateSearch = () => {
+      clearTimeout(t);
+      results.innerHTML = viewSearch(input.value.trim(), { compact: true });
+      results.scrollTop = 0;
+      bindImages(results);
+    };
+    input.addEventListener("input", () => {
+      clearTimeout(t);
+      t = setTimeout(updateSearch, 160);
+    });
+    input.addEventListener("keydown", ev => {
+      ev.stopPropagation();
+      if (ev.key !== "Enter" && ev.key !== "ArrowDown") return;
+      ev.preventDefault();
+      updateSearch();
+      const first = results.querySelector("[data-go]");
+      if (ev.key === "Enter") first?.click();
+      else first?.focus();
+    });
+    dialog.addEventListener("click", ev => {
+      if (ev.target !== dialog) return;
+      const area = dialog.getBoundingClientRect();
+      if (ev.clientX < area.left || ev.clientX > area.right || ev.clientY < area.top || ev.clientY > area.bottom) dialog.close();
+    });
     root.addEventListener("input", (ev) => { if (ev.target.matches(".ew-music-vol") && music.audio) music.audio.volume = +ev.target.value; });
     requestAnimationFrame(() => root.classList.add("ew-in"));
     syncPresentBtn();
@@ -1003,6 +1062,7 @@ async function open(route = null, { fromSocket = false } = {}) {
 function close() {
   const root = document.getElementById(ROOT_ID);
   if (!root || SITE) return;
+  root.querySelector(".ew-search-dialog")?.close();
   root.classList.remove("ew-in");
   root.classList.add("ew-out");
   if (!music.remote) stopMusic();
@@ -1010,7 +1070,7 @@ function close() {
   if (isGM() && state.present) emit({ action: "close" });
 }
 
-async function go(route, { replace = false, silent = false } = {}) {
+async function go(route, { replace = false, silent = false, focusHeading = false } = {}) {
   const root = document.getElementById(ROOT_ID);
   if (!root) return open(route);
   if (!replace && routeKey(route) !== routeKey(state.route)) state.history.push(state.route);
@@ -1020,7 +1080,8 @@ async function go(route, { replace = false, silent = false } = {}) {
   view.classList.add("ew-swap");
   if (route.v === "landmap") await loadLands();
   hideTip();
-  await sleep(140);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) await sleep(140);
+  if (state.route !== route || !root.isConnected) return;
   if (route.v !== "epoch" && music.audio && !music.remote) stopMusic();
   view.innerHTML = render(route);
   if (route.v === "ties" || route.v === "landmap") initTies(view, route.sel);
@@ -1030,7 +1091,17 @@ async function go(route, { replace = false, silent = false } = {}) {
   view.classList.remove("ew-swap");
   if (route.at) scrollToAnchor(route.at, main);
   const tab = route.v === "list" ? `list-${route.kind}` : (route.v === "epoch" || route.v === "heroes" || route.v === "hero" ? "chronicle" : (route.v === "god" || route.v === "ties") ? "pantheon" : route.v === "landmap" ? "list-country" : (route.v === "entry" ? `list-${DB.entries[route.id]?.kind ?? "country"}` : route.v));
-  root.querySelectorAll(".ew-tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  root.querySelectorAll(".ew-tabs button").forEach(b => {
+    const active = b.dataset.tab === tab;
+    b.classList.toggle("on", active);
+    if (active) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
+  if (focusHeading) {
+    const heading = view.querySelector("h1");
+    heading?.setAttribute("tabindex", "-1");
+    heading?.focus({ preventScroll: true });
+  }
   root.querySelector(".ew-back").disabled = !state.history.length;
   if (!silent && isGM() && state.present) emit({ action: "route", route });
   if (SITE && route.v !== "search") {
@@ -1045,7 +1116,7 @@ function scrollToAnchor(id, main, smooth = false) {
   if (!t || !main) return;
   const go = () => {
     const top = main.scrollTop + t.getBoundingClientRect().top - main.getBoundingClientRect().top - 24;
-    main.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
+    main.scrollTo({ top, behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
   };
   go(); if (!smooth) setTimeout(go, 350);
   t.classList.remove("ew-flash"); void t.offsetWidth; t.classList.add("ew-flash");
@@ -1072,10 +1143,24 @@ async function onClick(ev) {
   if (!el) return;
   ev.preventDefault();
   if (el.dataset.anchor) {
+    const contents = el.closest(".ew-contents");
+    if (contents && matchMedia("(max-width: 1100px)").matches) contents.open = false;
     scrollToAnchor(el.dataset.anchor, document.querySelector(`#${ROOT_ID} .ew-main`), true);
+    if (contents) {
+      const heading = document.getElementById(el.dataset.anchor);
+      heading?.setAttribute("tabindex", "-1");
+      heading?.focus({ preventScroll: true });
+    }
     return;
   }
-  if (el.dataset.go) return go(parseGo(el.dataset.go));
+  if (el.dataset.go) {
+    const dialog = el.closest(".ew-search-dialog");
+    if (dialog) {
+      dialog.close();
+      return go(parseGo(el.dataset.go), { focusHeading: true });
+    }
+    return go(parseGo(el.dataset.go));
+  }
   if (el.matches("a.ew-link") && el.dataset.uuid) {
     const r = routeFromUuid(el.dataset.uuid);
     if (r) return go(r);
@@ -1083,6 +1168,14 @@ async function onClick(ev) {
     return doc?.sheet?.render(true);
   }
   switch (el.dataset.act) {
+    case "search": {
+      const dialog = document.querySelector(`#${ROOT_ID} .ew-search-dialog`);
+      if (!dialog || dialog.open) return;
+      dialog.showModal();
+      dialog.querySelector("input").focus();
+      return;
+    }
+    case "close-search": return el.closest("dialog")?.close();
     case "close": return close();
     case "back": return SITE ? history.back() : back();
     case "present":
@@ -1215,10 +1308,27 @@ Hooks.once("ready", () => {
     else if (d.action === "music") { if (d.play) { playMusic(d.src); music.remote = true; } else { stopMusic(); music.remote = false; } }
   });
   document.addEventListener("keydown", (ev) => {
+    const root = document.getElementById(ROOT_ID);
+    if (root && (ev.ctrlKey || ev.metaKey) && !ev.altKey && ev.key.toLowerCase() === "k") {
+      if (document.getElementById("ew-lightbox") || document.getElementById(REVEAL_ID)) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      const dialog = root.querySelector(".ew-search-dialog");
+      if (dialog.open) dialog.querySelector("input").focus();
+      else root.querySelector(".ew-search").click();
+      return;
+    }
     if (ev.key !== "Escape") return;
     if (closeLightbox()) { ev.stopPropagation(); return; }
     if (document.getElementById(REVEAL_ID)) { ev.stopPropagation(); return isGM() ? api.hideReveal() : null; }
-    if (document.getElementById(ROOT_ID)) { ev.stopPropagation(); close(); }
+    const search = root?.querySelector(".ew-search-dialog[open]");
+    if (search) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      search.close();
+      return;
+    }
+    if (root) { ev.stopPropagation(); close(); }
   }, true);
   // правки компендиума → Кодекс перечитывает данные
   for (const h of ["updateJournalEntry", "createJournalEntry", "deleteJournalEntry", "updateJournalEntryPage", "createJournalEntryPage"]) {
