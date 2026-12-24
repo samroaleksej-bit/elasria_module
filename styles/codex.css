@@ -1,4 +1,8 @@
 /* ================================================================ шрифты (OFL) */
+@font-face { font-family: "EW Literata"; font-weight: 400 700; font-style: normal; font-display: swap; src: url("../fonts/literata-cyrillic-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "EW Literata"; font-weight: 400 700; font-style: normal; font-display: swap; src: url("../fonts/literata-latin-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "EW Literata"; font-weight: 400 700; font-style: italic; font-display: swap; src: url("../fonts/literata-cyrillic-italic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "EW Literata"; font-weight: 400 700; font-style: italic; font-display: swap; src: url("../fonts/literata-latin-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "EW Serif"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/cormorant-garamond-cyrillic-600-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "EW Serif"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212; }
 @font-face { font-family: "EW Serif"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/cormorant-garamond-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
@@ -16,7 +20,7 @@
 #ew-codex, #ew-reveal {
   --ink: #0c0a12; --ink2: #14111d; --ink3: #1d1828; --line: rgba(224, 181, 83, 0.22);
   --gold: #e0b553; --gold2: #f3d68e; --cream: #f2ebdd; --muted: #a79fb4; --violet: #5b3a8c; --red: #e0605a;
-  --serif: "EW Serif", "Cormorant Garamond", Georgia, serif;
+  --serif: "EW Literata", Georgia, serif;
   --sans: "EW Sans", "Inter", "Segoe UI", sans-serif;
 }
 #ew-codex { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; font-size: 16px; color: var(--cream); font-family: var(--sans); line-height: 1.6; text-align: left; }
@@ -45,7 +49,6 @@
 /* верхняя панель */
 #ew-codex .ew-top { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(20, 17, 29, .95), rgba(12, 10, 18, .85)); }
 #ew-codex .ew-brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 700; font-size: 22px; letter-spacing: .02em; margin-right: 10px; white-space: nowrap; }
-#ew-codex .ew-brand-star { color: var(--gold); text-shadow: 0 0 14px rgba(224, 181, 83, .8); animation: ew-pulse 3.5s ease-in-out infinite; }
 #ew-codex .ew-tabs { display: flex; gap: 4px; }
 #ew-codex .ew-tabs button { padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; letter-spacing: .04em; color: var(--muted); transition: all .2s; }
 #ew-codex .ew-tabs button:hover { color: var(--cream); background: rgba(255, 255, 255, .05); }
@@ -226,8 +229,7 @@
 #ew-codex .ew-article div[style*="display:flex"] img { margin: 0 !important; }
 #ew-codex a.ew-link { color: var(--gold2); border-bottom: 1px dashed rgba(224, 181, 83, .6); cursor: pointer; transition: all .15s; }
 #ew-codex a.ew-link:hover { color: #fff; border-bottom-style: solid; text-shadow: 0 0 12px rgba(224, 181, 83, .7); }
-#ew-codex .ew-entry-story .ew-article { font-family: var(--serif); font-size: 21px; line-height: 1.65; color: #ece4d6; }
-#ew-codex .ew-entry-story .ew-article blockquote { font-size: 21px; }
+#ew-codex .ew-entry-story .ew-article { color: #ece4d6; }
 
 /* поиск */
 #ew-codex .ew-results { display: flex; flex-direction: column; gap: 8px; }
@@ -311,7 +313,7 @@
 #ew-lightbox .ew-lb-stage img { width: auto !important; height: auto !important; max-width: 94vw !important; max-height: 86vh !important; min-width: 0 !important; min-height: 0 !important; aspect-ratio: auto !important; object-fit: contain !important; border: none; border-radius: 8px; box-shadow: 0 30px 100px rgba(0,0,0,.8); cursor: zoom-in; transform: scale(.96); transition: transform .35s cubic-bezier(.2,.8,.3,1); }
 #ew-lightbox.ew-in .ew-lb-stage img { transform: scale(1); }
 #ew-lightbox.ew-lb-zoom .ew-lb-stage img { transform: scale(2.4); cursor: zoom-out; border-radius: 0; }
-#ew-lightbox .ew-lb-cap { position: absolute; bottom: 2.4vh; left: 50%; transform: translateX(-50%); max-width: 80vw; text-align: center; font-family: "EW Serif", Georgia, serif; font-style: italic; font-size: 20px; color: #f3d68e; text-shadow: 0 2px 12px #000; pointer-events: none; }
+#ew-lightbox .ew-lb-cap { position: absolute; bottom: 2.4vh; left: 50%; transform: translateX(-50%); max-width: 80vw; text-align: center; font-family: "EW Literata", Georgia, serif; font-style: italic; font-size: 20px; color: #f3d68e; text-shadow: 0 2px 12px #000; pointer-events: none; }
 #ew-lightbox .ew-lb-tools { position: absolute; top: 18px; right: 18px; display: flex; gap: 8px; }
 #ew-lightbox .ew-lb-tools button { all: unset; cursor: pointer; height: 40px; min-width: 40px; padding: 0 12px; box-sizing: border-box; display: grid; place-items: center; border-radius: 999px; border: 1px solid rgba(224,181,83,.45); background: rgba(12,10,18,.75); color: #f2ebdd; font-size: 14px; font-weight: 600; }
 #ew-lightbox .ew-lb-tools button:hover { background: rgba(224,181,83,.2); border-color: #e0b553; }
@@ -590,7 +592,7 @@
 #ew-codex .ew-flash { animation: ew-flash 2.2s ease-out; border-radius: 16px; }
 @keyframes ew-flash { 0%, 25% { box-shadow: 0 0 0 2px var(--ep, #e0b553), 0 0 40px color-mix(in srgb, var(--ep, #e0b553) 45%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
 #ew-codex .ew-evmini { display: flex; align-items: center; gap: 20px; padding: 18px 24px; border: 1px solid var(--line); border-left: 3px solid var(--ep, #e0b553); border-radius: 14px; background: linear-gradient(90deg, color-mix(in srgb, var(--ep, #e0b553) 10%, transparent), transparent 60%); }
-#ew-codex .ew-evmini-y { font-family: "EW Serif", Georgia, serif; font-size: 30px; color: var(--ep, #e0b553); min-width: 64px; text-align: center; }
+#ew-codex .ew-evmini-y { font-family: var(--serif); font-size: 30px; color: var(--ep, #e0b553); min-width: 64px; text-align: center; }
 #ew-codex .ew-evmini h3 { margin: 0; font-size: 22px; color: #f3ede2; }
 
 /* ================================================================ сайт (GitHub Pages) */
@@ -729,10 +731,19 @@
 
 /* Навигация, карточки и чтение */
 #ew-codex .ew-top { gap: 14px; padding: 12px clamp(16px, 3.5vw, 52px); background: #141019; }
-#ew-codex .ew-brand { letter-spacing: 0; }
-#ew-codex .ew-brand-star { text-shadow: none; animation: none; }
+#ew-codex .ew-brand { font-size: clamp(16px, 1.5vw, 21px); letter-spacing: -.015em; }
+#ew-codex .ew-ui-icon, #ew-lightbox .ew-ui-icon {
+  display: block; width: 19px; height: 19px; flex: none; pointer-events: none;
+}
+#ew-codex .ew-brand-mark {
+  display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 8px;
+  color: var(--gold2); background: #2f2521; border: 1px solid #c197585c;
+}
+#ew-codex .ew-iconbtn, #ew-codex .ew-zoombtn { border-radius: 9px; }
 #ew-codex .ew-tabs { align-items: center; gap: 2px; }
-#ew-codex .ew-tabs button { padding: 9px 13px; border-radius: 7px; letter-spacing: 0; white-space: nowrap; }
+#ew-codex .ew-tabs button { display: inline-flex; align-items: center; gap: 7px; padding: 9px 11px; border-radius: 7px; letter-spacing: 0; white-space: nowrap; }
+#ew-codex .ew-tabs .ew-ui-icon { width: 16px; height: 16px; color: #c1a37c; }
+#ew-codex .ew-tabs button.on .ew-ui-icon { color: inherit; }
 #ew-codex .ew-tabs button.on {
   color: #fae6b7; background: #30251f; box-shadow: inset 0 -2px 0 #c49755;
 }
@@ -745,14 +756,7 @@
   font: inherit; font-size: 11px; color: #d9c7aa; border: 1px solid #5c4945;
   border-radius: 4px; line-height: 1.45; padding: 1px 5px; margin-inline-start: 4px;
 }
-#ew-codex .ew-search-icon {
-  position: relative; width: 13px; height: 13px; margin-inline-end: 3px; border: 1.5px solid currentColor;
-  border-radius: 50%; flex: none; color: var(--gold2);
-}
-#ew-codex .ew-search-icon::after {
-  content: ""; position: absolute; width: 6px; height: 1.5px; background: currentColor;
-  inset: 9px auto auto 9px; transform: rotate(45deg); transform-origin: left center;
-}
+#ew-codex .ew-search .ew-ui-icon, #ew-codex .ew-search-field .ew-ui-icon { color: var(--gold2); }
 #ew-codex .ew-pagehead:not(.ew-pagehead-center) { padding-block: clamp(32px, 5vw, 72px) 16px; }
 #ew-codex .ew-card { border-radius: 10px; isolation: isolate; }
 #ew-codex .ew-card-shade {
@@ -762,7 +766,7 @@
 #ew-codex .ew-card-n { font-size: clamp(25px, 2.3vw, 34px); text-wrap: balance; }
 #ew-codex .ew-card-arrow {
   position: absolute; inset: 12px 12px auto auto; width: 32px; height: 32px; display: grid; place-items: center;
-  border: 1px solid #d8b98064; border-radius: 50%; background: #19111cd9; color: #fae6b7;
+  border: 1px solid #d8b98064; border-radius: 8px; background: #19111cd9; color: #fae6b7;
   line-height: 1; transition: background-color .18s, color .18s;
 }
 #ew-codex .ew-card:focus-visible .ew-card-arrow,
@@ -774,13 +778,20 @@
 }
 #ew-codex .ew-entry-path button { color: var(--gold2); text-decoration: underline; text-underline-offset: 4px; }
 #ew-codex .ew-entryhero-copy { display: grid; justify-items: start; gap: 8px; padding-inline: clamp(16px, 3.5vw, 52px); }
-#ew-codex .ew-entryhero-copy .ew-title-l { margin: 0; font-size: clamp(37px, 6vw, 82px); text-wrap: balance; }
+#ew-codex .ew-entryhero-copy .ew-title-l { margin: 0; font-size: clamp(34px, 5.5vw, 72px); line-height: 1.15; text-wrap: balance; }
 #ew-codex .ew-entryhero-bg { animation: none; }
 #ew-codex .ew-entrybody {
   max-width: 1320px; margin-inline: auto; grid-template-columns: minmax(190px, 235px) minmax(0, 1fr);
   gap: clamp(24px, 5vw, 76px); padding-inline: clamp(16px, 3.5vw, 52px);
 }
-#ew-codex .ew-article { width: 100%; max-width: 78ch; overflow-wrap: anywhere; }
+#ew-codex .ew-article {
+  width: 100%; max-width: 70ch; overflow-wrap: anywhere; font-family: var(--serif);
+  font-size: clamp(16px, 1.3vw, 18px); line-height: 1.8;
+}
+#ew-codex button.ew-tocmap { display: flex; align-items: center; gap: 7px; letter-spacing: 0; }
+#ew-lightbox .ew-lb-tools button { display: inline-flex; justify-content: center; align-items: center; gap: 7px; border-radius: 9px; }
+#ew-lightbox .ew-lb-tools button:focus-visible { outline: 2px solid #e0b553; outline-offset: 2px; }
+#ew-lightbox .ew-lb-tools button[aria-pressed="true"] { background: #3b2d26; border-color: #e0b553; }
 #ew-codex .ew-contents {
   padding: 0 12px 4px; border: 1px solid var(--line); border-radius: 8px; background: #1c1524;
 }
@@ -832,6 +843,8 @@
 @media (max-width: 760px) {
   #ew-codex .ew-top { padding: max(8px, env(safe-area-inset-top)) 12px 0; }
   #ew-codex .ew-tabs { width: auto; }
+  #ew-codex .ew-tabs button { gap: 5px; padding-inline: 9px; }
+  #ew-codex .ew-tabs .ew-ui-icon { width: 14px; height: 14px; }
   #ew-codex .ew-search { margin-left: auto; flex: 0 0 42px; justify-content: center; min-height: 42px; padding: 0; }
   #ew-codex .ew-search-label, #ew-codex .ew-search kbd { display: none; }
   #ew-codex .ew-search-dialog { inset-block-start: max(12px, env(safe-area-inset-top)); width: calc(100% - 24px); }
@@ -839,4 +852,9 @@
 @media (prefers-reduced-motion: reduce) {
   #ew-codex .ew-search-dialog[open] { animation: none; }
   #ew-codex .ew-main { scroll-behavior: auto; }
+}
+@media (max-width: 420px) {
+  #ew-codex .ew-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-inline: 8px; }
+  #ew-codex .ew-tabs button { flex-direction: column; justify-content: center; padding: 6px 2px 7px; gap: 3px; font-size: 11px; }
+  #ew-codex .ew-tabs .ew-ui-icon { width: 16px; height: 16px; }
 }

@@ -166,11 +166,34 @@ function godCard(g) {
   </button>`;
 }
 
+const ICON_PATHS = {
+  book: "M12 6C9 3.5 5.5 3.5 3 5v14c3-1.5 6-1.5 9 1 3-2.5 6-2.5 9-1V5c-2.5-1.5-6-1.5-9 1Zm0 0v14M6 9h2m8 0h2",
+  home: "m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10",
+  lands: "m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16",
+  pantheon: "M12 2v3m0 14v3M2 12h3m14 0h3M12 5l2.1 4.9L19 12l-4.9 2.1L12 19l-2.1-4.9L5 12l4.9-2.1L12 5Z",
+  chronicle: "M7 3h12v14H7a2 2 0 1 0 0 4h13M7 3a2 2 0 0 0-2 2v14m4-11h6m-6 4h6",
+  stories: "M5 20h14M7 16c6.5 0 11.5-5 12-12-7 .5-12 5.5-12 12Zm0 0-3 3m3-3 7-7",
+  search: "M20 20l-4-4m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z",
+  back: "m11 5-7 7 7 7m-7-7h16",
+  close: "m6 6 12 12M18 6 6 18",
+  outward: "M6 18 18 6M8 6h10v10",
+  expand: "M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5",
+  zoom: "m20 20-4-4m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-7-3v6M8 11h6",
+  show: "M3 4h18v13H3zM12 17v4m-4 0h8",
+  share: "M12 15V3M8 7l4-4 4 4M5 13v7h14v-7",
+  pin: "M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 0 1 14 0Zm-5 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
+  ties: "M12 6v5m0 0-6 5m6-5 6 5M14 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM8 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm12 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"
+};
+
+function icon(name) {
+  return `<svg class="ew-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${ICON_PATHS[name]}"/></svg>`;
+}
+
 function entryCard(e, big = false) {
   return `<button type="button" class="ew-card${big ? " ew-card-big" : ""}${e.adult ? " ew-adult" : ""}" data-go="entry:${e.id}">
     <span class="ew-card-img">${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : ""}</span>
     <span class="ew-card-shade"></span>
-    <span class="ew-card-arrow" aria-hidden="true">↗</span>
+    <span class="ew-card-arrow" aria-hidden="true">${icon("outward")}</span>
     ${e.emblem ? `<span class="ew-card-emb"><img src="${esc(e.emblem)}" alt=""></span>` : (e.kind === "country" ? `<span class="ew-card-emb ew-mono">${esc(e.title.trim()[0] ?? "✦")}</span>` : "")}
     <span class="ew-card-txt">
       ${e.region ? `<span class="ew-eyebrow">${esc(e.region)}</span>` : ""}
@@ -225,7 +248,7 @@ function viewList(kind) {
   const list = kind === "story" ? DB.stories : DB.countries;
   const head = kind === "story"
     ? `<div class="ew-eyebrow">Рассказы Verlierboy</div><h1 class="ew-title-l">Истории Эластрии</h1>`
-    : `<div class="ew-eyebrow">Атлас</div><h1 class="ew-title-l">Земли и народы</h1><button type="button" class="ew-btn ew-btn-map" data-go="landmap">✦ Карта земель</button>`;
+    : `<div class="ew-eyebrow">Атлас</div><h1 class="ew-title-l">Земли и народы</h1><button type="button" class="ew-btn ew-btn-map" data-go="landmap">${icon("lands")} Карта земель</button>`;
   if (kind === "story") return `<section class="ew-pagehead">${head}</section><div class="ew-grid ew-grid-wide">${list.map(e => entryCard(e, true)).join("")}</div>`;
   return `<section class="ew-pagehead">${head}</section>` + DB.groups.map(gr => {
     const items = list.filter(e => e.group === gr);
@@ -246,7 +269,7 @@ function viewPantheon(r) {
   return `<section class="ew-pagehead ew-pagehead-center">
       <div class="ew-eyebrow">Боги Эластрии</div><h1 class="ew-title-l">Пантеон</h1>
       <p class="ew-lead">Ярус решает не сила, а то, что держит бог: сам мир, Искру или веру смертных.</p>
-      <button type="button" class="ew-btn ew-btn-map" data-go="ties">✦ Карта связей</button>
+      <button type="button" class="ew-btn ew-btn-map" data-go="ties">${icon("ties")} Карта связей</button>
       <div class="ew-chips">
         <button type="button" class="ew-chip${!dom ? " on" : ""}" data-go="pantheon">Все домены</button>
         ${DB.domains.map(d => `<button type="button" class="ew-chip${d === dom ? " on" : ""}" data-go="pantheon:${esc(d)}">${esc(d)}</button>`).join("")}
@@ -292,7 +315,7 @@ function viewGod(id) {
           <p class="ew-godhero-t">${esc(g.t)}</p>
         </div>
       </div>
-      <button type="button" class="ew-zoombtn" data-zoom="${P}assets/gods/${g.id}.webp" data-cap="${esc(g.n)} — ${esc(g.t)}" title="Открыть арт">⤢</button>
+      <button type="button" class="ew-zoombtn" data-zoom="${P}assets/gods/${g.id}.webp" data-cap="${esc(g.n)} — ${esc(g.t)}" title="Открыть арт" aria-label="Открыть арт">${icon("expand")}</button>
       ${isGM() ? `<button type="button" class="ew-btn ew-btn-reveal" data-act="reveal" data-id="${g.id}" title="Показать всем игрокам с анимацией">✦ Явление</button>` : ""}
     </section>
     <div class="ew-godbody">
@@ -335,7 +358,7 @@ function viewEntry(id) {
     <section class="ew-entryhero">
       ${e.cover ? `<img class="ew-entryhero-bg" src="${esc(e.cover)}" alt="">` : ""}
       <div class="ew-entryhero-shade"></div>
-      ${e.cover ? `<button type="button" class="ew-zoombtn" data-zoom="${esc(e.cover)}" data-cap="${esc(e.title)}" title="Открыть арт">⤢</button>` : ""}
+      ${e.cover ? `<button type="button" class="ew-zoombtn" data-zoom="${esc(e.cover)}" data-cap="${esc(e.title)}" title="Открыть арт" aria-label="Открыть арт">${icon("expand")}</button>` : ""}
       <div class="ew-entryhero-copy">
         ${e.emblem ? `<button type="button" class="ew-entry-emb" data-zoom="${esc(e.emblem)}" data-cap="${esc(e.title)} — герб" title="Открыть герб"><img src="${esc(e.emblem)}" alt=""></button>` : (e.kind === "country" ? `<span class="ew-entry-emb ew-mono">${esc(e.title.trim()[0] ?? "✦")}</span>` : "")}
         <div class="ew-eyebrow">${esc(e.kind === "story" ? "Истории Эластрии" : (e.region || e.group))}</div>
@@ -355,7 +378,7 @@ function viewEntry(id) {
           ${gods.length ? `<div class="ew-toc-gods">${gods.map(g => `<button type="button" data-go="god:${g.id}" aria-label="${esc(g.n)}" data-tip="${esc(g.n)}">${coin(g)}</button>`).join("")}</div>` : ""}
           ${places.length ? `<div class="ew-contents-links">${places.map(p => `<button type="button" data-go="entry:${p.id}">${esc(p.title)}</button>`).join("")}</div>` : ""}
         </details>` : ""}
-        ${e.kind === "country" ? `<button type="button" class="ew-tocmap" data-go="landmap:${e.id}">✦ на карте земель →</button>` : ""}
+        ${e.kind === "country" ? `<button type="button" class="ew-tocmap" data-go="landmap:${e.id}">${icon("pin")} На карте земель</button>` : ""}
       </aside>
       <div class="ew-article">${e.body}</div>
     </div>
@@ -747,7 +770,7 @@ function viewEpoch(id) {
         ${ep.subtitle ? `<div class="ew-epochhero-s">${esc(ep.subtitle)}</div>` : ""}
         ${ep.tagline ? `<p class="ew-epochhero-t">«${esc(ep.tagline)}»</p>` : ""}
       </div>
-      ${bg ? `<button type="button" class="ew-zoombtn" data-zoom="${esc(bg)}" data-cap="${esc(ep.title)}" title="Открыть арт">⤢</button>` : ""}
+      ${bg ? `<button type="button" class="ew-zoombtn" data-zoom="${esc(bg)}" data-cap="${esc(ep.title)}" title="Открыть арт" aria-label="Открыть арт">${icon("expand")}</button>` : ""}
       ${music ? `<div class="ew-music" data-src="${esc(music)}">
         <button type="button" class="ew-music-btn" data-act="music" title="Музыка эпохи">▶</button>
         <div class="ew-music-info"><span class="ew-eyebrow">${esc(ep.musicTitle || "Музыка эпохи")}</span><span class="ew-music-bar"><i></i></span></div>
@@ -891,14 +914,15 @@ function openLightbox(src, caption = "", { remote = false } = {}) {
     <div class="ew-lb-stage"><img src="${esc(src)}" alt=""></div>
     ${caption ? `<div class="ew-lb-cap">${esc(caption)}</div>` : ""}
     <div class="ew-lb-tools">
-      ${isGM() && !remote ? `<button type="button" data-lb="share" title="Показать всем игрокам">⇪ Всем</button>` : ""}
-      <button type="button" data-lb="zoom" title="Увеличить (или клик по картинке)">⊕</button>
-      <button type="button" data-lb="close" title="Закрыть (Esc)">✕</button>
+      ${isGM() && !remote ? `<button type="button" data-lb="share" title="Показать всем игрокам">${icon("share")} Всем</button>` : ""}
+      <button type="button" data-lb="zoom" title="Увеличить (или клик по картинке)" aria-label="Масштаб изображения" aria-pressed="false">${icon("zoom")}</button>
+      <button type="button" data-lb="close" title="Закрыть (Esc)" aria-label="Закрыть изображение">${icon("close")}</button>
     </div>`;
   const stage = lb.querySelector(".ew-lb-stage"), img = stage.querySelector("img");
   const zoom = (ev) => {
     const z = !lb.classList.contains("ew-lb-zoom");
     lb.classList.toggle("ew-lb-zoom", z);
+    lb.querySelector('[data-lb="zoom"]').setAttribute("aria-pressed", String(z));
     if (z && ev) { const r = img.getBoundingClientRect(); img.style.transformOrigin = `${((ev.clientX - r.left) / r.width) * 100}% ${((ev.clientY - r.top) / r.height) * 100}%`; }
   };
   img.addEventListener("click", (ev) => { ev.stopPropagation(); zoom(ev); });
@@ -977,27 +1001,27 @@ function shellHTML() {
   return `<div class="ew-backdrop"></div>
   <div class="ew-shell">
     <header class="ew-top">
-      <button type="button" class="ew-iconbtn ew-back" data-act="back" title="Назад">←</button>
-      <button type="button" class="ew-brand" data-go="home"><span class="ew-brand-star">✦</span><span>Кодекс Эластрии</span></button>
+      <button type="button" class="ew-iconbtn ew-back" data-act="back" title="Назад" aria-label="Назад">${icon("back")}</button>
+      <button type="button" class="ew-brand" data-go="home"><span class="ew-brand-mark">${icon("book")}</span><span>Кодекс Эластрии</span></button>
       <nav class="ew-tabs" aria-label="Разделы Кодекса">
-        <button type="button" data-tab="home" data-go="home">Главная</button>
-        <button type="button" data-tab="list-country" data-go="list:country">Земли</button>
-        <button type="button" data-tab="pantheon" data-go="pantheon">Пантеон</button>
-        <button type="button" data-tab="chronicle" data-go="chronicle">Летопись</button>
-        <button type="button" data-tab="list-story" data-go="list:story">Истории</button>
+        <button type="button" data-tab="home" data-go="home">${icon("home")} Главная</button>
+        <button type="button" data-tab="list-country" data-go="list:country">${icon("lands")} Земли</button>
+        <button type="button" data-tab="pantheon" data-go="pantheon">${icon("pantheon")} Пантеон</button>
+        <button type="button" data-tab="chronicle" data-go="chronicle">${icon("chronicle")} Летопись</button>
+        <button type="button" data-tab="list-story" data-go="list:story">${icon("stories")} Истории</button>
       </nav>
       <button type="button" class="ew-search" data-act="search" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" aria-label="Поиск по Кодексу">
-        <span class="ew-search-icon" aria-hidden="true"></span><span class="ew-search-label">Поиск по Кодексу</span><kbd aria-hidden="true">${/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}</kbd>
+        ${icon("search")}<span class="ew-search-label">Поиск по Кодексу</span><kbd aria-hidden="true">${/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}</kbd>
       </button>
-      ${isGM() ? `<button type="button" class="ew-btn ew-present" data-act="present" title="Режим показа: экраны игроков переключаются вслед за вами">◉ Показ</button>
-      <button type="button" class="ew-iconbtn" data-act="share" title="Показать эту страницу всем игрокам">⇪</button>` : `<span class="ew-follow" hidden>Мастер ведёт показ</span>`}
-      <button type="button" class="ew-iconbtn ew-close" data-act="close" title="Закрыть (Esc)">✕</button>
+      ${isGM() ? `<button type="button" class="ew-btn ew-present" data-act="present" title="Режим показа: экраны игроков переключаются вслед за вами">${icon("show")} Показ</button>
+      <button type="button" class="ew-iconbtn" data-act="share" title="Показать эту страницу всем игрокам" aria-label="Показать страницу игрокам">${icon("share")}</button>` : `<span class="ew-follow" hidden>Мастер ведёт показ</span>`}
+      <button type="button" class="ew-iconbtn ew-close" data-act="close" title="Закрыть (Esc)" aria-label="Закрыть Кодекс">${icon("close")}</button>
     </header>
     <main class="ew-main"><div class="ew-view"></div></main>
     <dialog class="ew-search-dialog" aria-labelledby="ew-search-title">
       <div class="ew-search-head">
-        <label class="ew-search-field"><span class="ew-search-icon" aria-hidden="true"></span><input type="search" aria-label="Запрос по Кодексу" placeholder="Земли, боги, истории…" autocomplete="off"></label>
-        <button type="button" class="ew-iconbtn" data-act="close-search" aria-label="Закрыть поиск">✕</button>
+        <label class="ew-search-field">${icon("search")}<input type="search" aria-label="Запрос по Кодексу" placeholder="Земли, боги, истории…" autocomplete="off"></label>
+        <button type="button" class="ew-iconbtn" data-act="close-search" aria-label="Закрыть поиск">${icon("close")}</button>
       </div>
       <h2 id="ew-search-title" class="ew-search-sr">Поиск по Кодексу</h2>
       <div class="ew-search-results">${viewSearch("", { compact: true })}</div>
